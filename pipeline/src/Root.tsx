@@ -7,6 +7,8 @@ import { FPS } from './biblioteca/tema';
 import { Incidente, duracaoIncidente } from './biblioteca/Incidente';
 import { TESTE } from './episodios/TESTE';
 import { TESTE2 } from './episodios/TESTE2';
+import { TAKE } from './episodios/TAKE';
+import { EpisodioV2View, duracaoEpisodioV2 } from './biblioteca/Motor';
 
 export const Root: React.FC = () => (
   <>
@@ -17,5 +19,7 @@ export const Root: React.FC = () => (
     <Composition id="TESTE-Short" component={Incidente} durationInFrames={duracaoIncidente(TESTE)} fps={FPS} width={1080} height={1920} defaultProps={{ storyboard: TESTE }} />
     <Composition id="ROSTOS-Longo" component={Incidente} durationInFrames={duracaoIncidente(TESTE2)} fps={FPS} width={1920} height={1080} defaultProps={{ storyboard: TESTE2 }} />
     <Composition id="ROSTOS-Short" component={Incidente} durationInFrames={duracaoIncidente(TESTE2)} fps={FPS} width={1080} height={1920} defaultProps={{ storyboard: TESTE2 }} />
+    <Composition id="TAKE-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE }} />
+    <Composition id="TAKE-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE }} />
   </>
 );

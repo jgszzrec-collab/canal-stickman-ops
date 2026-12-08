@@ -5,7 +5,7 @@ import banco from './rostos.json';
 const ROSTOS = (banco as { rostos: Record<string, { arquivo: string }> }).rostos;
 import { cores } from './tema';
 
-export type Pose = 'parado' | 'andando' | 'correndo' | 'encolhido' | 'apontando';
+export type Pose = 'parado' | 'andando' | 'correndo' | 'encolhido' | 'apontando' | 'susto' | 'agachado' | 'cobrindo';
 export type Expressao = 'neutro' | 'medo' | 'surpresa' | 'alivio';
 
 type Props = {
@@ -19,39 +19,67 @@ type Props = {
   altura: number;
   corrupcao?: number; // 0 = normal, 1 = totalmente corrompido (formato incidente)
   rosto?: string; // id do Banco de Rostos (ex.: r03-apavorado); substitui a cabeça desenhada
+  olhar?: 1 | -1; // 1 = virado para a direita, -1 = esquerda
+  dy?: number; // deslocamento vertical em px do cenário (pulo, susto)
+  opacidade?: number;
+  angulos?: Angulos; // calculado pelo Motor v2 (com mistura entre poses); se ausente usa a pose
 };
 
-// Ângulos em graus (0 = para baixo, positivo = para a frente/direita).
+// Ângulos em graus (0 = para baixo, positivo = para a frente).
 // Cada membro tem dois segmentos: [superior, inferior relativo ao superior].
-type Angulos = { tronco: number; bE: [number, number]; bD: [number, number]; pE: [number, number]; pD: [number, number] };
+export type Angulos = { tronco: number; bE: [number, number]; bD: [number, number]; pE: [number, number]; pD: [number, number]; cabeca: number };
 
-const pose2angulos = (pose: Pose, f: number): Angulos => {
-  const p = Math.sin(f / 4);
-  const c = Math.sin(f / 2.5);
+const perna = (p: number, amp: number, joelho: number): [number, number] => {
+  // coxa oscila; joelho dobra na fase de balanço (quando a perna vem para a frente)
+  const coxa = amp * Math.sin(p);
+  const balanco = Math.max(0, Math.cos(p));
+  return [coxa, -joelho * Math.pow(balanco, 1.4) - 6];
+};
+const braco = (p: number, amp: number, cotovelo: number): [number, number] => [-amp * Math.sin(p), cotovelo + 0.4 * cotovelo * Math.max(0, -Math.sin(p))];
+
+// fase: radianos do ciclo (caminhada/corrida); t: segundos (respiração, balanço)
+export const angulosDaPose = (pose: Pose, fase: number, t: number): Angulos => {
+  const resp = Math.sin(t * 2.2);
   switch (pose) {
     case 'andando':
-      return { tronco: 3, bE: [25 * p, 15], bD: [-25 * p, 15], pE: [28 * p, -Math.max(0, 30 * p)], pD: [-28 * p, -Math.max(0, -30 * p)] };
+      return { tronco: 4 + 1.5 * Math.sin(2 * fase), bE: braco(fase, 24, 14), bD: braco(fase + Math.PI, 24, 14), pE: perna(fase, 26, 48), pD: perna(fase + Math.PI, 26, 48), cabeca: 2 * Math.sin(2 * fase) };
     case 'correndo':
-      return { tronco: 14, bE: [55 * c, 70], bD: [-55 * c, 70], pE: [50 * c, -Math.max(10, 70 * c)], pD: [-50 * c, -Math.max(10, -70 * c)] };
+      return { tronco: 16 + 3 * Math.sin(2 * fase), bE: braco(fase, 62, 85), bD: braco(fase + Math.PI, 62, 85), pE: perna(fase, 48, 100), pD: perna(fase + Math.PI, 48, 100), cabeca: -6 + 3 * Math.sin(2 * fase) };
     case 'encolhido':
-      return { tronco: 22, bE: [35, 110], bD: [20, 115], pE: [80, -120], pD: [65, -125] };
+      return { tronco: 22 + resp, bE: [35, 110], bD: [20, 115], pE: [80, -120], pD: [65, -125], cabeca: 10 };
+    case 'agachado':
+      return { tronco: 32 + resp, bE: [55, 95], bD: [38, 100], pE: [95, -150], pD: [75, -140], cabeca: -8 };
+    case 'susto':
+      return { tronco: -12, bE: [150, 25], bD: [-150, -25], pE: [24, 4], pD: [-24, 4], cabeca: -10 };
+    case 'cobrindo':
+      return { tronco: 8 + resp, bE: [160, 40], bD: [175, 30], pE: [10, -4], pD: [-10, -4], cabeca: 12 };
     case 'apontando':
-      return { tronco: 0, bE: [12, 5], bD: [100, 0], pE: [8, 0], pD: [-8, 0] };
-    default:
-      return { tronco: 0, bE: [14, 6], bD: [-14, -6], pE: [7, 0], pD: [-7, 0] };
+      return { tronco: 0 + 0.6 * resp, bE: [12, 8], bD: [95, 0], pE: [8, -2], pD: [-8, -2], cabeca: 0 };
+    default: // parado: respiração e leve troca de peso
+      return { tronco: 1.5 * Math.sin(t * 0.9), bE: [12 + 2 * resp, 8], bD: [-12 - 2 * resp, -8], pE: [6, -3], pD: [-6, -3], cabeca: 2 * Math.sin(t * 0.7) };
   }
 };
+
+const mixA = (a: Angulos, b: Angulos, k: number): Angulos => {
+  const m = (x: number, y: number) => x + (y - x) * k;
+  const m2 = (x: [number, number], y: [number, number]): [number, number] => [m(x[0], y[0]), m(x[1], y[1])];
+  return { tronco: m(a.tronco, b.tronco), bE: m2(a.bE, b.bE), bD: m2(a.bD, b.bD), pE: m2(a.pE, b.pE), pD: m2(a.pD, b.pD), cabeca: m(a.cabeca, b.cabeca) };
+};
+export const misturar = mixA;
+
+// Compatibilidade com o motor antigo (fase pela contagem de frames)
+const pose2angulos = (pose: Pose, f: number): Angulos => angulosDaPose(pose, pose === 'correndo' ? f / 2.5 : f / 4, f / 30);
 
 const vec = (ang: number, len: number) => ({ x: Math.sin((ang * Math.PI) / 180) * len, y: Math.cos((ang * Math.PI) / 180) * len });
 
 export const Stickman: React.FC<Props> = ({
-  pose = 'parado', expressao = 'neutro', x, y = 0.82, escala = 1, cor = cores.traco, largura, altura, corrupcao = 0, rosto,
+  pose = 'parado', expressao = 'neutro', x, y = 0.82, escala = 1, cor = cores.traco, largura, altura, corrupcao = 0, rosto, olhar = 1, dy = 0, opacidade = 1, angulos,
 }) => {
   const f0 = useCurrentFrame();
   const c = corrupcao;
   // Corrupção alta: animação engasga (frames repetidos)
   const f = c >= 0.6 ? Math.floor(f0 / 4) * 4 : f0;
-  const a = pose2angulos(pose, f);
+  const a = angulos ?? pose2angulos(pose, f);
   const s = (altura / 1080) * escala;
   const tremor = expressao === 'medo' ? Math.sin(f * 2.3) * 2.5 : 0;
   const respira = interpolate(Math.sin(f / 15), [-1, 1], [0, 3]);
@@ -82,13 +110,13 @@ export const Stickman: React.FC<Props> = ({
   const lp = (pts: Array<{ x: number; y: number }>) => 'M' + pts.map((p) => `${p.x} ${p.y}`).join(' L');
   const O = { x: 0, y: 0 };
   return (
-    <g transform={`translate(${x * largura + tremor + jx} ${y * altura + jy}) scale(${s}) translate(0 ${-chao})`}>
+    <g opacity={opacidade} transform={`translate(${x * largura + tremor + jx} ${y * altura + jy + dy}) scale(${s * olhar} ${s}) translate(0 ${-chao})`}>
       <path d={lp([O, pE.joelho, pE.pe])} {...st} />
       <path d={lp([O, pD.joelho, pD.pe])} {...st} />
       <path d={lp([O, ombro])} {...st} />
       <path d={lp([ombro, bE.cot, bE.mao])} {...st} />
       <path d={lp([ombro, bD.cot, bD.mao])} {...st} />
-      <g transform={`rotate(${inclina} ${cab.x} ${cab.y})`}>
+      <g transform={`rotate(${inclina + a.cabeca} ${cab.x} ${cab.y})`}>
         {rosto && ROSTOS[rosto] ? (
           <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={cab.x - R * 1.9} y={cab.y - R * 1.75} width={R * 3.8} height={R * 3.5} preserveAspectRatio="xMidYMid meet" />
         ) : (
