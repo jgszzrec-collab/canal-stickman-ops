@@ -21,7 +21,9 @@ export type Acao =
   | { t: number; ator: string; tipo: 'rosto'; rosto: string }
   | { t: number; ator: string; tipo: 'susto' } // pulo para trás + pose de susto
   | { t: number; ator: string; tipo: 'aparecer' | 'sumir' } // com piscada de luz
-  | { t: number; ator: string; tipo: 'corrupcao'; valor: number };
+  | { t: number; ator: string; tipo: 'corrupcao'; valor: number }
+  | { t: number; ator: string; tipo: 'dancar' | 'comemorar'; dur: number }
+  | { t: number; ator: string; tipo: 'pular'; altura?: number; ate?: number; dur?: number };
 
 export type Plano = 'geral' | 'conjunto' | 'medio' | 'close' | 'detalhe';
 export type Camera = {
@@ -60,7 +62,7 @@ const ZOOM: Record<Plano, number> = { geral: 1, conjunto: 1.35, medio: 1.9, clos
 const FOCO_Y: Record<Plano, number> = { geral: 0.5, conjunto: 0.6, medio: 0.62, close: 0.5, detalhe: 0.5 };
 const suave = Easing.bezier(0.45, 0, 0.2, 1);
 
-type EstadoAtor = { x: number; pose: Pose; olhar: 1 | -1; rosto?: string; dy: number; opacidade: number; corrupcao: number; angulos: Angulos };
+type EstadoAtor = { x: number; pose: Pose; olhar: 1 | -1; rosto?: string; dy: number; opacidade: number; corrupcao: number; angulos: Angulos; squash: number };
 
 const PASSADA = { andar: 230, correr: 360, rastejar: 140 }; // px do cenário por ciclo completo (sem patinar)
 const poseDoMov = { andar: 'andando', correr: 'correndo', rastejar: 'agachado' } as const;
@@ -72,7 +74,7 @@ export const estadoAtor = (ator: Ator, acoes: Acao[], t: number): EstadoAtor => 
   const minhas = acoes.filter((a) => a.ator === ator.id && a.t <= t).sort((a, b) => a.t - b.t);
   const esc = ator.escala ?? 1;
   let x = ator.x, olhar: 1 | -1 = ator.olhar ?? 1, rosto = ator.rosto;
-  let dy = 0, opacidade = ator.visivel === false ? 0 : 1, corrupcao = ator.corrupcao ?? 0, fase = 0;
+  let dy = 0, squash = 0, opacidade = ator.visivel === false ? 0 : 1, corrupcao = ator.corrupcao ?? 0, fase = 0;
   // histórico de poses: [instante, pose]
   const poses: Array<[number, Pose]> = [[-99, ator.pose ?? 'parado']];
   const setPose = (tt: number, p: Pose) => { if (poses[poses.length - 1][1] !== p) poses.push([tt, p]); };
@@ -104,6 +106,30 @@ export const estadoAtor = (ator: Ator, acoes: Acao[], t: number): EstadoAtor => 
         setPose(a.t, 'susto');
         break;
       }
+      case 'dancar': case 'comemorar': {
+        setPose(a.t, a.tipo === 'dancar' ? 'dancando' : 'comemorando');
+        if (t >= a.t + a.dur) setPose(a.t + a.dur, 'parado');
+        break;
+      }
+      case 'pular': {
+        // antecipação (agacha), voo em arco, pouso com achatamento
+        const dur = a.dur ?? 0.75, h = a.altura ?? 220, prep = 0.14, pouso = 0.22;
+        const de = x;
+        if (t < a.t + prep) { setPose(a.t, 'pouso'); squash = ss((t - a.t) / prep) * 0.6; }
+        else if (t < a.t + prep + dur) {
+          const u = (t - a.t - prep) / dur;
+          setPose(a.t + prep, 'pulando');
+          dy = -4 * h * u * (1 - u);
+          if (a.ate !== undefined) { x = de + (a.ate - de) * u; olhar = a.ate >= de ? 1 : -1; }
+        } else {
+          if (a.ate !== undefined) x = a.ate;
+          const u = (t - a.t - prep - dur) / pouso;
+          setPose(a.t + prep + dur, u < 1 ? 'pouso' : 'parado');
+          if (u >= 1) setPose(a.t + prep + dur + pouso, 'parado');
+          squash = u < 1 ? Math.sin(Math.max(0, u) * Math.PI) * 0.8 : 0;
+        }
+        break;
+      }
       case 'aparecer': case 'sumir': {
         const u = (t - a.t) / 0.5;
         const pisca = u < 1 ? (Math.floor(u * 8) % 2 === 0 ? 1 : 0) : 1;
@@ -116,7 +142,7 @@ export const estadoAtor = (ator: Ator, acoes: Acao[], t: number): EstadoAtor => 
   const p0 = poses.length > 1 ? poses[poses.length - 2][1] : p1;
   const k = ss((t - t1) / tempoMistura(p0, p1));
   const angulos = misturar(angulosDaPose(p0, fase, t), angulosDaPose(p1, fase, t), k);
-  return { x, pose: p1, olhar, rosto, dy, opacidade, corrupcao, angulos };
+  return { x, pose: p1, olhar, rosto, dy, opacidade, corrupcao, angulos, squash };
 };
 
 type EstadoCam = { zoom: number; fx: number; fy: number; rot: number; tremor: number };
@@ -195,7 +221,7 @@ const CenaView: React.FC<{ cena: CenaV2 }> = ({ cena }) => {
             const e = estadoAtor(a, acoes, t);
             return (
               <Stickman key={a.id} x={e.x} pose={e.pose} olhar={e.olhar} dy={e.dy} opacidade={e.opacidade}
-                rosto={e.rosto} cor={a.cor} escala={a.escala} corrupcao={e.corrupcao} angulos={e.angulos} largura={W} altura={H} />
+                rosto={e.rosto} cor={a.cor ?? '#111111'} escala={a.escala} corrupcao={e.corrupcao} angulos={e.angulos} squash={e.squash} cartoon largura={W} altura={H} />
             );
           })}
         </svg>

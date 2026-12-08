@@ -37,5 +37,20 @@ export const PostoNoite: React.FC<P> = ({ largura: W, altura: H }) => {
   );
 };
 
-export const CATALOGO_CENARIOS = { 'posto-noite': PostoNoite } as const;
+// Estúdio branco no estilo da referência: fundo claro, linha de chão suave
+export const EstudioBranco: React.FC<P> = ({ largura: W, altura: H }) => {
+  const chao = H * 0.82;
+  return (
+    <g>
+      <defs>
+        <radialGradient id="eb-luz" cx="50%" cy="45%" r="75%"><stop offset="0%" stopColor="#ffffff" /><stop offset="100%" stopColor="#e9e9e6" /></radialGradient>
+      </defs>
+      <rect width={W} height={H} fill="url(#eb-luz)" />
+      <rect y={chao} width={W} height={H - chao} fill="#e2e2de" />
+      <line x1={0} x2={W} y1={chao} y2={chao} stroke="#cfcfca" strokeWidth={3} />
+    </g>
+  );
+};
+
+export const CATALOGO_CENARIOS = { 'posto-noite': PostoNoite, 'estudio-branco': EstudioBranco } as const;
 export type CenarioId = keyof typeof CATALOGO_CENARIOS;

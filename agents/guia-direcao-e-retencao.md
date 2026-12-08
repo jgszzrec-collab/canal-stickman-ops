@@ -88,8 +88,10 @@ Referências de mercado ([AIR Media-Tech](https://air.io/en/youtube-hacks/advanc
 
 ## 9. Referência rápida do motor v2
 
-Exemplo completo: `episodios/TAKE-ANIMACAO/take.json`.
+Exemplo atual (estilo aprovado: fundo claro, corpo preto, câmera estável): `episodios/TAKE-ANIMACAO/take-v2.json`. Cenário `estudio-branco`.
 
-- **Ações:** `andar`, `correr` e `rastejar` (com `ate` = x de destino 0..1 e `dur` em s), `virar`, `olhar` (`lado` 1 ou -1), `pose` (parado, encolhido, agachado, susto, cobrindo, apontando), `rosto` (id do banco), `susto` (pulo para trás), `aparecer`/`sumir` (com piscada) e `corrupcao`.
+**Câmera no canal:** sem zoom desnecessário. Padrão = plano `conjunto` fixo (`x` fixo, sem `alvo`). Mudança de plano só por corte seco e só na reação ou revelação.
+
+- **Ações:** `dancar` e `comemorar` (`dur`), `pular` (`altura`, `ate`, `dur`, com antecipação e pouso), `andar`, `correr` e `rastejar` (com `ate` = x de destino 0..1 e `dur` em s), `virar`, `olhar` (`lado` 1 ou -1), `pose` (parado, encolhido, agachado, susto, cobrindo, apontando), `rosto` (id do banco), `susto` (pulo para trás), `aparecer`/`sumir` (com piscada) e `corrupcao`.
 - **Câmera:** `plano`, `alvo`, `corte`, `transicao`, `holandes`, `tremor` e `altura`.
 - **Cena:** `legendas` (`t`, `ate`, `texto`), `sons` (`t`, `arquivo`), `efeitos` (vinheta, grao, flicker, scanlines, estatica-entrada) e `glitch` (0..1). Uma cena com `tipo: "cartela"` mostra só um texto.

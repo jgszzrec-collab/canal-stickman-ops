@@ -5,7 +5,7 @@ import banco from './rostos.json';
 const ROSTOS = (banco as { rostos: Record<string, { arquivo: string }> }).rostos;
 import { cores } from './tema';
 
-export type Pose = 'parado' | 'andando' | 'correndo' | 'encolhido' | 'apontando' | 'susto' | 'agachado' | 'cobrindo';
+export type Pose = 'parado' | 'andando' | 'correndo' | 'encolhido' | 'apontando' | 'susto' | 'agachado' | 'cobrindo' | 'dancando' | 'pulando' | 'comemorando' | 'pouso';
 export type Expressao = 'neutro' | 'medo' | 'surpresa' | 'alivio';
 
 type Props = {
@@ -23,6 +23,8 @@ type Props = {
   dy?: number; // deslocamento vertical em px do cenário (pulo, susto)
   opacidade?: number;
   angulos?: Angulos; // calculado pelo Motor v2 (com mistura entre poses); se ausente usa a pose
+  cartoon?: boolean; // estilo v2: cabeça grande, tronco curto, pés, sombra no chão
+  squash?: number; // achatamento no pouso (0..1)
 };
 
 // Ângulos em graus (0 = para baixo, positivo = para a frente).
@@ -42,9 +44,27 @@ export const angulosDaPose = (pose: Pose, fase: number, t: number): Angulos => {
   const resp = Math.sin(t * 2.2);
   switch (pose) {
     case 'andando':
-      return { tronco: 4 + 1.5 * Math.sin(2 * fase), bE: braco(fase, 24, 14), bD: braco(fase + Math.PI, 24, 14), pE: perna(fase, 26, 48), pD: perna(fase + Math.PI, 26, 48), cabeca: 2 * Math.sin(2 * fase) };
+      return { tronco: 6 + 3 * Math.sin(2 * fase), bE: braco(fase, 34, 55), bD: braco(fase + Math.PI, 34, 55), pE: perna(fase, 30, 65), pD: perna(fase + Math.PI, 30, 65), cabeca: 6 * Math.sin(fase) };
     case 'correndo':
       return { tronco: 16 + 3 * Math.sin(2 * fase), bE: braco(fase, 62, 85), bD: braco(fase + Math.PI, 62, 85), pE: perna(fase, 48, 100), pD: perna(fase + Math.PI, 48, 100), cabeca: -6 + 3 * Math.sin(2 * fase) };
+    case 'dancando': {
+      // dança no estilo da referência: quica, chuta, cotovelos dobrados no peito, cabeça balançando
+      const d = t * 2 * Math.PI * 1.25;
+      const k = Math.sin(d), k2 = Math.sin(2 * d);
+      return {
+        tronco: 7 * k, cabeca: 16 * Math.sin(d + 0.7),
+        bE: [45 + 25 * k, 115 - 25 * k2], bD: [-35 + 25 * k, -120 + 20 * k2],
+        pE: [10 + 45 * Math.max(0, k), -25 - 75 * Math.max(0, k)], pD: [-10 - 45 * Math.max(0, -k), -25 - 75 * Math.max(0, -k)],
+      };
+    }
+    case 'pulando':
+      return { tronco: 6, bE: [150, 30], bD: [-150, -30], pE: [70, -110], pD: [40, -100], cabeca: -8 };
+    case 'pouso':
+      return { tronco: 18, bE: [60, 40], bD: [-40, -40], pE: [55, -100], pD: [-30, -70], cabeca: 6 };
+    case 'comemorando': {
+      const d = t * 2 * Math.PI * 2;
+      return { tronco: 4 * Math.sin(d), bE: [160 + 12 * Math.sin(d), 20], bD: [-160 - 12 * Math.sin(d), -20], pE: [14, -12 - 10 * Math.max(0, Math.sin(d))], pD: [-14, -12 - 10 * Math.max(0, -Math.sin(d))], cabeca: 10 * Math.sin(d) };
+    }
     case 'encolhido':
       return { tronco: 22 + resp, bE: [35, 110], bD: [20, 115], pE: [80, -120], pD: [65, -125], cabeca: 10 };
     case 'agachado':
@@ -56,7 +76,7 @@ export const angulosDaPose = (pose: Pose, fase: number, t: number): Angulos => {
     case 'apontando':
       return { tronco: 0 + 0.6 * resp, bE: [12, 8], bD: [95, 0], pE: [8, -2], pD: [-8, -2], cabeca: 0 };
     default: // parado: respiração e leve troca de peso
-      return { tronco: 1.5 * Math.sin(t * 0.9), bE: [12 + 2 * resp, 8], bD: [-12 - 2 * resp, -8], pE: [6, -3], pD: [-6, -3], cabeca: 2 * Math.sin(t * 0.7) };
+      { const b = Math.sin(t * 2 * Math.PI * 0.9); return { tronco: 3 * Math.sin(t * 1.3), bE: [18 + 6 * b, 30 + 10 * b], bD: [-18 - 6 * b, -30 - 10 * b], pE: [8, -10 - 8 * Math.max(0, b)], pD: [-8, -10 - 8 * Math.max(0, -b)], cabeca: 6 * Math.sin(t * 1.7) }; }
   }
 };
 
@@ -73,7 +93,7 @@ const pose2angulos = (pose: Pose, f: number): Angulos => angulosDaPose(pose, pos
 const vec = (ang: number, len: number) => ({ x: Math.sin((ang * Math.PI) / 180) * len, y: Math.cos((ang * Math.PI) / 180) * len });
 
 export const Stickman: React.FC<Props> = ({
-  pose = 'parado', expressao = 'neutro', x, y = 0.82, escala = 1, cor = cores.traco, largura, altura, corrupcao = 0, rosto, olhar = 1, dy = 0, opacidade = 1, angulos,
+  pose = 'parado', expressao = 'neutro', x, y = 0.82, escala = 1, cor = cores.traco, largura, altura, corrupcao = 0, rosto, olhar = 1, dy = 0, opacidade = 1, angulos, cartoon = false, squash = 0,
 }) => {
   const f0 = useCurrentFrame();
   const c = corrupcao;
@@ -83,8 +103,8 @@ export const Stickman: React.FC<Props> = ({
   const s = (altura / 1080) * escala;
   const tremor = expressao === 'medo' ? Math.sin(f * 2.3) * 2.5 : 0;
   const respira = interpolate(Math.sin(f / 15), [-1, 1], [0, 3]);
-  const coxa = 58 * (1 + 0.25 * c), canela = 56 * (1 + 0.25 * c), troncoLen = 115 * (1 + 0.3 * c);
-  const braco = 48 * (1 + 0.7 * c), antebraco = 46 * (1 + 0.7 * c), R = 32 * (1 + 0.15 * c);
+  const coxa = 58 * (1 + 0.25 * c), canela = 56 * (1 + 0.25 * c), troncoLen = (cartoon ? 92 : 115) * (1 + 0.3 * c);
+  const braco = (cartoon ? 56 : 48) * (1 + 0.7 * c), antebraco = (cartoon ? 52 : 46) * (1 + 0.7 * c), R = 32 * (1 + 0.15 * c);
   const jx = c > 0.3 ? (random(`jx${f0}`) - 0.5) * 10 * c : 0, jy = c > 0.3 ? (random(`jy${f0}`) - 0.5) * 6 * c : 0;
   const inclina = 28 * c * Math.sin(f / 40);
 
@@ -106,19 +126,23 @@ export const Stickman: React.FC<Props> = ({
   const bE = membro(ombro, a.bE), bD = membro(ombro, a.bD);
   const dir = vec(180 + a.tronco, R + 8);
   const cab = { x: ombro.x + dir.x, y: ombro.y + dir.y };
-  const st = { stroke: cor, strokeWidth: 9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
+  const st = { stroke: cor, strokeWidth: cartoon ? 8 : 9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
   const lp = (pts: Array<{ x: number; y: number }>) => 'M' + pts.map((p) => `${p.x} ${p.y}`).join(' L');
   const O = { x: 0, y: 0 };
   return (
-    <g opacity={opacidade} transform={`translate(${x * largura + tremor + jx} ${y * altura + jy + dy}) scale(${s * olhar} ${s}) translate(0 ${-chao})`}>
+    <>
+    {cartoon && <ellipse cx={x * largura} cy={y * altura + 4} rx={60 * s * Math.max(0.4, 1 + dy / 400)} ry={9 * s} fill="rgba(0,0,0,0.13)" opacity={opacidade} />}
+    <g opacity={opacidade} transform={`translate(${x * largura + tremor + jx} ${y * altura + jy + dy}) scale(${s * olhar * (1 + 0.12 * squash)} ${s * (1 - 0.18 * squash)}) translate(0 ${-chao})`}>
       <path d={lp([O, pE.joelho, pE.pe])} {...st} />
       <path d={lp([O, pD.joelho, pD.pe])} {...st} />
+      {cartoon && <path d={`M${pE.pe.x} ${pE.pe.y} l16 1`} {...st} />}
+      {cartoon && <path d={`M${pD.pe.x} ${pD.pe.y} l16 1`} {...st} />}
       <path d={lp([O, ombro])} {...st} />
       <path d={lp([ombro, bE.cot, bE.mao])} {...st} />
       <path d={lp([ombro, bD.cot, bD.mao])} {...st} />
       <g transform={`rotate(${inclina + a.cabeca} ${cab.x} ${cab.y})`}>
         {rosto && ROSTOS[rosto] ? (
-          <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={cab.x - R * 1.9} y={cab.y - R * 1.75} width={R * 3.8} height={R * 3.5} preserveAspectRatio="xMidYMid meet" />
+          <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={cab.x - R * (cartoon ? 2.4 : 1.9)} y={cab.y - R * (cartoon ? 2.5 : 1.75)} width={R * (cartoon ? 4.8 : 3.8)} height={R * (cartoon ? 4.4 : 3.5)} preserveAspectRatio="xMidYMid meet" />
         ) : (
           <>
             <circle cx={cab.x} cy={cab.y} r={R} {...st} fill={cores.fundo} />
@@ -127,6 +151,7 @@ export const Stickman: React.FC<Props> = ({
         )}
       </g>
     </g>
+    </>
   );
 };
 

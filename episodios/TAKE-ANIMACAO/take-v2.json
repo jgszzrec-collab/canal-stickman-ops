@@ -1,0 +1,35 @@
+{
+  "episodio": "TAKE-ANIMACAO-v2",
+  "trilha": "sfx/batida.mp3",
+  "volumeTrilha": 0.45,
+  "cenas": [
+    {
+      "id": "take-v2",
+      "duracao": 10,
+      "cenario": "estudio-branco",
+      "atores": [{ "id": "voce", "x": 0.3, "rosto": "r10-feliz", "olhar": 1, "escala": 1.6 }],
+      "acoes": [
+        { "t": 1.0, "ator": "voce", "tipo": "andar", "ate": 0.5, "dur": 1.6 },
+        { "t": 2.7, "ator": "voce", "tipo": "rosto", "rosto": "r13-zoeiro" },
+        { "t": 2.7, "ator": "voce", "tipo": "dancar", "dur": 2.6 },
+        { "t": 5.35, "ator": "voce", "tipo": "rosto", "rosto": "r12-debochado" },
+        { "t": 5.4, "ator": "voce", "tipo": "pular", "altura": 150, "ate": 0.64, "dur": 0.75 },
+        { "t": 6.65, "ator": "voce", "tipo": "correr", "ate": 0.34, "dur": 1.2 },
+        { "t": 7.95, "ator": "voce", "tipo": "olhar", "lado": 1 },
+        { "t": 8.0, "ator": "voce", "tipo": "rosto", "rosto": "r01-chocado" },
+        { "t": 8.0, "ator": "voce", "tipo": "susto" },
+        { "t": 8.8, "ator": "voce", "tipo": "rosto", "rosto": "r10-feliz" },
+        { "t": 8.8, "ator": "voce", "tipo": "comemorar", "dur": 1.2 }
+      ],
+      "camera": [
+        { "t": 0, "plano": "conjunto", "x": 0.48 },
+        { "t": 8.0, "plano": "medio", "alvo": "voce", "corte": true },
+        { "t": 8.8, "plano": "conjunto", "x": 0.48, "corte": true }
+      ],
+      "sons": [
+        { "t": 5.4, "arquivo": "sfx/whoosh.mp3", "volume": 0.7 },
+        { "t": 8.0, "arquivo": "sfx/susto.mp3", "volume": 0.6 }
+      ]
+    }
+  ]
+}
