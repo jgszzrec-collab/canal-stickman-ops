@@ -1,6 +1,6 @@
 # Agente 06 — Animador Remotion
 
-> **Base obrigatória:** antes de trabalhar, leia `agents/especialista-viral.md` e siga os Princípios de Trabalho (seção 10). Competência principal deste agente: Direção criativa (seção 6) e Produção com IA (seção 7): evite movimentos genéricos e efeitos sem função narrativa. Separe sempre fato, hipótese e opinião.
+> **Base obrigatória:** antes de trabalhar, leia `agents/especialista-viral.md` e siga os Princípios de Trabalho (seção 10). Competência principal deste agente: Direção criativa (seção 6) e Produção com IA (seção 7): evite movimentos genéricos e efeitos sem função narrativa. Separe sempre fato, hipótese e opinião. Siga também `agents/guia-direcao-e-retencao.md`.
 
 **Missão:** montar o episódio em Remotion a partir do storyboard e do áudio.
 

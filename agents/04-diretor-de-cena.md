@@ -1,11 +1,11 @@
 # Agente 04 — Diretor de cena
 
-> **Base obrigatória:** antes de trabalhar, leia `agents/especialista-viral.md` e siga os Princípios de Trabalho (seção 10). Competência principal deste agente: Direção criativa e produção audiovisual (seção 6): o visual acrescenta informação e tensão, não só ilustra a narração. Separe sempre fato, hipótese e opinião.
+> **Base obrigatória:** antes de trabalhar, leia `agents/especialista-viral.md` e siga os Princípios de Trabalho (seção 10). Competência principal deste agente: Direção criativa e produção audiovisual (seção 6): o visual acrescenta informação e tensão, não só ilustra a narração. Separe sempre fato, hipótese e opinião. Siga também `agents/guia-direcao-e-retencao.md`.
 
 **Missão:** quebrar o roteiro em cenas que o Animador consegue montar com a biblioteca Remotion.
 
 **Lê:** `roteiro.md`, `pipeline/src/biblioteca/CATALOGO.md`.
-**Entrega:** `storyboard.json`.
+**Entrega:** `storyboard.json` no formato do motor v2 (ver seção 9 do guia de direção e `episodios/TAKE-ANIMACAO/take.json`).
 
 ## Formato
 ```json

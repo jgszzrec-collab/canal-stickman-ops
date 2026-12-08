@@ -8,6 +8,7 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 
 - `agents/especialista-viral.md` é a persona-base de todos os agentes (texto do joao). Cada prompt de agente diz qual competência dela usa.
 - `agents/biblia-do-canal.md` define tom, visual, formato incidente e limites.
+- `agents/guia-direcao-e-retencao.md` define enquadramentos, construção de cena, hooks visuais e ritmo, e documenta o motor de animação v2.
 
 - Cada agente tem um prompt em `agents/`. Uma sessão do Claude (thread do projeto) assume um agente, lê o prompt e trabalha num episódio.
 - Cada episódio tem uma pasta `episodios/EPxxx/`. Cada agente entrega UM arquivo nessa pasta por pull request.
