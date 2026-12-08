@@ -1,0 +1,119 @@
+{
+  "episodio": "TESTE-ROSTOS",
+  "titulo": "Posto 24h",
+  "data": "03/11/2019 — 02:40",
+  "trilha": "trilhas/incidente-teste.mp3",
+  "fases": [
+    {
+      "fase": 1,
+      "corrupcao": 0,
+      "duracao": 4,
+      "cenario": "posto-noite",
+      "legenda": "Você começa o turno da noite. Tudo normal.",
+      "personagens": [
+        {
+          "id": "voce",
+          "pose": "parado",
+          "expressao": "neutro",
+          "x": 0.3,
+          "rosto": "r10-feliz"
+        }
+      ]
+    },
+    {
+      "fase": 2,
+      "corrupcao": 0.2,
+      "duracao": 4,
+      "cenario": "posto-noite",
+      "legenda": "A lâmpada da bomba 3 começa a piscar. Você não olha.",
+      "personagens": [
+        {
+          "id": "voce",
+          "pose": "parado",
+          "expressao": "neutro",
+          "x": 0.3,
+          "rosto": "r07-tenso"
+        },
+        {
+          "id": "ele",
+          "pose": "parado",
+          "expressao": "neutro",
+          "x": 0.8,
+          "escala": 0.8,
+          "cor": "#3a3f55"
+        }
+      ]
+    },
+    {
+      "fase": 3,
+      "corrupcao": 0.4,
+      "duracao": 4.5,
+      "cenario": "posto-noite",
+      "legenda": "Tem alguém parado na bomba 3. Ele está sorrindo.",
+      "personagens": [
+        {
+          "id": "voce",
+          "pose": "encolhido",
+          "expressao": "neutro",
+          "x": 0.28,
+          "rosto": "r01-chocado"
+        },
+        {
+          "id": "ele",
+          "pose": "parado",
+          "expressao": "neutro",
+          "x": 0.76,
+          "escala": 1.2,
+          "cor": "#d7263d",
+          "corrupcao": 0.45,
+          "rosto": "r11-sinistro"
+        }
+      ]
+    },
+    {
+      "fase": 4,
+      "corrupcao": 0.6,
+      "duracao": 4.5,
+      "cenario": "posto-noite",
+      "legenda": "Ele está mais perto. Você não viu ele andar.",
+      "personagens": [
+        {
+          "id": "voce",
+          "pose": "encolhido",
+          "expressao": "neutro",
+          "x": 0.25,
+          "rosto": "r03-apavorado"
+        },
+        {
+          "id": "ele",
+          "pose": "parado",
+          "expressao": "neutro",
+          "x": 0.55,
+          "escala": 1.5,
+          "cor": "#d7263d",
+          "corrupcao": 0.7,
+          "rosto": "r06-malicioso"
+        }
+      ]
+    },
+    {
+      "fase": 5,
+      "corrupcao": 0.8,
+      "duracao": 4.5,
+      "closeUp": {
+        "rosto": "r05-insano"
+      },
+      "legenda": "Ele bate no vidro três vezes. Ele sabe o seu nome."
+    },
+    {
+      "fase": 6,
+      "corrupcao": 1,
+      "duracao": 3.5,
+      "closeUp": {
+        "rosto": "r04-sombrio"
+      },
+      "legenda": "VOCÊ OLHOU."
+    }
+  ],
+  "final": "[ GRAVAÇÃO INTERROMPIDA ]"
+}

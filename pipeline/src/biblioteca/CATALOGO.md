@@ -17,3 +17,10 @@ Próximos do sprint 0: cenários `estrada`, `quarto-escuro`, `floresta`, `corred
 - **Efeitos automáticos por corrupção:** `Glitch` (RGB + saltos + inversão em 1), `Scanlines`, `Estatica`, escurecimento
 - **Trilha:** `trilha` aponta para `pipeline/public/trilhas/*.mp3`
 - Exemplo completo: `episodios/TESTE-ESTILO/incidente.json`
+
+## Banco de Rostos (nuvem)
+- Página e banco: https://claude.ai/artifact/DVfJPLAwPvt3iXG7UiDHiJ (coleção `rostos`, um documento por rosto: nome, emocao, situacao, familia, corrupcao, escalada, arquivo, assetId, tags)
+- Cópia local para render: `pipeline/src/biblioteca/rostos.json` + imagens em `pipeline/public/rostos/`
+- Uso no storyboard: `"rosto": "r03-apavorado"` no personagem, ou `"closeUp": { "rosto": "r04-sombrio" }`
+- Escalada padrão do incidente: feliz → debochado → inexpressivo → triste → abatido → malicioso → sinistro → chocado → tenso → apavorado → zoeiro → insano → sombrio
+- Agentes 04 e 06: consultem o banco (db_query na coleção `rostos`) para escolher o rosto de cada cena pela emoção/situação

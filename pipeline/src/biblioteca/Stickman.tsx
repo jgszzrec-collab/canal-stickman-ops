@@ -1,5 +1,8 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, random } from 'remotion';
+import { useCurrentFrame, interpolate, random, staticFile } from 'remotion';
+import banco from './rostos.json';
+
+const ROSTOS = (banco as { rostos: Record<string, { arquivo: string }> }).rostos;
 import { cores } from './tema';
 
 export type Pose = 'parado' | 'andando' | 'correndo' | 'encolhido' | 'apontando';
@@ -15,6 +18,7 @@ type Props = {
   largura: number;
   altura: number;
   corrupcao?: number; // 0 = normal, 1 = totalmente corrompido (formato incidente)
+  rosto?: string; // id do Banco de Rostos (ex.: r03-apavorado); substitui a cabeça desenhada
 };
 
 // Ângulos em graus (0 = para baixo, positivo = para a frente/direita).
@@ -41,7 +45,7 @@ const pose2angulos = (pose: Pose, f: number): Angulos => {
 const vec = (ang: number, len: number) => ({ x: Math.sin((ang * Math.PI) / 180) * len, y: Math.cos((ang * Math.PI) / 180) * len });
 
 export const Stickman: React.FC<Props> = ({
-  pose = 'parado', expressao = 'neutro', x, y = 0.82, escala = 1, cor = cores.traco, largura, altura, corrupcao = 0,
+  pose = 'parado', expressao = 'neutro', x, y = 0.82, escala = 1, cor = cores.traco, largura, altura, corrupcao = 0, rosto,
 }) => {
   const f0 = useCurrentFrame();
   const c = corrupcao;
@@ -85,8 +89,14 @@ export const Stickman: React.FC<Props> = ({
       <path d={lp([ombro, bE.cot, bE.mao])} {...st} />
       <path d={lp([ombro, bD.cot, bD.mao])} {...st} />
       <g transform={`rotate(${inclina} ${cab.x} ${cab.y})`}>
-        <circle cx={cab.x} cy={cab.y} r={R} {...st} fill={cores.fundo} />
-        <Rosto cx={cab.x} cy={cab.y} r={R} cor={cor} expressao={expressao} c={c} f={f0} />
+        {rosto && ROSTOS[rosto] ? (
+          <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={cab.x - R * 1.9} y={cab.y - R * 1.75} width={R * 3.8} height={R * 3.5} preserveAspectRatio="xMidYMid meet" />
+        ) : (
+          <>
+            <circle cx={cab.x} cy={cab.y} r={R} {...st} fill={cores.fundo} />
+            <Rosto cx={cab.x} cy={cab.y} r={R} cor={cor} expressao={expressao} c={c} f={f0} />
+          </>
+        )}
       </g>
     </g>
   );

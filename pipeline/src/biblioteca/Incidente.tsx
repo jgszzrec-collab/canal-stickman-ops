@@ -4,17 +4,20 @@ import { CATALOGO_CENARIOS, CenarioId } from './Cenarios';
 import { Stickman, Rosto, Pose, Expressao } from './Stickman';
 import { Vinheta, Grao } from './Efeitos';
 import { cores, FPS } from './tema';
+import banco from './rostos.json';
+
+const ROSTOS = (banco as { rostos: Record<string, { arquivo: string }> }).rostos;
 
 // ---------- Formato "incidente": cartela de título, fases que escalam, final corrompido ----------
 
-export type PersonagemInc = { id: string; pose: Pose; expressao: Expressao; x: number; escala?: number; cor?: string; corrupcao?: number };
+export type PersonagemInc = { id: string; pose: Pose; expressao: Expressao; x: number; escala?: number; cor?: string; corrupcao?: number; rosto?: string };
 export type Fase = {
   fase: number;
   legenda: string;
   corrupcao: number; // 0..1, controla distorção da cena inteira
   cenario?: CenarioId;
   personagens?: PersonagemInc[];
-  closeUp?: { cor?: string }; // rosto ocupando a tela
+  closeUp?: { cor?: string; rosto?: string }; // rosto ocupando a tela (desenhado ou do Banco de Rostos)
   duracao: number; // segundos
 };
 export type IncidenteSB = { episodio: string; titulo: string; data: string; fases: Fase[]; final: string; trilha?: string };
@@ -96,14 +99,20 @@ const CenaFase: React.FC<{ fase: Fase }> = ({ fase }) => {
             {fase.closeUp ? (
               <svg width={boxW} height={boxH} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
                 <rect width="1600" height="900" fill="#050507" />
-                <circle cx="800" cy={430 + Math.sin(f / 9) * 6} r="300" fill={cores.fundo} stroke={fase.closeUp.cor ?? cores.traco} strokeWidth="22" />
-                <Rosto cx={800} cy={430 + Math.sin(f / 9) * 6} r={300} cor={fase.closeUp.cor ?? cores.traco} expressao="neutro" c={c} f={f} traco={4} />
+                {fase.closeUp.rosto && ROSTOS[fase.closeUp.rosto] ? (
+                  <image href={staticFile(`rostos/${ROSTOS[fase.closeUp.rosto].arquivo}`)} x={800 - 420} y={70 + Math.sin(f / 9) * 6} width={840} height={760} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <>
+                    <circle cx="800" cy={430 + Math.sin(f / 9) * 6} r="300" fill={cores.fundo} stroke={fase.closeUp.cor ?? cores.traco} strokeWidth="22" />
+                    <Rosto cx={800} cy={430 + Math.sin(f / 9) * 6} r={300} cor={fase.closeUp.cor ?? cores.traco} expressao="neutro" c={c} f={f} traco={4} />
+                  </>
+                )}
               </svg>
             ) : (
               <svg width={boxW} height={boxH} viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
                 {Cenario && <Cenario largura={1920} altura={1080} />}
                 {fase.personagens?.map((p) => (
-                  <Stickman key={p.id} pose={p.pose} expressao={p.expressao} x={p.x} escala={p.escala} cor={p.cor} corrupcao={p.corrupcao ?? 0} largura={1920} altura={1080} />
+                  <Stickman key={p.id} pose={p.pose} expressao={p.expressao} x={p.x} escala={p.escala} cor={p.cor} corrupcao={p.corrupcao ?? 0} rosto={p.rosto} largura={1920} altura={1080} />
                 ))}
               </svg>
             )}

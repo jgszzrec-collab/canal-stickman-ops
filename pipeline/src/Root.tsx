@@ -6,6 +6,7 @@ import { EP001 } from './episodios/EP001';
 import { FPS } from './biblioteca/tema';
 import { Incidente, duracaoIncidente } from './biblioteca/Incidente';
 import { TESTE } from './episodios/TESTE';
+import { TESTE2 } from './episodios/TESTE2';
 
 export const Root: React.FC = () => (
   <>
@@ -14,5 +15,7 @@ export const Root: React.FC = () => (
     <Composition id="Thumb" component={Thumb} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{ titulo: 'NUNCA OLHE PARA A BOMBA 3' }} />
     <Composition id="TESTE-Longo" component={Incidente} durationInFrames={duracaoIncidente(TESTE)} fps={FPS} width={1920} height={1080} defaultProps={{ storyboard: TESTE }} />
     <Composition id="TESTE-Short" component={Incidente} durationInFrames={duracaoIncidente(TESTE)} fps={FPS} width={1080} height={1920} defaultProps={{ storyboard: TESTE }} />
+    <Composition id="ROSTOS-Longo" component={Incidente} durationInFrames={duracaoIncidente(TESTE2)} fps={FPS} width={1920} height={1080} defaultProps={{ storyboard: TESTE2 }} />
+    <Composition id="ROSTOS-Short" component={Incidente} durationInFrames={duracaoIncidente(TESTE2)} fps={FPS} width={1080} height={1920} defaultProps={{ storyboard: TESTE2 }} />
   </>
 );
