@@ -1,0 +1,14 @@
+import React from 'react';
+import { Composition } from 'remotion';
+import { Episodio, duracaoTotal } from './biblioteca/Episodio';
+import { Thumb } from './biblioteca/Thumb';
+import { EP001 } from './episodios/EP001';
+import { FPS } from './biblioteca/tema';
+
+export const Root: React.FC = () => (
+  <>
+    <Composition id="EP001-Longo" component={Episodio} durationInFrames={duracaoTotal(EP001)} fps={FPS} width={1920} height={1080} defaultProps={{ storyboard: EP001, vertical: false }} />
+    <Composition id="EP001-Short" component={Episodio} durationInFrames={duracaoTotal(EP001)} fps={FPS} width={1080} height={1920} defaultProps={{ storyboard: EP001, vertical: true }} />
+    <Composition id="Thumb" component={Thumb} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{ titulo: 'NUNCA OLHE PARA A BOMBA 3' }} />
+  </>
+);

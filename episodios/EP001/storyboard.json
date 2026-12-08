@@ -1,0 +1,18 @@
+{
+  "episodio": "EP001",
+  "observacao": "Storyboard de demonstração do pipeline (teaser). Será substituído pelo do agente 04.",
+  "cenas": [
+    { "id": "c01", "texto": "O papel colado no caixa tinha sete regras. A primeira dizia: nunca olhe para a bomba três depois da meia-noite.",
+      "cenario": "posto-noite", "personagens": [{ "id": "narrador", "pose": "parado", "expressao": "neutro", "x": 0.25 }],
+      "camera": { "tipo": "zoom-lento", "de": 1.0, "para": 1.12 }, "efeitos": ["vinheta", "grao"] },
+    { "id": "c02", "texto": "Às duas e quarenta, a lâmpada começou a piscar. E alguém parou na bomba três.",
+      "cenario": "posto-noite", "personagens": [{ "id": "narrador", "pose": "encolhido", "expressao": "medo", "x": 0.25 }, { "id": "vulto", "pose": "parado", "expressao": "neutro", "x": 0.76, "escala": 1.35, "cor": "#d7263d" }],
+      "camera": { "tipo": "zoom-lento", "de": 1.1, "para": 1.25 }, "efeitos": ["vinheta", "grao", "flicker"] },
+    { "id": "c03", "texto": "Eu não olhei. Mas ouvi passos vindo em direção à porta.",
+      "cenario": "posto-noite", "personagens": [{ "id": "narrador", "pose": "encolhido", "expressao": "medo", "x": 0.22 }, { "id": "vulto", "pose": "andando", "expressao": "neutro", "x": 0.6, "escala": 1.35, "cor": "#d7263d" }],
+      "camera": { "tipo": "tremor", "de": 1.2, "para": 1.2 }, "efeitos": ["vinheta", "grao", "flicker"] },
+    { "id": "c04", "texto": "A regra quatro dizia: se ele bater na porta, não responda. Ele bateu três vezes.",
+      "cenario": "posto-noite", "personagens": [{ "id": "narrador", "pose": "parado", "expressao": "surpresa", "x": 0.3 }],
+      "camera": { "tipo": "zoom-lento", "de": 1.0, "para": 1.3 }, "efeitos": ["vinheta", "grao"] }
+  ]
+}

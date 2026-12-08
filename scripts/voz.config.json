@@ -1,0 +1,6 @@
+{
+  "voice_id": "DEFINIR_COM_O_JOAO",
+  "model_id": "eleven_multilingual_v2",
+  "output_format": "mp3_44100_128",
+  "voice_settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true }
+}

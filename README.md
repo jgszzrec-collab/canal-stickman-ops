@@ -1,0 +1,42 @@
+# canal-stickman-ops
+
+Operação multiagente do canal dark de histórias narradas (suspense, terror, sobrevivência) com animação stickman, em pt-BR.
+
+Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
+
+## Como funciona
+
+- Cada agente tem um prompt em `agents/`. Uma sessão do Claude (thread do projeto) assume um agente, lê o prompt e trabalha num episódio.
+- Cada episódio tem uma pasta `episodios/EPxxx/`. Cada agente entrega UM arquivo nessa pasta por pull request.
+- O joao aprova dando merge. O merge libera o próximo agente (ver `agents/00-gestor.md`).
+
+## Fluxo de um episódio
+
+| Etapa | Agente | Entrega em `episodios/EPxxx/` |
+|---|---|---|
+| 1 | 01-tendencias | `pauta.md` |
+| 2 | 02-historia | `argumento.md` |
+| 3 | 03-roteirista | `roteiro.md`, `shorts.md` |
+| 4 | 04-diretor-de-cena | `storyboard.json` |
+| 5 | 05-voz | `audio/*.mp3`, `audio/timestamps.json` |
+| 6 | 06-animador-remotion | composição em `pipeline/src/episodios/EPxxx.tsx`, `render/longo.mp4` |
+| 7 | 07-som-e-final | `render/final.mp4`, `render/short-1..3.mp4` |
+| 8 | 08-seo-thumbnail | `publicacao.md`, `thumbs/*.png` |
+| 9 | 09-publicacao | link do vídeo em `publicacao.md` |
+| 10 | 10-analista | `relatorios/AAAA-MM-DD.md` |
+
+Aprovações do joao: depois de `pauta.md`, de `roteiro.md` e de `publicacao.md`.
+
+## Pipeline
+
+```bash
+cd pipeline && npm install
+npm run studio          # pré-visualização no navegador
+npm run render -- EP001 Longo   # ou Short; em máquina sem internet para baixar o Chrome, use REMOTION_BROWSER=/caminho/do/chrome-headless-shell
+```
+
+Voz: `ELEVENLABS_API_KEY=... node scripts/voz.mjs episodios/EP001` (a chave nunca vai para o repositório).
+
+## Regras do canal
+
+Ver `agents/biblia-do-canal.md`. Todo agente segue.
