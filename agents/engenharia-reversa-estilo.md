@@ -14,7 +14,7 @@ A unidade é **D = diâmetro da cabeça** (D = 257 px no quadro medido, abertura
 | Cabeça | círculo branco, contorno fino ≈ 0,012 D | Encosta direto no tronco, sem pescoço |
 | Tronco | **barra reta e comprida**: ≈ 0,72 D de altura e largura constante de ≈ 0,2 D | Não é trapézio nem feijão. É um traço grosso de ponta redonda |
 | Ombro | os braços saem **logo abaixo do queixo** | Todos saem do mesmo ponto, no topo do tronco |
-| Braços | barras de ≈ 0,14 D de grossura, ≈ 0,27 D + 0,25 D, com ponta redonda | Esticados em T medem ≈ 1,1 D de ponta a ponta. Cotovelo é dobra seca, sem mão |
+| Braços | (v8: traço fino ≈ 0,065 D, igual ao GIF) barras de ≈ 0,14 D de grossura, ≈ 0,27 D + 0,25 D, com ponta redonda | Esticados em T medem ≈ 1,1 D de ponta a ponta. Cotovelo é dobra seca, sem mão |
 | Pernas | **curtas** (≈ 0,4 D), juntas, de ≈ 0,1 D no quadril a ≈ 0,17 D no pé | Os dois pés redondos somam ≈ 0,35 D e só se separam no fim |
 
 - **Cor:** preto chapado, sem contorno no corpo, sem sombra e sem gradiente.
@@ -80,3 +80,12 @@ Use isto ao roteirizar e animar qualquer cena nova. Nada de copiar sequência, p
 6. **Câmera:** o plano sempre tem avanço lento e linear (de 5 a 10% no plano). A ênfase vem por **corte seco** para um plano mais fechado, nunca por zoom rápido.
 7. **Enquadramento:** o personagem fica centralizado e ocupa de 70 a 85% da altura. Em dupla, um de cada lado, olhando um pro outro.
 8. **Exemplo original:** `episodios/TAKE-ANIMACAO/take-v7.json`. O personagem entra, apresenta, debocha, aponta, para em silêncio, há um corte pra perto enquanto ele pensa, depois um corte de volta, um aceno, a ênfase e a saída.
+
+## 8. Ajuste v8 — traço fino (decisão do joao)
+Corpo afinado pra estética do GIF de referência (troll-dancing):
+- tronco, braços e pernas com ≈ 0,065–0,075 D de grossura;
+- pernas longas (0,82 D);
+- braços de 0,3 D + 0,27 D;
+- pé como tracinho virado pra fora.
+
+O resto do sistema continua igual: troca seca de pose, cabeça presa na frente do pescoço, braço na frente do rosto só ao acenar ou apontar, e câmera em avanço lento com corte seco.

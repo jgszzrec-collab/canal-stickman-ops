@@ -19,10 +19,11 @@ const ROSTOS = (banco as { rostos: Record<string, { arquivo: string; aspecto?: n
 
 const D = 150; // diâmetro da cabeça
 // Medidas tiradas pixel a pixel de quadros 720p (D = 257 px no quadro medido)
+// Traço fino, como no GIF de referência (troll-dancing): linhas ≈ 0,065 D, pernas longas, pé = tracinho pra fora
 const P = {
-  tronco: 0.68 * D, troncoLarg: 0.2 * D,
-  perna: 0.25 * D, pernaTopo: 0.12 * D, pe: 0.21 * D, quadrilX: 0.05 * D,
-  braco: 0.22 * D, antebraco: 0.2 * D, bracoGrossura: 0.15 * D, ombroDesce: 0, ombroX: 0.02 * D,
+  tronco: 0.68 * D, troncoLarg: 0.075 * D,
+  perna: 0.82 * D, pernaTopo: 0.065 * D, pe: 0.065 * D, peLen: 0.14 * D, quadrilX: 0.01 * D,
+  braco: 0.3 * D, antebraco: 0.27 * D, bracoGrossura: 0.065 * D, ombroDesce: 0, ombroX: 0,
 };
 
 // Poses-desenho de frente (graus: 0 = para baixo, positivo = para a direita da tela).
@@ -148,7 +149,12 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
   return (
     <g opacity={opacidade}>
       <g transform={`translate(${x * largura} ${y * altura + dy}) scale(${s * olhar * (1 + 0.1 * squash)} ${s * (1 - 0.15 * squash)}) translate(0 ${-chao})`}>
-        {[pE, pD].map((p, i) => <Capsula key={i} a={p.q} b={p.pe} wa={P.pernaTopo} wb={P.pe} cor={cor} />)}
+        {[pE, pD].map((p, i) => (
+          <g key={i}>
+            <Capsula a={p.q} b={p.pe} wa={P.pernaTopo} wb={P.pe} cor={cor} />
+            <Capsula a={p.pe} b={{ x: p.pe.x + (i === 0 ? -1 : 1) * P.peLen, y: p.pe.y }} wa={P.pe} wb={P.pe} cor={cor} />
+          </g>
+        ))}
         <Capsula a={{ x: 0, y: -P.troncoLarg * 0.3 }} b={topo} wa={P.troncoLarg} wb={P.troncoLarg} cor={cor} />
         {/* demais braços: atrás da cabeça (a cabeça cobre pescoço e ombro) */}
         {[bE, bD].filter((b) => !b.levantado).map(desenhaBraco)}
