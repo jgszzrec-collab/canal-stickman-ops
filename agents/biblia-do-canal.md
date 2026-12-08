@@ -22,8 +22,8 @@
 - Sem crianças ou animais em sofrimento, sem automutilação ou suicídio.
 - Nada copiado de creepypastas ou de outros canais. Lendas de domínio público só com ângulo próprio.
 
-## Formato principal: "incidente" animado (proposta, aguardando aprovação do joao)
-Inspirado na estrutura dos vídeos de "incidents" da internet, com personagem e arte 100% próprios. Nada de Trollface/Trollge ou qualquer personagem de terceiros.
+## Formato principal: "incidente" animado (aprovado pelo joao)
+Inspirado na estrutura dos vídeos de "incidents" da internet. Personagem: corpo stickman com os rostos do Banco de Rostos (estilo Trollface/Trollge), por decisão do joao em 08/12/2026, ciente do risco de claim de direitos autorais. O Analista acompanha claims no YouTube Studio e avisa o joao no primeiro sinal.
 
 - **Abertura:** cartela preta, serifada branca: `O incidente "Nome"` + data/hora em fonte mono cinza.
 - **Fases:** 5 a 8 fases numeradas (`FASE 1`…). Cada fase = uma cena animada numa janela no centro da tela + 1 frase curta em segunda pessoa ("Você…") embaixo.
