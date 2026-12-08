@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Sequence, Audio, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing, random } from 'remotion';
 import { CATALOGO_CENARIOS, CenarioId } from './Cenarios';
 import { Stickman, Pose, Angulos, angulosDaPose, misturar } from './Stickman';
-import { StickChains } from './StickChains';
+import { StickChains, angulosChains } from './StickChains';
 import { Vinheta, Grao, Flicker } from './Efeitos';
 import { Estatica, Scanlines, Glitch } from './Incidente';
 import { FPS } from './tema';
@@ -36,6 +36,9 @@ export type Camera = {
   transicao?: number; // segundos do movimento suave (padrão 0.8)
   holandes?: number; // inclinação em graus (dutch angle)
   tremor?: number; // 0..1 câmera na mão
+  zoom?: number; // multiplica o zoom do plano (ex.: 1.12 para um avanço lento)
+  y?: number; // foco vertical manual 0..1 no plano geral
+  linear?: boolean; // movimento constante até esta chave (avanço lento contínuo, sem aceleração)
   altura?: 'olho' | 'baixa' | 'alta'; // baixa = de baixo para cima (ameaça), alta = de cima (vulnerável)
 };
 export type Legenda = { t: number; ate: number; texto: string };
@@ -141,10 +144,10 @@ export const estadoAtor = (ator: Ator, acoes: Acao[], t: number): EstadoAtor => 
   }
   const [t1, p1] = poses[poses.length - 1];
   const p0 = poses.length > 1 ? poses[poses.length - 2][1] : p1;
-  const u = Math.min(1, Math.max(0, (t - t1) / (ator.estilo === 'chains' ? 0.2 : tempoMistura(p0, p1))));
-  // estilo chains: pose-a-pose rápido com leve passada do ponto (ease-out-back)
-  const k = ator.estilo === 'chains' && !['andando', 'correndo', 'dancando'].includes(p1) ? 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2) : ss(u);
-  const angulos = misturar(angulosDaPose(p0, fase, t), angulosDaPose(p1, fase, t), k);
+  // estilo chains: troca seca de desenho (sem intermediários), como na referência
+  const angulos = ator.estilo === 'chains'
+    ? angulosChains(p1, t, t1, poses.length)
+    : misturar(angulosDaPose(p0, fase, t), angulosDaPose(p1, fase, t), ss((t - t1) / tempoMistura(p0, p1)));
   return { x, pose: p1, olhar, rosto, dy, opacidade, corrupcao, angulos, squash };
 };
 
@@ -161,11 +164,11 @@ const camAlvo = (c: Camera, atores: Ator[], acoes: Acao[], t: number): EstadoCam
       cabeca = (baixa ? 0.15 : 0.27) * (a.escala ?? 1) - e.dy / H;
     }
   }
-  let fy = c.plano === 'geral' ? 0.5 : CHAO - (1 - FOCO_Y[c.plano]) * 0.55 * (c.plano === 'close' || c.plano === 'detalhe' ? 0.62 : 0.5);
+  let fy = c.plano === 'geral' ? (c.y ?? 0.5) : CHAO - (1 - FOCO_Y[c.plano]) * 0.55 * (c.plano === 'close' || c.plano === 'detalhe' ? 0.62 : 0.5);
   if (c.plano === 'close' || c.plano === 'detalhe') fy = CHAO - cabeca; // mira a cabeça real do ator (agachado, pulando)
   if (c.altura === 'baixa') fy += 0.08;
   if (c.altura === 'alta') fy -= 0.06;
-  return { zoom: ZOOM[c.plano], fx, fy, rot: c.holandes ?? 0, tremor: c.tremor ?? 0 };
+  return { zoom: ZOOM[c.plano] * (c.zoom ?? 1), fx, fy, rot: c.holandes ?? 0, tremor: c.tremor ?? 0 };
 };
 
 // Estado da câmera no tempo t, com cortes secos ou movimento suave entre planos
@@ -179,7 +182,7 @@ const estadoCamera = (cams: Camera[], atores: Ator[], acoes: Acao[], t: number):
   const u = Math.min(1, (t - lista[i].t) / dur);
   if (u >= 1) return atual;
   const antes = camAlvo(lista[i - 1], atores, acoes, t);
-  const e = suave(u);
+  const e = lista[i].linear ? u : suave(u);
   const mix = (a: number, b: number) => a + (b - a) * e;
   return { zoom: mix(antes.zoom, atual.zoom), fx: mix(antes.fx, atual.fx), fy: mix(antes.fy, atual.fy), rot: mix(antes.rot, atual.rot), tremor: mix(antes.tremor, atual.tremor) };
 };

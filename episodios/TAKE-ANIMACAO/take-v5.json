@@ -1,0 +1,40 @@
+{
+  "episodio": "TAKE-ANIMACAO-v5",
+  "trilha": "sfx/batida.mp3",
+  "volumeTrilha": 0.4,
+  "cenas": [
+    {
+      "id": "take-v5-estilo-chains",
+      "duracao": 10,
+      "cenario": "branco",
+      "atores": [{ "id": "voce", "x": 1.12, "rosto": "r10-feliz", "olhar": -1, "escala": 2.3, "estilo": "chains" }],
+      "acoes": [
+        { "t": 0.0, "ator": "voce", "tipo": "andar", "ate": 0.5, "dur": 1.5 },
+        { "t": 1.55, "ator": "voce", "tipo": "olhar", "lado": 1 },
+        { "t": 1.55, "ator": "voce", "tipo": "rosto", "rosto": "r13-zoeiro" },
+        { "t": 1.55, "ator": "voce", "tipo": "pose", "pose": "abertos" },
+        { "t": 2.05, "ator": "voce", "tipo": "pose", "pose": "cobrindo" },
+        { "t": 2.55, "ator": "voce", "tipo": "pose", "pose": "agachado" },
+        { "t": 3.05, "ator": "voce", "tipo": "pose", "pose": "encolhido" },
+        { "t": 3.55, "ator": "voce", "tipo": "rosto", "rosto": "r12-debochado" },
+        { "t": 3.55, "ator": "voce", "tipo": "pose", "pose": "parado" },
+        { "t": 4.0, "ator": "voce", "tipo": "pose", "pose": "apontando" },
+        { "t": 4.8, "ator": "voce", "tipo": "rosto", "rosto": "r09-inexpressivo" },
+        { "t": 4.8, "ator": "voce", "tipo": "pose", "pose": "falando" },
+        { "t": 5.8, "ator": "voce", "tipo": "rosto", "rosto": "r10-feliz" },
+        { "t": 5.8, "ator": "voce", "tipo": "pose", "pose": "acenando" },
+        { "t": 7.0, "ator": "voce", "tipo": "rosto", "rosto": "r12-debochado" },
+        { "t": 7.0, "ator": "voce", "tipo": "pose", "pose": "ombros" },
+        { "t": 7.8, "ator": "voce", "tipo": "rosto", "rosto": "r13-zoeiro" },
+        { "t": 7.8, "ator": "voce", "tipo": "pose", "pose": "comemorando" },
+        { "t": 9.0, "ator": "voce", "tipo": "pose", "pose": "abertos" },
+        { "t": 9.5, "ator": "voce", "tipo": "pose", "pose": "parado" }
+      ],
+      "camera": [
+        { "t": 0, "plano": "geral", "x": 0.5, "y": 0.5 },
+        { "t": 0.01, "plano": "geral", "x": 0.5, "y": 0.52, "zoom": 1.1, "linear": true, "transicao": 9.99 }
+      ],
+      "sons": []
+    }
+  ]
+}

@@ -88,7 +88,7 @@ Referências de mercado ([AIR Media-Tech](https://air.io/en/youtube-hacks/advanc
 
 ## 9. Referência rápida do motor v2
 
-Exemplo atual (referência de fluidez: fundo claro, corpo preto, personagem centralizado, câmera parada): `episodios/TAKE-ANIMACAO/take-v4.json`. Cenário `branco`.
+Exemplo atual (referência de fluidez: fundo claro, corpo preto, personagem centralizado, câmera parada): `episodios/TAKE-ANIMACAO/take-v5.json`. Cenário `branco`.
 
 **Câmera no canal:** sem zoom desnecessário. Padrão = plano `geral` parado com o personagem centralizado (`x: 0.5`), corpo `estilo: "chains"` ocupando 80 a 90% da altura (ver engenharia-reversa-estilo.md). Mudança de plano só por corte seco e só na reação ou revelação.
 

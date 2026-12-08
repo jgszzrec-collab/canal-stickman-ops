@@ -4,31 +4,31 @@ Base de análise: os 3 vídeos mais vistos do canal ("Kids in 2026", "The First 
 
 > **Regra do canal:** copiamos a *construção* (proporção, traço, ritmo, linguagem de edição). Os rostos continuam sendo os do nosso Banco de Rostos. Não usamos personagens, logos, falas nem cenários dele.
 
-## 1. Construção do personagem
+## 1. Construção do personagem (v2, medida em quadros 720p a 30 fps)
 
-A unidade é **D = diâmetro da cabeça**. Medidas tiradas de um personagem de corpo inteiro parado (D = 300 px no quadro de 720p):
+A unidade é **D = diâmetro da cabeça** (D = 257 px no quadro medido, abertura do "First Day of School").
 
 | Parte | Medida | Observação |
 |---|---|---|
-| Altura total | ≈ 2,0 D | A cabeça é **metade do corpo** |
-| Cabeça | círculo branco, contorno preto ≈ 0,02 D | Sem pescoço: a cabeça encosta direto no tronco |
-| Tronco | ≈ 0,42 D de altura, ≈ 0,30 D de largura no topo | Silhueta **preta cheia, sem contorno** |
-| Braços caídos | ≈ 0,38 D, grossura ≈ 0,13 D | Grudados no tronco. Formam o "alargamento" da silhueta até ≈ 0,41 D |
-| Braço erguido | até ≈ 0,5 D | O braço **estica** quando gesticula (borracha) |
-| Mãos | não existem | Ponta redonda. Mão só aparece como objeto (luva branca, controle, celular) |
-| Pernas | ≈ 0,58 D, de ≈ 0,10 D no quadril a ≈ 0,18 D no pé | Engrossam pra baixo, encostadas uma na outra, com pé redondo e sem sapato |
+| Altura total | ≈ 2,1 D | A cabeça é quase metade do corpo |
+| Cabeça | círculo branco, contorno fino ≈ 0,012 D | Encosta direto no tronco, sem pescoço |
+| Tronco | **barra reta e comprida**: ≈ 0,72 D de altura e largura constante de ≈ 0,2 D | Não é trapézio nem feijão. É um traço grosso de ponta redonda |
+| Ombro | os braços saem **logo abaixo do queixo** | Todos saem do mesmo ponto, no topo do tronco |
+| Braços | barras de ≈ 0,14 D de grossura, ≈ 0,27 D + 0,25 D, com ponta redonda | Esticados em T medem ≈ 1,1 D de ponta a ponta. Cotovelo é dobra seca, sem mão |
+| Pernas | **curtas** (≈ 0,4 D), juntas, de ≈ 0,1 D no quadril a ≈ 0,17 D no pé | Os dois pés redondos somam ≈ 0,35 D e só se separam no fim |
 
-- **Cor:** preto puro #000, sem sombra, sem gradiente e sem contorno no corpo. O único contorno é o da cabeça.
-- **Rosto:** olhos grandes pretos (círculo, retângulo ou meia-lua) com linha de pálpebra; boca pequena (traço) ou aberta com contorno. A emoção está quase toda nos olhos. *No nosso canal, os rostos Trollface do banco substituem esse rosto.*
-- **Variação entre personagens:** só acessórios por cima da cabeça (boné, gorro, óculos, cabelo, bigode), objetos na mão (foto real recortada) e às vezes sapato real no pé. O corpo é sempre o mesmo.
+- **Cor:** preto chapado, sem contorno no corpo, sem sombra e sem gradiente.
+- **Encaixe:** a silhueta é "cabeça grande + um pau grosso + duas perninhas". Braços caídos ficam colados ao tronco e formam um sino.
 
-## 2. Animação e movimento
+## 2. Animação (contada quadro a quadro)
 
-- **Pose a pose, não ciclos.** O personagem fica quase parado e muda de pose rápido, em cerca de 0,2 s com leve passada do ponto, e segura a pose. Gestos: estender o braço com objeto, apontar, braços abertos, ombros, mão no rosto.
-- **Movimento contínuo vem da câmera e do rosto:** quase todo plano tem um **avanço lento constante** (push-in de cerca de 5 a 10% em 3 ou 4 s) ou uma panorâmica leve. A boca mexe na fala e os olhos trocam de forma nas reações.
-- **Idle discreto:** balanço mínimo da cabeça e do tronco. Ninguém fica 100% congelado.
-- **Quase não anda.** Entra e sai de quadro com deslize ou corte. O corpo raramente faz ciclo de caminhada completo.
-- **Quadros únicos:** de 21 a 25 por segundo (a 30 fps), ou seja, é interpolação suave (rig vetorial), não animação "em dois".
+- **As poses são TROCADAS, não animadas.** De um quadro pro outro o braço pula de "caído" pra "em T" pra "cruzado" pra "mão na cintura", sem nenhum quadro intermediário. Na abertura, as trocas acontecem nos quadros 5, 14, 24, 38, 39 e 56.
+- **Cada pose fica segurada de 8 a 20 quadros** (0,3 a 0,7 s).
+- **Durante a pose segurada há um deslize leve:** os braços em T giram uns 3 a 5° ao longo dos quadros. Por isso nunca parece congelado.
+- **O rosto troca junto** (olhos ou boca) no mesmo quadro da pose.
+- **Caminhada:** o corpo desliza na horizontal em velocidade constante enquanto as pernas alternam **2 desenhos** (juntas e abertas) a cada 3 quadros. Cabeça e braços quase não mexem.
+- **A fluidez vem da câmera:** em quase todo plano há um avanço ou panorâmica contínua. Na abertura a cabeça cresce de 232 para 310 px em 2 s; nos diálogos o avanço é mais lento, de 5 a 15% em 3 ou 4 s.
+- Na conta de quadros únicos, 21 a 25 de cada 30 mudam, mas por causa da câmera e não porque o boneco tenha intermediários.
 
 ## 3. Cenários
 
@@ -50,12 +50,11 @@ A unidade é **D = diâmetro da cabeça**. Medidas tiradas de um personagem de c
 
 ## 6. Como aplicamos no motor (Remotion)
 
-- `estilo: "chains"` no ator usa `pipeline/src/biblioteca/StickChains.tsx`, que traz as proporções acima, os membros em cápsulas afuniladas, o braço de borracha e o braço erguido na frente da cabeça.
-- Transição de pose de 0,2 s com *ease-out-back*.
-- Poses novas: `acenando`, `abertos`, `ombros` e `falando`. O `parado` agora é de frente, com os braços ao lado do corpo.
+- `estilo: "chains"` no ator usa `StickChains.tsx`: corpo com as medidas acima e a biblioteca de poses-desenho `POSES_CHAINS`, com troca seca de pose, deslize durante a pose, aceno e comemoração em 2 desenhos alternados e caminhada com 2 desenhos de perna a cada 3 quadros.
+- Poses: `parado`, `abertos` (T), `cobrindo` (cruzado), `agachado` (mão na cintura), `encolhido`, `apontando`, `falando` (mão no queixo), `acenando`, `ombros`, `comemorando` e `susto`.
+- Câmera: `zoom`, `y` e `linear: true` permitem o avanço lento e constante da referência.
 - Cenário `branco` (branco liso, sem chão desenhado), personagem com pés perto da borda de baixo (`y = 0,94`).
-- Exemplo: `episodios/TAKE-ANIMACAO/take-v4.json`.
+- Exemplo: `episodios/TAKE-ANIMACAO/take-v5.json`.
 - **Pendências:**
-  - Avanço lento de câmera opcional (a referência usa; o joao pediu "sem zoom desnecessário", então está desligado até ele aprovar).
   - Boca mexendo na fala (trocar rosto por sílaba quando tiver voz).
   - Fundo com foto real e quadro branco com vareta.

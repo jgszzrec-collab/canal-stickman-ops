@@ -11,6 +11,7 @@ import { TAKE } from './episodios/TAKE';
 import { TAKE2 } from './episodios/TAKE2';
 import { TAKE3 } from './episodios/TAKE3';
 import { TAKE4 } from './episodios/TAKE4';
+import { TAKE5 } from './episodios/TAKE5';
 import { EpisodioV2View, duracaoEpisodioV2 } from './biblioteca/Motor';
 
 export const Root: React.FC = () => (
@@ -30,5 +31,7 @@ export const Root: React.FC = () => (
     <Composition id="TAKE3-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE3)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE3 }} />
     <Composition id="TAKE4-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE4)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE4 }} />
     <Composition id="TAKE4-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE4)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE4 }} />
+    <Composition id="TAKE5-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE5)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE5 }} />
+    <Composition id="TAKE5-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE5)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE5 }} />
   </>
 );

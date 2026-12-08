@@ -1,22 +1,86 @@
 import React from 'react';
-import { staticFile, useCurrentFrame } from 'remotion';
+import { staticFile } from 'remotion';
 import banco from './rostos.json';
-import type { Angulos } from './Stickman';
+import type { Angulos, Pose } from './Stickman';
 
 // ---------------------------------------------------------------------------
-// Corpo "estilo chains": silhueta preta CHEIA (sem contorno), membros grossos
-// com pontas redondas, pernas que engrossam até o pé, cabeça = 50% da altura.
-// Proporções medidas quadro a quadro nos vídeos de referência
-// (ver agents/engenharia-reversa-estilo.md). Unidade base: D = diâmetro da cabeça.
+// Corpo "estilo chains" (v2, medido a 30 fps nos vídeos de referência).
+// Construção: cabeça círculo (D); tronco = barra preta reta e comprida, largura
+// constante, presa direto embaixo da cabeça; braços = barras grossas com ponta
+// redonda saindo logo abaixo do queixo; pernas curtas, juntas, que alargam até
+// pés redondos. Tudo preto chapado, sem contorno, sem mão.
+// Animação: poses-desenho TROCADAS NA HORA (sem intermediários), seguradas de
+// 8 a 20 quadros, com um leve "deslize" durante a pose; caminhada = corpo
+// desliza enquanto as pernas alternam 2 desenhos a cada 3 quadros.
+// Detalhes em agents/engenharia-reversa-estilo.md.
 // ---------------------------------------------------------------------------
 
 const ROSTOS = (banco as { rostos: Record<string, { arquivo: string }> }).rostos;
 
 const D = 150; // diâmetro da cabeça
+// Medidas tiradas pixel a pixel de quadros 720p (D = 257 px no quadro medido)
 const P = {
-  tronco: 0.39 * D, ombroLarg: 0.37 * D, quadrilLarg: 0.3 * D,
-  coxa: 0.29 * D, canela: 0.28 * D, pernaTopo: 0.125 * D, joelho: 0.15 * D, pe: 0.24 * D, quadrilX: 0.065 * D,
-  braco: 0.2 * D, antebraco: 0.2 * D, bracoGrossura: 0.15 * D, ombroX: 0.11 * D, ombroDesce: 0.25 * D,
+  tronco: 0.72 * D, troncoLarg: 0.26 * D,
+  perna: 0.4 * D, pernaTopo: 0.125 * D, pe: 0.2 * D, quadrilX: 0.06 * D,
+  braco: 0.27 * D, antebraco: 0.25 * D, bracoGrossura: 0.17 * D, ombroDesce: 0.07 * D,
+};
+
+// Poses-desenho de frente (graus: 0 = para baixo, positivo = para a direita da tela).
+// bE = braço da esquerda da tela, bD = da direita. [braço, antebraço relativo].
+type PoseC = { bE: [number, number]; bD: [number, number]; pE: number; pD: number; tronco: number; cabeca: number };
+const ABAIXO: PoseC = { bE: [-14, 0], bD: [14, 0], pE: -4, pD: 4, tronco: 0, cabeca: 0 };
+export const POSES_CHAINS: Partial<Record<Pose, PoseC[]>> = {
+  parado: [ABAIXO],
+  // T: braços esticados quase na horizontal
+  abertos: [{ bE: [-84, 0], bD: [84, 0], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
+  // braços cruzados no peito
+  cobrindo: [{ bE: [-28, 112], bD: [28, -112], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
+  // "sei lá": braços baixos abertos, antebraços pra cima
+  ombros: [{ bE: [-50, -78], bD: [50, 78], pE: -4, pD: 4, tronco: 0, cabeca: 8 }],
+  apontando: [{ bE: [-14, 0], bD: [88, 0], pE: -4, pD: 4, tronco: -2, cabeca: -4 }],
+  // mão no queixo (pensando / deboche)
+  falando: [{ bE: [-14, 0], bD: [24, 158], pE: -4, pD: 4, tronco: 0, cabeca: 6 }],
+  // aceno: 2 desenhos alternando
+  acenando: [
+    { bE: [-14, 0], bD: [100, 45], pE: -4, pD: 4, tronco: -2, cabeca: -6 },
+    { bE: [-14, 0], bD: [100, 75], pE: -4, pD: 4, tronco: -2, cabeca: -6 },
+  ],
+  // comemorar: braços pra cima abertos, 2 desenhos alternando
+  comemorando: [
+    { bE: [-115, -30], bD: [115, 30], pE: -8, pD: 8, tronco: 0, cabeca: -4 },
+    { bE: [-100, -50], bD: [100, 50], pE: -4, pD: 4, tronco: 0, cabeca: 4 },
+  ],
+  // mãos na cintura (quadro medido): braço na horizontal, antebraço caindo
+  agachado: [{ bE: [-90, 84], bD: [90, -84], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
+  // braços baixos abertos pra frente
+  encolhido: [{ bE: [-38, -52], bD: [38, 52], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
+  susto: [{ bE: [-130, -20], bD: [130, 20], pE: -10, pD: 10, tronco: 0, cabeca: 0 }],
+};
+const QUADROS_ALTERNA: Partial<Record<Pose, number>> = { acenando: 5, comemorando: 6, andando: 3, correndo: 2 };
+
+// Ângulos do quadro: troca seca de desenho + deslize leve durante a pose segurada
+export const angulosChains = (pose: Pose, t: number, tInicioPose: number, nPose: number): Angulos => {
+  const quadro = Math.floor((t - tInicioPose) * 30);
+  let base: PoseC;
+  if (pose === 'andando' || pose === 'correndo') {
+    const passo = Math.floor(quadro / (QUADROS_ALTERNA[pose] ?? 3)) % 2;
+    const abre = pose === 'correndo' ? 22 : 13;
+    base = { ...ABAIXO, bE: passo ? [-20, 0] : [-8, 0], bD: passo ? [8, 0] : [20, 0], pE: passo ? -abre : -2, pD: passo ? abre : 2 };
+  } else {
+    const lista = POSES_CHAINS[pose] ?? POSES_CHAINS.parado!;
+    base = lista[Math.floor(quadro / (QUADROS_ALTERNA[pose] ?? 1000)) % lista.length];
+  }
+  // deslize durante a pose: gira devagar (até ~3°), sentido alterna a cada pose
+  const sentido = nPose % 2 ? 1 : -1;
+  const d = sentido * Math.min(3, (t - tInicioPose) * 2.5);
+  return {
+    tronco: base.tronco + d * 0.4,
+    cabeca: base.cabeca + d * 0.8,
+    bE: [base.bE[0] + d, base.bE[1]],
+    bD: [base.bD[0] + d, base.bD[1]],
+    pE: [base.pE, 0],
+    pD: [base.pD, 0],
+  };
 };
 
 type Pt = { x: number; y: number };
@@ -41,70 +105,53 @@ type Props = {
   angulos: Angulos; rosto?: string; olhar?: 1 | -1; dy?: number; opacidade?: number; squash?: number; cor?: string;
 };
 
-export const StickChains: React.FC<Props> = ({ x, y = 0.94, escala = 1, largura, altura, angulos: a, rosto, olhar = 1, dy = 0, opacidade = 1, squash = 0, cor = '#000000' }) => {
-  const f = useCurrentFrame();
+export const StickChains: React.FC<Props> = ({ x, y = 0.93, escala = 1, largura, altura, angulos: a, rosto, olhar = 1, dy = 0, opacidade = 1, squash = 0, cor = '#000000' }) => {
   const s = (altura / 1080) * escala;
-  const respira = Math.sin(f / 18) * 1.2;
 
-  // pernas
-  const perna = (hx: number, [sup, inf]: [number, number]) => {
+  // pernas: do quadril (0,0) até o pé, alargando
+  const perna = (hx: number, ang: number) => {
     const q = { x: hx, y: 0 };
-    const j = vec(sup, P.coxa), p = vec(sup + inf, P.canela);
-    const joelho = { x: q.x + j.x, y: q.y + j.y };
-    return { q, joelho, pe: { x: joelho.x + p.x, y: joelho.y + p.y } };
+    const v = vec(ang, P.perna);
+    return { q, pe: { x: q.x + v.x, y: q.y + v.y } };
   };
-  const pE = perna(-P.quadrilX, a.pE), pD = perna(P.quadrilX, a.pD);
+  const pE = perna(-P.quadrilX, a.pE[0]), pD = perna(P.quadrilX, a.pD[0]);
   const chao = Math.max(pE.pe.y, pD.pe.y) + P.pe / 2;
 
-  // tronco (cápsula do quadril ao ombro)
+  // tronco reto do quadril até a base da cabeça
   const topo = vec(180 + a.tronco, P.tronco);
-  const ombro = { x: topo.x, y: topo.y + respira };
-  const ux = topo.x / P.tronco, uy = topo.y / P.tronco; // direção do tronco
-  const px = -uy, py = ux; // perpendicular
-  const ombroPt = (lado: number) => ({
-    x: ombro.x + px * lado * P.ombroX - ux * P.ombroDesce,
-    y: ombro.y + py * lado * P.ombroX - uy * P.ombroDesce,
-  });
-  const braco = (o: Pt, [sup, inf]: [number, number]) => {
-    // braço "de borracha": estica quando levanta (na referência o braço erguido mede ~0,5D, caído ~0,38D)
-    const ergue = Math.min(1, Math.max(0, (Math.abs(sup) - 30) / 70));
-    const c = vec(sup, P.braco * (1 + 1.3 * ergue)), m = vec(sup + inf, P.antebraco * (1 + 0.45 * ergue));
-    const cot = { x: o.x + c.x, y: o.y + c.y };
-    return { o, cot, mao: { x: cot.x + m.x, y: cot.y + m.y }, frente: Math.abs(sup) > 95 || cot.y + m.y < o.y - 0.3 * D };
+  const ux = topo.x / P.tronco, uy = topo.y / P.tronco;
+  const ombro = { x: topo.x - ux * P.ombroDesce, y: topo.y - uy * P.ombroDesce };
+  const braco = ([sup, inf]: [number, number]) => {
+    const c = vec(sup, P.braco), m = vec(sup + inf, P.antebraco);
+    const cot = { x: ombro.x + c.x, y: ombro.y + c.y };
+    const mao = { x: cot.x + m.x, y: cot.y + m.y };
+    return { cot, mao, frente: mao.y < ombro.y + 0.08 * D && Math.abs(mao.x) < 0.25 * D };
   };
-  const bE = braco(ombroPt(-1), a.bE), bD = braco(ombroPt(1), a.bD);
+  const bE = braco(a.bE), bD = braco(a.bD);
 
-  // cabeça: o rosto encosta no topo do tronco (sem pescoço)
+  // cabeça encostada no topo do tronco (sem pescoço)
   const R = D / 2;
-  const dir = vec(180 + a.tronco, R * 0.78);
-  const cab = { x: ombro.x + dir.x, y: ombro.y + dir.y };
+  const dir = vec(180 + a.tronco, R * 0.92);
+  const cab = { x: topo.x + dir.x, y: topo.y + dir.y };
 
   const w = P.bracoGrossura;
-  const desenhaBraco = (b: { o: Pt; cot: Pt; mao: Pt }, i: number) => (
+  const desenhaBraco = (b: { cot: Pt; mao: Pt }, i: number) => (
     <g key={i}>
-      <Capsula a={b.o} b={b.cot} wa={w} wb={w} cor={cor} />
-      <Capsula a={b.cot} b={b.mao} wa={w} wb={w * 1.04} cor={cor} />
+      <Capsula a={ombro} b={b.cot} wa={w} wb={w} cor={cor} />
+      <Capsula a={b.cot} b={b.mao} wa={w} wb={w} cor={cor} />
     </g>
   );
   return (
     <g opacity={opacidade}>
       <g transform={`translate(${x * largura} ${y * altura + dy}) scale(${s * olhar * (1 + 0.1 * squash)} ${s * (1 - 0.15 * squash)}) translate(0 ${-chao})`}>
-        {/* pernas: engrossam do quadril até o pé redondo */}
-        {[pE, pD].map((p, i) => (
-          <g key={i}>
-            <Capsula a={p.q} b={p.joelho} wa={P.pernaTopo} wb={P.joelho} cor={cor} />
-            <Capsula a={p.joelho} b={p.pe} wa={P.joelho} wb={P.pe} cor={cor} />
-          </g>
-        ))}
-        {/* tronco */}
-        <Capsula a={{ x: 0, y: 0 }} b={ombro} wa={P.quadrilLarg} wb={P.ombroLarg} cor={cor} />
-        {/* braços: tubo grosso, ponta redonda, sem mão. Braço erguido passa NA FRENTE da cabeça (senão some atrás dela) */}
+        {[pE, pD].map((p, i) => <Capsula key={i} a={p.q} b={p.pe} wa={P.pernaTopo} wb={P.pe} cor={cor} />)}
+        <Capsula a={{ x: 0, y: -P.troncoLarg * 0.3 }} b={topo} wa={P.troncoLarg} wb={P.troncoLarg} cor={cor} />
         {[bE, bD].filter((b) => !b.frente).map(desenhaBraco)}
         <g transform={`rotate(${a.cabeca} ${cab.x} ${cab.y})`}>
           {rosto && ROSTOS[rosto] ? (
-            <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={cab.x - R * 1.42} y={cab.y - R * 1.38} width={R * 2.84} height={R * 2.84} preserveAspectRatio="xMidYMid meet" />
+            <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={cab.x - R * 1.32} y={cab.y - R * 1.3} width={R * 2.64} height={R * 2.64} preserveAspectRatio="xMidYMid meet" />
           ) : (
-            <circle cx={cab.x} cy={cab.y} r={R} fill="#fff" stroke={cor} strokeWidth={0.02 * D} />
+            <circle cx={cab.x} cy={cab.y} r={R} fill="#fff" stroke={cor} strokeWidth={0.012 * D} />
           )}
         </g>
         {[bE, bD].filter((b) => b.frente).map(desenhaBraco)}
