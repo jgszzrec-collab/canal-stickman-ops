@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Sequence, Audio, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing, random } from 'remotion';
 import { CATALOGO_CENARIOS, CenarioId } from './Cenarios';
 import { Stickman, Pose, Angulos, angulosDaPose, misturar } from './Stickman';
+import { StickChains } from './StickChains';
 import { Vinheta, Grao, Flicker } from './Efeitos';
 import { Estatica, Scanlines, Glitch } from './Incidente';
 import { FPS } from './tema';
@@ -11,7 +12,7 @@ import { FPS } from './tema';
 // Uma cena é descrita em JSON (ver CATALOGO.md, seção "Motor v2").
 // ---------------------------------------------------------------------------
 
-export type Ator = { id: string; x: number; rosto?: string; cor?: string; escala?: number; olhar?: 1 | -1; pose?: Pose; visivel?: boolean; corrupcao?: number };
+export type Ator = { id: string; x: number; rosto?: string; cor?: string; escala?: number; olhar?: 1 | -1; pose?: Pose; visivel?: boolean; corrupcao?: number; estilo?: 'chains' };
 
 export type Acao =
   | { t: number; ator: string; tipo: 'andar' | 'correr' | 'rastejar'; ate: number; dur: number }
@@ -140,7 +141,9 @@ export const estadoAtor = (ator: Ator, acoes: Acao[], t: number): EstadoAtor => 
   }
   const [t1, p1] = poses[poses.length - 1];
   const p0 = poses.length > 1 ? poses[poses.length - 2][1] : p1;
-  const k = ss((t - t1) / tempoMistura(p0, p1));
+  const u = Math.min(1, Math.max(0, (t - t1) / (ator.estilo === 'chains' ? 0.2 : tempoMistura(p0, p1))));
+  // estilo chains: pose-a-pose rápido com leve passada do ponto (ease-out-back)
+  const k = ator.estilo === 'chains' && !['andando', 'correndo', 'dancando'].includes(p1) ? 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2) : ss(u);
   const angulos = misturar(angulosDaPose(p0, fase, t), angulosDaPose(p1, fase, t), k);
   return { x, pose: p1, olhar, rosto, dy, opacidade, corrupcao, angulos, squash };
 };
@@ -220,7 +223,9 @@ const CenaView: React.FC<{ cena: CenaV2 }> = ({ cena }) => {
           {atores.map((a) => {
             const e = estadoAtor(a, acoes, t);
             return (
-              <Stickman key={a.id} x={e.x} pose={e.pose} olhar={e.olhar} dy={e.dy} opacidade={e.opacidade}
+              a.estilo === 'chains' ? (
+                <StickChains key={a.id} x={e.x} olhar={e.olhar} dy={e.dy} opacidade={e.opacidade} rosto={e.rosto} escala={a.escala} angulos={e.angulos} squash={e.squash} largura={W} altura={H} />
+              ) : <Stickman key={a.id} x={e.x} pose={e.pose} olhar={e.olhar} dy={e.dy} opacidade={e.opacidade}
                 rosto={e.rosto} cor={a.cor ?? '#111111'} escala={a.escala} corrupcao={e.corrupcao} angulos={e.angulos} squash={e.squash} cartoon largura={W} altura={H} />
             );
           })}

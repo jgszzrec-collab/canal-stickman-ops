@@ -5,7 +5,7 @@ import banco from './rostos.json';
 const ROSTOS = (banco as { rostos: Record<string, { arquivo: string }> }).rostos;
 import { cores } from './tema';
 
-export type Pose = 'parado' | 'andando' | 'correndo' | 'encolhido' | 'apontando' | 'susto' | 'agachado' | 'cobrindo' | 'dancando' | 'pulando' | 'comemorando' | 'pouso';
+export type Pose = 'parado' | 'andando' | 'correndo' | 'encolhido' | 'apontando' | 'susto' | 'agachado' | 'cobrindo' | 'dancando' | 'pulando' | 'comemorando' | 'pouso' | 'acenando' | 'ombros' | 'abertos' | 'falando';
 export type Expressao = 'neutro' | 'medo' | 'surpresa' | 'alivio';
 
 type Props = {
@@ -84,7 +84,7 @@ export const angulosDaPose = (pose: Pose, fase: number, t: number): Angulos => {
       return { tronco: 18, bE: [60, 40], bD: [-40, -40], pE: [55, -100], pD: [-30, -70], cabeca: 6 };
     case 'comemorando': {
       const d = t * 2 * Math.PI * 2;
-      return { tronco: 4 * Math.sin(d), bE: [160 + 12 * Math.sin(d), 20], bD: [-160 - 12 * Math.sin(d), -20], pE: [14, -12 - 10 * Math.max(0, Math.sin(d))], pD: [-14, -12 - 10 * Math.max(0, -Math.sin(d))], cabeca: 10 * Math.sin(d) };
+      return { tronco: 4 * Math.sin(d), bE: [-100 - 6 * Math.sin(d), -55], bD: [100 - 6 * Math.sin(d), 55], pE: [-8, -6 - 14 * Math.max(0, Math.sin(d))], pD: [8, 6 + 14 * Math.max(0, -Math.sin(d))], cabeca: 10 * Math.sin(d) };
     }
     case 'encolhido':
       return { tronco: 22 + resp, bE: [35, 110], bD: [20, 115], pE: [80, -120], pD: [65, -125], cabeca: 10 };
@@ -95,9 +95,21 @@ export const angulosDaPose = (pose: Pose, fase: number, t: number): Angulos => {
     case 'cobrindo':
       return { tronco: 8 + resp, bE: [160, 40], bD: [175, 30], pE: [10, -4], pD: [-10, -4], cabeca: 12 };
     case 'apontando':
-      return { tronco: 0 + 0.6 * resp, bE: [12, 8], bD: [95, 0], pE: [8, -2], pD: [-8, -2], cabeca: 0 };
-    default: // parado: respiração e leve troca de peso
-      { const b = Math.sin(t * 2 * Math.PI * 0.9); return { tronco: 3 * Math.sin(t * 1.3), bE: [18 + 6 * b, 30 + 10 * b], bD: [-18 - 6 * b, -30 - 10 * b], pE: [8, -10 - 8 * Math.max(0, b)], pD: [-8, -10 - 8 * Math.max(0, -b)], cabeca: 6 * Math.sin(t * 1.7) }; }
+      return { tronco: 0 + 0.6 * resp, bE: [-6, 4], bD: [95, -4], pE: [-4, 1], pD: [4, -1], cabeca: 4 };
+    case 'acenando': { // braço direito no alto, antebraço balançando
+      const w = Math.sin(t * 2 * Math.PI * 2.2);
+      return { tronco: -5 + resp, bE: [-8, 4], bD: [80, 60 + 15 * w], pE: [-6, 0], pD: [6, 0], cabeca: -12 + 2 * w };
+    }
+    case 'ombros': // "sei lá": cotovelos pra fora, antebraços pra cima
+      return { tronco: 0, bE: [-58, -62], bD: [58, 62], pE: [-4, 1], pD: [4, -1], cabeca: 14 + 1.5 * resp };
+    case 'abertos': // braços abertos apresentando
+      return { tronco: 0 + 0.5 * resp, bE: [-100, -48], bD: [100, 48], pE: [-7, 0], pD: [7, 0], cabeca: -5 };
+    case 'falando': { // gesticula com uma mão enquanto fala
+      const g = Math.sin(t * 2 * Math.PI * 0.8), g2 = Math.sin(t * 2 * Math.PI * 1.6 + 1);
+      return { tronco: 1.5 * g, bE: [-6, 4], bD: [38 + 8 * g, 72 + 14 * g2], pE: [-4, 1], pD: [4, -1], cabeca: 5 * g };
+    }
+    default: // parado (de frente): braços caídos ao lado do corpo, respiração e leve troca de peso
+      { const b = Math.sin(t * 2 * Math.PI * 0.45); return { tronco: 1.5 * b, bE: [-14 - 2 * b, 6], bD: [14 - 2 * b, -6], pE: [-6 + b, 0], pD: [6 + b, 0], cabeca: 3 * Math.sin(t * 1.1) }; }
   }
 };
 

@@ -88,9 +88,9 @@ Referências de mercado ([AIR Media-Tech](https://air.io/en/youtube-hacks/advanc
 
 ## 9. Referência rápida do motor v2
 
-Exemplo atual (referência de fluidez: fundo claro, corpo preto, personagem centralizado, câmera parada): `episodios/TAKE-ANIMACAO/take-v3.json`. Cenário `estudio-branco`.
+Exemplo atual (referência de fluidez: fundo claro, corpo preto, personagem centralizado, câmera parada): `episodios/TAKE-ANIMACAO/take-v4.json`. Cenário `branco`.
 
-**Câmera no canal:** sem zoom desnecessário. Padrão = plano `geral` parado com o personagem centralizado (`x: 0.5`, personagem ocupando boa parte da altura do quadro). Mudança de plano só por corte seco e só na reação ou revelação.
+**Câmera no canal:** sem zoom desnecessário. Padrão = plano `geral` parado com o personagem centralizado (`x: 0.5`), corpo `estilo: "chains"` ocupando 80 a 90% da altura (ver engenharia-reversa-estilo.md). Mudança de plano só por corte seco e só na reação ou revelação.
 
 **Animação:** o personagem nunca fica rígido. A dança usa poses-chave interpoladas (chute lateral, agachada com joelhos pra fora, braços dobrados com cotovelos abertos), cabeça inclinando bastante, e braços e cabeça atrasando um pouco em relação ao corpo. Membros são segmentos retos com articulação levemente arredondada, como no GIF de referência.
 

@@ -52,5 +52,8 @@ export const EstudioBranco: React.FC<P> = ({ largura: W, altura: H }) => {
   );
 };
 
-export const CATALOGO_CENARIOS = { 'posto-noite': PostoNoite, 'estudio-branco': EstudioBranco } as const;
+// Fundo branco liso, sem chão desenhado (como as telas brancas da referência)
+export const Branco: React.FC<P> = ({ largura: W, altura: H }) => <rect width={W} height={H} fill="#ffffff" />;
+
+export const CATALOGO_CENARIOS = { 'posto-noite': PostoNoite, 'estudio-branco': EstudioBranco, branco: Branco } as const;
 export type CenarioId = keyof typeof CATALOGO_CENARIOS;
