@@ -67,3 +67,16 @@ Algumas poses esticam o segmento (`lb`/`la` em `POSES_CHAINS`), como o desenho o
 - **Pendências:**
   - Boca mexendo na fala (trocar rosto por sílaba quando tiver voz).
   - Fundo com foto real e quadro branco com vareta.
+
+## 7. Regras pra criar vídeos ORIGINAIS com essa aparência
+
+Use isto ao roteirizar e animar qualquer cena nova. Nada de copiar sequência, personagem ou cenário da referência: só a linguagem.
+
+1. **Corpo sempre igual:** `estilo: "chains"` (cabeça presa no tronco, sem pescoço, braços saindo colados embaixo da cabeça). Personagens se diferenciam só por rosto, acessório e objeto na mão.
+2. **Cada frase da narração = 1 a 3 poses.** Troque a pose seco no início da frase ou da palavra-chave e segure de 0,3 a 1 s. Nunca anime o caminho entre poses.
+3. **Rosto troca junto com a pose,** seguindo a escalada do Banco de Rostos.
+4. **Ênfase = alternar 2 poses rápido** (0,3 s cada, por exemplo `abertos`/`encolhido`) em vez de um movimento grande.
+5. **Entrar e sair de quadro andando:** o corpo desliza e as pernas alternam a cada 3 quadros. Não existe caminhada no lugar.
+6. **Câmera:** o plano sempre tem avanço lento e linear (de 5 a 10% no plano). A ênfase vem por **corte seco** para um plano mais fechado, nunca por zoom rápido.
+7. **Enquadramento:** o personagem fica centralizado e ocupa de 70 a 85% da altura. Em dupla, um de cada lado, olhando um pro outro.
+8. **Exemplo original:** `episodios/TAKE-ANIMACAO/take-v7.json`. O personagem entra, apresenta, debocha, aponta, para em silêncio, há um corte pra perto enquanto ele pensa, depois um corte de volta, um aceno, a ênfase e a saída.

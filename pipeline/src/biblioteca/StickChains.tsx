@@ -15,7 +15,7 @@ import type { Angulos, Pose } from './Stickman';
 // Detalhes em agents/engenharia-reversa-estilo.md.
 // ---------------------------------------------------------------------------
 
-const ROSTOS = (banco as { rostos: Record<string, { arquivo: string }> }).rostos;
+const ROSTOS = (banco as { rostos: Record<string, { arquivo: string; aspecto?: number }> }).rostos;
 
 const D = 150; // diâmetro da cabeça
 // Medidas tiradas pixel a pixel de quadros 720p (D = 257 px no quadro medido)
@@ -135,8 +135,6 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
 
   // cabeça encostada no topo do tronco (sem pescoço)
   const R = D / 2;
-  const dir = vec(180 + a.tronco, R * 0.97);
-  const cab = { x: topo.x + dir.x, y: topo.y + dir.y };
 
   const w = P.bracoGrossura;
   const desenhaBraco = (b: { o: Pt; cot: Pt; mao: Pt }, i: number) => (
@@ -150,15 +148,17 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
       <g transform={`translate(${x * largura} ${y * altura + dy}) scale(${s * olhar * (1 + 0.1 * squash)} ${s * (1 - 0.15 * squash)}) translate(0 ${-chao})`}>
         {[pE, pD].map((p, i) => <Capsula key={i} a={p.q} b={p.pe} wa={P.pernaTopo} wb={P.pe} cor={cor} />)}
         <Capsula a={{ x: 0, y: -P.troncoLarg * 0.3 }} b={topo} wa={P.troncoLarg} wb={P.troncoLarg} cor={cor} />
-        {[bE, bD].filter((b) => !b.frente).map(desenhaBraco)}
-        <g transform={`rotate(${a.cabeca} ${cab.x} ${cab.y})`}>
-          {rosto && ROSTOS[rosto] ? (
-            <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={cab.x - R * 1.02} y={cab.y - R * 1.0} width={R * 2.04} height={R * 2.04} preserveAspectRatio="xMidYMid meet" />
-          ) : (
-            <circle cx={cab.x} cy={cab.y} r={R} fill="#fff" stroke={cor} strokeWidth={0.012 * D} />
+        {/* cabeça presa no topo do tronco: gira em volta do pescoço e o queixo entra um pouco no tronco */}
+        <g transform={`rotate(${a.cabeca} ${topo.x} ${topo.y}) translate(${topo.x} ${topo.y}) rotate(${-a.tronco})`}>
+          {rosto && ROSTOS[rosto] ? (() => {
+            const lw = D * 1.06, lh = lw * (ROSTOS[rosto].aspecto ?? 0.8);
+            return <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={-lw / 2} y={-lh + 0.07 * D} width={lw} height={lh} preserveAspectRatio="none" />;
+          })() : (
+            <circle cx={0} cy={-R + 0.03 * D} r={R} fill="#fff" stroke={cor} strokeWidth={0.012 * D} />
           )}
         </g>
-        {[bE, bD].filter((b) => b.frente).map(desenhaBraco)}
+        {/* braços sempre por cima: na referência o preto do braço cobre a base da cabeça */}
+        {[bE, bD].map(desenhaBraco)}
       </g>
     </g>
   );

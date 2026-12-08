@@ -1,96 +1,109 @@
 {
- "fonte": "Banco de Rostos (https://claude.ai/artifact/DVfJPLAwPvt3iXG7UiDHiJ), coleção 'rostos'. Regerar com o agente 06 via db_query quando o banco mudar.",
- "rostos": {
-  "r01-chocado": {
-   "nome": "Chocado",
-   "arquivo": "01.png",
-   "familia": "medo",
-   "corrupcao": 0.3,
-   "escalada": 8
-  },
-  "r02-abatido": {
-   "nome": "Abatido",
-   "arquivo": "02.png",
-   "familia": "tristeza",
-   "corrupcao": 0.2,
-   "escalada": 5
-  },
-  "r03-apavorado": {
-   "nome": "Apavorado",
-   "arquivo": "03.png",
-   "familia": "medo",
-   "corrupcao": 0.6,
-   "escalada": 10
-  },
-  "r04-sombrio": {
-   "nome": "Sombrio",
-   "arquivo": "04.png",
-   "familia": "ameaça",
-   "corrupcao": 1,
-   "escalada": 13
-  },
-  "r05-insano": {
-   "nome": "Insano",
-   "arquivo": "05.png",
-   "familia": "ameaça",
-   "corrupcao": 0.85,
-   "escalada": 12
-  },
-  "r06-malicioso": {
-   "nome": "Malicioso",
-   "arquivo": "06.png",
-   "familia": "ameaça",
-   "corrupcao": 0.4,
-   "escalada": 6
-  },
-  "r07-tenso": {
-   "nome": "Tenso",
-   "arquivo": "07.png",
-   "familia": "medo",
-   "corrupcao": 0.35,
-   "escalada": 9
-  },
-  "r08-triste": {
-   "nome": "Triste",
-   "arquivo": "08.png",
-   "familia": "tristeza",
-   "corrupcao": 0.1,
-   "escalada": 4
-  },
-  "r09-inexpressivo": {
-   "nome": "Inexpressivo",
-   "arquivo": "09.png",
-   "familia": "neutro",
-   "corrupcao": 0,
-   "escalada": 3
-  },
-  "r10-feliz": {
-   "nome": "Feliz",
-   "arquivo": "10.png",
-   "familia": "alegria",
-   "corrupcao": 0,
-   "escalada": 1
-  },
-  "r11-sinistro": {
-   "nome": "Sinistro",
-   "arquivo": "11.png",
-   "familia": "ameaça",
-   "corrupcao": 0.5,
-   "escalada": 7
-  },
-  "r12-debochado": {
-   "nome": "Debochado",
-   "arquivo": "12.png",
-   "familia": "deboche",
-   "corrupcao": 0.15,
-   "escalada": 2
-  },
-  "r13-zoeiro": {
-   "nome": "Zoeiro",
-   "arquivo": "13.png",
-   "familia": "deboche",
-   "corrupcao": 0,
-   "escalada": 11
+  "fonte": "Banco de Rostos (https://claude.ai/artifact/DVfJPLAwPvt3iXG7UiDHiJ), coleção 'rostos'. Regerar com o agente 06 via db_query quando o banco mudar.",
+  "rostos": {
+    "r01-chocado": {
+      "nome": "Chocado",
+      "arquivo": "01.png",
+      "familia": "medo",
+      "corrupcao": 0.3,
+      "escalada": 8,
+      "aspecto": 0.8066
+    },
+    "r02-abatido": {
+      "nome": "Abatido",
+      "arquivo": "02.png",
+      "familia": "tristeza",
+      "corrupcao": 0.2,
+      "escalada": 5,
+      "aspecto": 0.7715
+    },
+    "r03-apavorado": {
+      "nome": "Apavorado",
+      "arquivo": "03.png",
+      "familia": "medo",
+      "corrupcao": 0.6,
+      "escalada": 10,
+      "aspecto": 0.8633
+    },
+    "r04-sombrio": {
+      "nome": "Sombrio",
+      "arquivo": "04.png",
+      "familia": "ameaça",
+      "corrupcao": 1,
+      "escalada": 13,
+      "aspecto": 0.8105
+    },
+    "r05-insano": {
+      "nome": "Insano",
+      "arquivo": "05.png",
+      "familia": "ameaça",
+      "corrupcao": 0.85,
+      "escalada": 12,
+      "aspecto": 0.9188
+    },
+    "r06-malicioso": {
+      "nome": "Malicioso",
+      "arquivo": "06.png",
+      "familia": "ameaça",
+      "corrupcao": 0.4,
+      "escalada": 6,
+      "aspecto": 0.6989
+    },
+    "r07-tenso": {
+      "nome": "Tenso",
+      "arquivo": "07.png",
+      "familia": "medo",
+      "corrupcao": 0.35,
+      "escalada": 9,
+      "aspecto": 0.8569
+    },
+    "r08-triste": {
+      "nome": "Triste",
+      "arquivo": "08.png",
+      "familia": "tristeza",
+      "corrupcao": 0.1,
+      "escalada": 4,
+      "aspecto": 0.8333
+    },
+    "r09-inexpressivo": {
+      "nome": "Inexpressivo",
+      "arquivo": "09.png",
+      "familia": "neutro",
+      "corrupcao": 0,
+      "escalada": 3,
+      "aspecto": 0.7892
+    },
+    "r10-feliz": {
+      "nome": "Feliz",
+      "arquivo": "10.png",
+      "familia": "alegria",
+      "corrupcao": 0,
+      "escalada": 1,
+      "aspecto": 0.6994
+    },
+    "r11-sinistro": {
+      "nome": "Sinistro",
+      "arquivo": "11.png",
+      "familia": "ameaça",
+      "corrupcao": 0.5,
+      "escalada": 7,
+      "aspecto": 0.8047
+    },
+    "r12-debochado": {
+      "nome": "Debochado",
+      "arquivo": "12.png",
+      "familia": "deboche",
+      "corrupcao": 0.15,
+      "escalada": 2,
+      "aspecto": 0.8164
+    },
+    "r13-zoeiro": {
+      "nome": "Zoeiro",
+      "arquivo": "13.png",
+      "familia": "deboche",
+      "corrupcao": 0,
+      "escalada": 11,
+      "aspecto": 0.8145
+    }
   }
- }
 }
