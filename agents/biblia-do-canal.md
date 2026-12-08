@@ -21,3 +21,15 @@
 - Terror por clima, som e sugestão. Sem sangue, gore ou mutilação mostrada.
 - Sem crianças ou animais em sofrimento, sem automutilação ou suicídio.
 - Nada copiado de creepypastas ou de outros canais. Lendas de domínio público só com ângulo próprio.
+
+## Formato principal: "incidente" animado (proposta, aguardando aprovação do joao)
+Inspirado na estrutura dos vídeos de "incidents" da internet, com personagem e arte 100% próprios. Nada de Trollface/Trollge ou qualquer personagem de terceiros.
+
+- **Abertura:** cartela preta, serifada branca: `O incidente "Nome"` + data/hora em fonte mono cinza.
+- **Fases:** 5 a 8 fases numeradas (`FASE 1`…). Cada fase = uma cena animada numa janela no centro da tela + 1 frase curta em segunda pessoa ("Você…") embaixo.
+- **Escalada:** cada fase tem `corrupcao` de 0 a 1. Ela controla: distorção RGB, scanlines, estática, engasgo da animação, escurecimento, e o rosto da ameaça (olhos vazios que esticam, sorriso largo demais com dentes).
+- **Clímax:** close-up do rosto corrompido ocupando a janela, corrupção 1 (inversão de cor e glitch pesado).
+- **Fechamento:** estática + texto vermelho piscando (`[ GRAVAÇÃO INTERROMPIDA ]`), gancho para o próximo incidente.
+- **Som:** drone grave que sobe de volume, batimento que acelera a partir da fase 3, apito agudo nas fases finais, estouro de estática em cada troca de fase.
+- **Narração:** a voz do ElevenLabs lê a frase de cada fase, seca e calma (contraste com a imagem). Nos longos, a narração conta a história entre as fases.
+- **Durações:** Short = 6 fases em ~30 s. Longo = 8 a 12 min, com a história narrada em capítulos e uma "fase" por virada.
