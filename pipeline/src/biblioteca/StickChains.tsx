@@ -23,7 +23,7 @@ const D = 150; // diâmetro da cabeça
 const P = {
   tronco: 0.68 * D, troncoLarg: 0.075 * D,
   perna: 0.82 * D, pernaTopo: 0.065 * D, pe: 0.065 * D, peLen: 0.14 * D, quadrilX: 0.01 * D,
-  braco: 0.3 * D, antebraco: 0.27 * D, bracoGrossura: 0.065 * D, ombroDesce: 0.14 * D, ombroX: 0,
+  braco: 0.3 * D, antebraco: 0.27 * D, bracoGrossura: 0.065 * D, ombroDesce: 0.11 * D, ombroX: 0,
 };
 
 // Poses-desenho de frente (graus: 0 = para baixo, positivo = para a direita da tela).
@@ -162,7 +162,7 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
         <g transform={`rotate(${a.cabeca} ${topo.x} ${topo.y}) translate(${topo.x} ${topo.y}) rotate(${-a.tronco})`}>
           {rosto && ROSTOS[rosto] ? (() => {
             const lw = D * 1.06, lh = lw * (ROSTOS[rosto].aspecto ?? 0.8);
-            return <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={-lw / 2} y={-lh + 0.07 * D} width={lw} height={lh} preserveAspectRatio="none" />;
+            return <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={-lw / 2} y={-lh + 0.1 * D} width={lw} height={lh} preserveAspectRatio="none" />;
           })() : (
             <circle cx={0} cy={-R + 0.03 * D} r={R} fill="#fff" stroke={cor} strokeWidth={0.012 * D} />
           )}
