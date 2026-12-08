@@ -87,5 +87,6 @@ Corpo afinado pra estética do GIF de referência (troll-dancing):
 - pernas longas (0,82 D);
 - braços de 0,3 D + 0,27 D;
 - pé como tracinho virado pra fora.
+- ombro 0,14 D abaixo do topo do tronco: o braço sempre nasce do corpo, abaixo do rosto, nunca de dentro da cabeça.
 
 O resto do sistema continua igual: troca seca de pose, cabeça presa na frente do pescoço, braço na frente do rosto só ao acenar ou apontar, e câmera em avanço lento com corte seco.

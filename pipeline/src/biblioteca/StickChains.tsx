@@ -23,7 +23,7 @@ const D = 150; // diâmetro da cabeça
 const P = {
   tronco: 0.68 * D, troncoLarg: 0.075 * D,
   perna: 0.82 * D, pernaTopo: 0.065 * D, pe: 0.065 * D, peLen: 0.14 * D, quadrilX: 0.01 * D,
-  braco: 0.3 * D, antebraco: 0.27 * D, bracoGrossura: 0.065 * D, ombroDesce: 0, ombroX: 0,
+  braco: 0.3 * D, antebraco: 0.27 * D, bracoGrossura: 0.065 * D, ombroDesce: 0.14 * D, ombroX: 0,
 };
 
 // Poses-desenho de frente (graus: 0 = para baixo, positivo = para a direita da tela).
@@ -40,7 +40,7 @@ export const POSES_CHAINS: Partial<Record<Pose, PoseC[]>> = {
   ombros: [{ bE: [-50, -78], bD: [50, 78], pE: -4, pD: 4, tronco: 0, cabeca: 8 }],
   apontando: [{ frente: 'bD', bE: [-14, 0], bD: [88, 0], pE: -4, pD: 4, tronco: -2, cabeca: -4 }],
   // mão no queixo (pensando / deboche)
-  falando: [{ bE: [-14, 0], bD: [24, 158], pE: -4, pD: 4, tronco: 0, cabeca: 6 }],
+  falando: [{ frente: 'bD', bE: [-14, 0], bD: [30, 150], pE: -4, pD: 4, tronco: 0, cabeca: 6 }],
   // aceno: 2 desenhos alternando
   acenando: [
     { frente: 'bD', bE: [-14, 0], bD: [100, 45], pE: -4, pD: 4, tronco: -2, cabeca: -6 },
