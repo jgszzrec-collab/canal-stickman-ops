@@ -148,6 +148,8 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
       <g transform={`translate(${x * largura} ${y * altura + dy}) scale(${s * olhar * (1 + 0.1 * squash)} ${s * (1 - 0.15 * squash)}) translate(0 ${-chao})`}>
         {[pE, pD].map((p, i) => <Capsula key={i} a={p.q} b={p.pe} wa={P.pernaTopo} wb={P.pe} cor={cor} />)}
         <Capsula a={{ x: 0, y: -P.troncoLarg * 0.3 }} b={topo} wa={P.troncoLarg} wb={P.troncoLarg} cor={cor} />
+        {/* braços atrás da cabeça: a cabeça fica sempre na frente do corpo */}
+        {[bE, bD].map(desenhaBraco)}
         {/* cabeça presa no topo do tronco: gira em volta do pescoço e o queixo entra um pouco no tronco */}
         <g transform={`rotate(${a.cabeca} ${topo.x} ${topo.y}) translate(${topo.x} ${topo.y}) rotate(${-a.tronco})`}>
           {rosto && ROSTOS[rosto] ? (() => {
@@ -157,8 +159,6 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
             <circle cx={0} cy={-R + 0.03 * D} r={R} fill="#fff" stroke={cor} strokeWidth={0.012 * D} />
           )}
         </g>
-        {/* braços sempre por cima: na referência o preto do braço cobre a base da cabeça */}
-        {[bE, bD].map(desenhaBraco)}
       </g>
     </g>
   );
