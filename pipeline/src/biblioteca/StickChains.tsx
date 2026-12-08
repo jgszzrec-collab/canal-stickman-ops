@@ -27,7 +27,7 @@ const P = {
 
 // Poses-desenho de frente (graus: 0 = para baixo, positivo = para a direita da tela).
 // bE = braço da esquerda da tela, bD = da direita. [braço, antebraço relativo].
-type PoseC = { lb?: number; la?: number; bE: [number, number]; bD: [number, number]; pE: number; pD: number; tronco: number; cabeca: number };
+type PoseC = { frente?: 'bE' | 'bD'; lb?: number; la?: number; bE: [number, number]; bD: [number, number]; pE: number; pD: number; tronco: number; cabeca: number };
 const ABAIXO: PoseC = { bE: [-17, 0], bD: [17, 0], pE: -6, pD: 6, tronco: 0, cabeca: 0 };
 export const POSES_CHAINS: Partial<Record<Pose, PoseC[]>> = {
   parado: [ABAIXO],
@@ -37,13 +37,13 @@ export const POSES_CHAINS: Partial<Record<Pose, PoseC[]>> = {
   cobrindo: [{ bE: [-75, 128], bD: [75, -128], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
   // "sei lá": braços baixos abertos, antebraços pra cima
   ombros: [{ bE: [-50, -78], bD: [50, 78], pE: -4, pD: 4, tronco: 0, cabeca: 8 }],
-  apontando: [{ bE: [-14, 0], bD: [88, 0], pE: -4, pD: 4, tronco: -2, cabeca: -4 }],
+  apontando: [{ frente: 'bD', bE: [-14, 0], bD: [88, 0], pE: -4, pD: 4, tronco: -2, cabeca: -4 }],
   // mão no queixo (pensando / deboche)
   falando: [{ bE: [-14, 0], bD: [24, 158], pE: -4, pD: 4, tronco: 0, cabeca: 6 }],
   // aceno: 2 desenhos alternando
   acenando: [
-    { bE: [-14, 0], bD: [100, 45], pE: -4, pD: 4, tronco: -2, cabeca: -6 },
-    { bE: [-14, 0], bD: [100, 75], pE: -4, pD: 4, tronco: -2, cabeca: -6 },
+    { frente: 'bD', bE: [-14, 0], bD: [100, 45], pE: -4, pD: 4, tronco: -2, cabeca: -6 },
+    { frente: 'bD', bE: [-14, 0], bD: [100, 75], pE: -4, pD: 4, tronco: -2, cabeca: -6 },
   ],
   // comemorar: braços pra cima abertos, 2 desenhos alternando
   comemorando: [
@@ -82,6 +82,7 @@ export const angulosChains = (pose: Pose, t: number, tInicioPose: number, nPose:
     pD: [base.pD, 0],
     lb: base.lb ?? 1,
     la: base.la ?? 1,
+    frente: base.frente,
   } as Angulos;
 };
 
@@ -123,15 +124,16 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
   const topo = vec(180 + a.tronco, P.tronco);
   const ux = topo.x / P.tronco, uy = topo.y / P.tronco;
   const ombro = { x: topo.x - ux * P.ombroDesce, y: topo.y - uy * P.ombroDesce };
-  const braco = ([sup, inf]: [number, number]) => {
+  const frenteDe = (a as Angulos & { frente?: string }).frente;
+  const braco = ([sup, inf]: [number, number], nome: 'bE' | 'bD') => {
     const c = vec(sup, P.braco * ((a as Angulos & { lb?: number }).lb ?? 1)), m = vec(sup + inf, P.antebraco * ((a as Angulos & { la?: number }).la ?? 1));
     const lado = sup < 0 ? -1 : 1;
     const o = { x: ombro.x + lado * P.ombroX, y: ombro.y };
     const cot = { x: o.x + c.x, y: o.y + c.y };
     const mao = { x: cot.x + m.x, y: cot.y + m.y };
-    return { o, cot, mao, frente: mao.y < ombro.y + 0.08 * D && Math.abs(mao.x) < 0.25 * D };
+    return { o, cot, mao, levantado: frenteDe === nome, frente: mao.y < ombro.y + 0.08 * D && Math.abs(mao.x) < 0.25 * D };
   };
-  const bE = braco(a.bE), bD = braco(a.bD);
+  const bE = braco(a.bE, 'bE'), bD = braco(a.bD, 'bD');
 
   // cabeça encostada no topo do tronco (sem pescoço)
   const R = D / 2;
@@ -148,8 +150,8 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
       <g transform={`translate(${x * largura} ${y * altura + dy}) scale(${s * olhar * (1 + 0.1 * squash)} ${s * (1 - 0.15 * squash)}) translate(0 ${-chao})`}>
         {[pE, pD].map((p, i) => <Capsula key={i} a={p.q} b={p.pe} wa={P.pernaTopo} wb={P.pe} cor={cor} />)}
         <Capsula a={{ x: 0, y: -P.troncoLarg * 0.3 }} b={topo} wa={P.troncoLarg} wb={P.troncoLarg} cor={cor} />
-        {/* braços atrás da cabeça: a cabeça fica sempre na frente do corpo */}
-        {[bE, bD].map(desenhaBraco)}
+        {/* demais braços: atrás da cabeça (a cabeça cobre pescoço e ombro) */}
+        {[bE, bD].filter((b) => !b.levantado).map(desenhaBraco)}
         {/* cabeça presa no topo do tronco: gira em volta do pescoço e o queixo entra um pouco no tronco */}
         <g transform={`rotate(${a.cabeca} ${topo.x} ${topo.y}) translate(${topo.x} ${topo.y}) rotate(${-a.tronco})`}>
           {rosto && ROSTOS[rosto] ? (() => {
@@ -159,6 +161,8 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
             <circle cx={0} cy={-R + 0.03 * D} r={R} fill="#fff" stroke={cor} strokeWidth={0.012 * D} />
           )}
         </g>
+        {/* braço que acena ou aponta: na frente do rosto */}
+        {[bE, bD].filter((b) => b.levantado).map(desenhaBraco)}
       </g>
     </g>
   );
