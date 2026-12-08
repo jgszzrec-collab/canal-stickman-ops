@@ -40,6 +40,35 @@ const perna = (p: number, amp: number, joelho: number): [number, number] => {
 const braco = (p: number, amp: number, cotovelo: number): [number, number] => [-amp * Math.sin(p), cotovelo + 0.4 * cotovelo * Math.max(0, -Math.sin(p))];
 
 // fase: radianos do ciclo (caminhada/corrida); t: segundos (respiração, balanço)
+// ---------- Dança por poses-chave (tiradas da referência) com interpolação Catmull-Rom ----------
+type Vet = number[];
+const paraVet = (a: Angulos): Vet => [a.tronco, a.cabeca, ...a.bE, ...a.bD, ...a.pE, ...a.pD];
+const deVet = (v: Vet): Angulos => ({ tronco: v[0], cabeca: v[1], bE: [v[2], v[3]], bD: [v[4], v[5]], pE: [v[6], v[7]], pD: [v[8], v[9]] });
+// espelha a pose (frontal): troca lado esquerdo/direito e inverte os ângulos
+const espelho = (a: Angulos): Angulos => ({ tronco: -a.tronco, cabeca: -a.cabeca, bE: [-a.bD[0], -a.bD[1]], bD: [-a.bE[0], -a.bE[1]], pE: [-a.pD[0], -a.pD[1]], pD: [-a.pE[0], -a.pE[1]] });
+const K_CHUTE: Angulos = { tronco: -8, cabeca: 22, bE: [-112, 295], bD: [55, -125], pE: [-85, 70], pD: [6, -3] };
+const K_AGACHA: Angulos = { tronco: 0, cabeca: -14, bE: [-62, 132], bD: [62, -132], pE: [-52, 42], pD: [52, -42] };
+const K_SOBE: Angulos = { tronco: 4, cabeca: 12, bE: [-105, 290], bD: [105, -290], pE: [-14, 6], pD: [14, -6] };
+const CHAVES_DANCA: Angulos[] = [K_CHUTE, K_AGACHA, K_SOBE, espelho(K_CHUTE), espelho(K_AGACHA), espelho(K_SOBE)];
+const CICLO_DANCA = 1.6; // s para as 6 chaves (0,27 s cada)
+const catmull = (p0: number, p1: number, p2: number, p3: number, u: number) =>
+  0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u);
+export const amostraChaves = (chaves: Angulos[], ciclo: number, t: number): Angulos => {
+  const n = chaves.length;
+  const pos = (((t / ciclo) * n) % n + n) % n;
+  const i = Math.floor(pos), u = pos - i;
+  const g = (k: number) => paraVet(chaves[(k + n) % n]);
+  const [v0, v1, v2, v3] = [g(i - 1), g(i), g(i + 1), g(i + 2)];
+  return deVet(v1.map((_, k) => catmull(v0[k], v1[k], v2[k], v3[k], u)));
+};
+// overlap: braços atrasam 0,05 s e a cabeça 0,09 s em relação ao corpo
+const dancaKey = (t: number): Angulos => {
+  const corpo = amostraChaves(CHAVES_DANCA, CICLO_DANCA, t);
+  const bracos = amostraChaves(CHAVES_DANCA, CICLO_DANCA, t - 0.05);
+  const cab = amostraChaves(CHAVES_DANCA, CICLO_DANCA, t - 0.09);
+  return { ...corpo, bE: bracos.bE, bD: bracos.bD, cabeca: cab.cabeca };
+};
+
 export const angulosDaPose = (pose: Pose, fase: number, t: number): Angulos => {
   const resp = Math.sin(t * 2.2);
   switch (pose) {
@@ -47,16 +76,8 @@ export const angulosDaPose = (pose: Pose, fase: number, t: number): Angulos => {
       return { tronco: 6 + 3 * Math.sin(2 * fase), bE: braco(fase, 34, 55), bD: braco(fase + Math.PI, 34, 55), pE: perna(fase, 30, 65), pD: perna(fase + Math.PI, 30, 65), cabeca: 6 * Math.sin(fase) };
     case 'correndo':
       return { tronco: 16 + 3 * Math.sin(2 * fase), bE: braco(fase, 62, 85), bD: braco(fase + Math.PI, 62, 85), pE: perna(fase, 48, 100), pD: perna(fase + Math.PI, 48, 100), cabeca: -6 + 3 * Math.sin(2 * fase) };
-    case 'dancando': {
-      // dança no estilo da referência: quica, chuta, cotovelos dobrados no peito, cabeça balançando
-      const d = t * 2 * Math.PI * 1.25;
-      const k = Math.sin(d), k2 = Math.sin(2 * d);
-      return {
-        tronco: 7 * k, cabeca: 16 * Math.sin(d + 0.7),
-        bE: [45 + 25 * k, 115 - 25 * k2], bD: [-35 + 25 * k, -120 + 20 * k2],
-        pE: [10 + 45 * Math.max(0, k), -25 - 75 * Math.max(0, k)], pD: [-10 - 45 * Math.max(0, -k), -25 - 75 * Math.max(0, -k)],
-      };
-    }
+    case 'dancando':
+      return dancaKey(t);
     case 'pulando':
       return { tronco: 6, bE: [150, 30], bD: [-150, -30], pE: [70, -110], pD: [40, -100], cabeca: -8 };
     case 'pouso':
@@ -103,8 +124,8 @@ export const Stickman: React.FC<Props> = ({
   const s = (altura / 1080) * escala;
   const tremor = expressao === 'medo' ? Math.sin(f * 2.3) * 2.5 : 0;
   const respira = interpolate(Math.sin(f / 15), [-1, 1], [0, 3]);
-  const coxa = 58 * (1 + 0.25 * c), canela = 56 * (1 + 0.25 * c), troncoLen = (cartoon ? 92 : 115) * (1 + 0.3 * c);
-  const braco = (cartoon ? 56 : 48) * (1 + 0.7 * c), antebraco = (cartoon ? 52 : 46) * (1 + 0.7 * c), R = 32 * (1 + 0.15 * c);
+  const coxa = 58 * (1 + 0.25 * c), canela = 56 * (1 + 0.25 * c), troncoLen = (cartoon ? 108 : 115) * (1 + 0.3 * c);
+  const braco = (cartoon ? 70 : 48) * (1 + 0.7 * c), antebraco = (cartoon ? 60 : 46) * (1 + 0.7 * c), R = 32 * (1 + 0.15 * c);
   const jx = c > 0.3 ? (random(`jx${f0}`) - 0.5) * 10 * c : 0, jy = c > 0.3 ? (random(`jy${f0}`) - 0.5) * 6 * c : 0;
   const inclina = 28 * c * Math.sin(f / 40);
 
@@ -124,10 +145,17 @@ export const Stickman: React.FC<Props> = ({
     return { cot: { x: o.x + c.x, y: o.y + c.y }, mao: { x: o.x + c.x + m.x, y: o.y + c.y + m.y } };
   };
   const bE = membro(ombro, a.bE), bD = membro(ombro, a.bD);
-  const dir = vec(180 + a.tronco, R + 8);
+  const dir = vec(180 + a.tronco, cartoon ? R * 1.75 : R + 8);
   const cab = { x: ombro.x + dir.x, y: ombro.y + dir.y };
   const st = { stroke: cor, strokeWidth: cartoon ? 8 : 9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
-  const lp = (pts: Array<{ x: number; y: number }>) => 'M' + pts.map((p) => `${p.x} ${p.y}`).join(' L');
+  const lp = (pts: Array<{ x: number; y: number }>) => {
+    if (!cartoon || pts.length !== 3) return 'M' + pts.map((p) => `${p.x} ${p.y}`).join(' L');
+    // segmentos retos com cotovelo/joelho levemente arredondado (como na referência)
+    const [a0, j, b0] = pts;
+    const k = 0.22;
+    const p1 = { x: j.x + (a0.x - j.x) * k, y: j.y + (a0.y - j.y) * k }, p2 = { x: j.x + (b0.x - j.x) * k, y: j.y + (b0.y - j.y) * k };
+    return `M${a0.x} ${a0.y} L${p1.x} ${p1.y} Q${j.x} ${j.y} ${p2.x} ${p2.y} L${b0.x} ${b0.y}`;
+  };
   const O = { x: 0, y: 0 };
   return (
     <>
@@ -137,7 +165,7 @@ export const Stickman: React.FC<Props> = ({
       <path d={lp([O, pD.joelho, pD.pe])} {...st} />
       {cartoon && <path d={`M${pE.pe.x} ${pE.pe.y} l16 1`} {...st} />}
       {cartoon && <path d={`M${pD.pe.x} ${pD.pe.y} l16 1`} {...st} />}
-      <path d={lp([O, ombro])} {...st} />
+      <path d={cartoon ? `M0 0 Q${ombro.x * 0.5 - a.tronco * 0.25} ${ombro.y * 0.5} ${ombro.x} ${ombro.y}` : lp([O, ombro])} {...st} />
       <path d={lp([ombro, bE.cot, bE.mao])} {...st} />
       <path d={lp([ombro, bD.cot, bD.mao])} {...st} />
       <g transform={`rotate(${inclina + a.cabeca} ${cab.x} ${cab.y})`}>
