@@ -146,7 +146,7 @@ export const estadoAtor = (ator: Ator, acoes: Acao[], t: number): EstadoAtor => 
   const p0 = poses.length > 1 ? poses[poses.length - 2][1] : p1;
   // estilo chains: troca seca de desenho (sem intermediários), como na referência
   const angulos = ator.estilo === 'chains'
-    ? angulosChains(p1, t, t1, poses.length)
+    ? angulosChains(p0, p1, t, t1, poses.length > 1 ? poses[poses.length - 2][0] : 0, fase)
     : misturar(angulosDaPose(p0, fase, t), angulosDaPose(p1, fase, t), ss((t - t1) / tempoMistura(p0, p1)));
   return { x, pose: p1, olhar, rosto, dy, opacidade, corrupcao, angulos, squash };
 };

@@ -22,69 +22,93 @@ const D = 150; // diâmetro da cabeça
 // Traço fino, como no GIF de referência (troll-dancing): linhas ≈ 0,065 D, pernas longas, pé = tracinho pra fora
 const P = {
   tronco: 0.68 * D, troncoLarg: 0.075 * D,
-  perna: 0.82 * D, pernaTopo: 0.065 * D, pe: 0.065 * D, peLen: 0.14 * D, quadrilX: 0.01 * D,
+  coxa: 0.42 * D, canela: 0.42 * D, pernaTopo: 0.065 * D, pe: 0.065 * D, peLen: 0.14 * D, quadrilX: 0.01 * D,
   braco: 0.3 * D, antebraco: 0.27 * D, bracoGrossura: 0.065 * D, ombroDesce: 0.11 * D, ombroX: 0,
 };
 
-// Poses-desenho de frente (graus: 0 = para baixo, positivo = para a direita da tela).
-// bE = braço da esquerda da tela, bD = da direita. [braço, antebraço relativo].
-type PoseC = { frente?: 'bE' | 'bD'; lb?: number; la?: number; bE: [number, number]; bD: [number, number]; pE: number; pD: number; tronco: number; cabeca: number };
-const ABAIXO: PoseC = { bE: [-17, 0], bD: [17, 0], pE: -6, pD: 6, tronco: 0, cabeca: 0 };
+// Poses-chave de frente (graus: 0 = para baixo, positivo = para a direita da tela).
+// bE = braço da esquerda da tela, bD = da direita: [braço, antebraço relativo].
+// pE/pD = [coxa, canela relativa]: o joelho dobra pra fora quando a canela volta.
+type PoseC = { frente?: 'bE' | 'bD'; lb?: number; la?: number; bE: [number, number]; bD: [number, number]; pE: [number, number]; pD: [number, number]; tronco: number; cabeca: number };
+const PE: [number, number] = [-5, 1], PD: [number, number] = [5, -1];
+const ABAIXO: PoseC = { bE: [-17, 6], bD: [17, -6], pE: PE, pD: PD, tronco: 0, cabeca: 0 };
 export const POSES_CHAINS: Partial<Record<Pose, PoseC[]>> = {
   parado: [ABAIXO],
-  // T: braços esticados quase na horizontal
-  abertos: [{ bE: [-84, 0], bD: [84, 0], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
-  // braços cruzados no peito
-  cobrindo: [{ bE: [-75, 128], bD: [75, -128], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
-  // "sei lá": braços baixos abertos, antebraços pra cima
-  ombros: [{ bE: [-50, -78], bD: [50, 78], pE: -4, pD: 4, tronco: 0, cabeca: 8 }],
-  apontando: [{ frente: 'bD', bE: [-14, 0], bD: [88, 0], pE: -4, pD: 4, tronco: -2, cabeca: -4 }],
-  // mão no queixo (pensando / deboche)
-  falando: [{ frente: 'bD', bE: [-14, 0], bD: [30, 150], pE: -4, pD: 4, tronco: 0, cabeca: 6 }],
-  // aceno: 2 desenhos alternando
+  abertos: [{ bE: [-84, -4], bD: [84, 4], pE: [-7, 2], pD: [7, -2], tronco: 0, cabeca: -3 }],
+  cobrindo: [{ bE: [-75, 128], bD: [75, -128], pE: PE, pD: PD, tronco: 0, cabeca: 4 }],
+  ombros: [{ bE: [-50, -78], bD: [50, 78], pE: [-9, 8], pD: [5, -1], tronco: 3, cabeca: 10 }],
+  apontando: [{ frente: 'bD', bE: [-14, 8], bD: [88, -4], pE: [-10, 4], pD: [6, -1], tronco: -4, cabeca: -5 }],
+  falando: [{ frente: 'bD', bE: [-14, 6], bD: [30, 150], pE: [-5, 1], pD: [10, -12], tronco: 2, cabeca: 7 }],
+  // aceno: o antebraço oscila entre as duas chaves (movimento contínuo)
   acenando: [
-    { frente: 'bD', bE: [-14, 0], bD: [100, 45], pE: -4, pD: 4, tronco: -2, cabeca: -6 },
-    { frente: 'bD', bE: [-14, 0], bD: [100, 75], pE: -4, pD: 4, tronco: -2, cabeca: -6 },
+    { frente: 'bD', bE: [-14, 6], bD: [100, 40], pE: [-6, 1], pD: [6, -1], tronco: -3, cabeca: -7 },
+    { frente: 'bD', bE: [-14, 6], bD: [100, 80], pE: [-6, 1], pD: [6, -1], tronco: -3, cabeca: -4 },
   ],
-  // comemorar: braços pra cima abertos, 2 desenhos alternando
   comemorando: [
-    { bE: [-115, -30], bD: [115, 30], pE: -8, pD: 8, tronco: 0, cabeca: -4 },
-    { bE: [-100, -50], bD: [100, 50], pE: -4, pD: 4, tronco: 0, cabeca: 4 },
+    { bE: [-118, -30], bD: [118, 30], pE: [-10, 2], pD: [10, -2], tronco: 0, cabeca: -6 },
+    { bE: [-98, -55], bD: [98, 55], pE: [-16, 26], pD: [16, -26], tronco: 0, cabeca: 6 },
   ],
-  // mãos na cintura (quadro medido): braço na horizontal, antebraço caindo
-  agachado: [{ lb: 0.85, bE: [-90, 86], bD: [90, -86], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
-  // braços baixos abertos pra frente
-  encolhido: [{ lb: 1.4, la: 0.75, bE: [-50, -40], bD: [50, 40], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
-  susto: [{ bE: [-130, -20], bD: [130, 20], pE: -10, pD: 10, tronco: 0, cabeca: 0 }],
+  agachado: [{ lb: 0.85, bE: [-90, 86], bD: [90, -86], pE: [-14, 18], pD: [14, -18], tronco: 0, cabeca: 0 }],
+  encolhido: [{ lb: 1.4, la: 0.75, bE: [-50, -40], bD: [50, 40], pE: [-22, 38], pD: [22, -38], tronco: 0, cabeca: 0 }],
+  susto: [{ bE: [-130, -20], bD: [130, 20], pE: [-12, 4], pD: [12, -4], tronco: -4, cabeca: -6 }],
 };
-const QUADROS_ALTERNA: Partial<Record<Pose, number>> = { acenando: 5, comemorando: 6, andando: 3, correndo: 2 };
+const OSCILA: Partial<Record<Pose, number>> = { acenando: 2.6, comemorando: 2.2 }; // Hz entre as 2 chaves
 
-// Ângulos do quadro: troca seca de desenho + deslize leve durante a pose segurada
-export const angulosChains = (pose: Pose, t: number, tInicioPose: number, nPose: number): Angulos => {
-  const quadro = Math.floor((t - tInicioPose) * 30);
-  let base: PoseC;
+type V = number[]; // vetor: tronco, cabeca, bE0, bE1, bD0, bD1, pE0, pE1, pD0, pD1, lb, la
+const vet = (p: PoseC): V => [p.tronco, p.cabeca, ...p.bE, ...p.bD, ...p.pE, ...p.pD, p.lb ?? 1, p.la ?? 1];
+const lerp = (a: V, b: V, k: number) => a.map((x, i) => x + (b[i] - x) * k);
+const sm = (u: number) => { const x = Math.min(1, Math.max(0, u)); return x * x * (3 - 2 * x); };
+const back = (u: number) => { const x = Math.min(1, Math.max(0, u)); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+// Pose viva num instante: chaves oscilando + respiração + troca de peso com joelho
+const poseViva = (pose: Pose, t: number, t0: number, fase: number): { v: V; lateral: boolean; frente?: 'bE' | 'bD' } => {
   if (pose === 'andando' || pose === 'correndo') {
-    const passo = Math.floor(quadro / (QUADROS_ALTERNA[pose] ?? 3)) % 2;
-    const abre = pose === 'correndo' ? 22 : 13;
-    base = { ...ABAIXO, bE: passo ? [-20, 0] : [-8, 0], bD: passo ? [8, 0] : [20, 0], pE: passo ? -abre : -2, pD: passo ? abre : 2 };
-  } else {
-    const lista = POSES_CHAINS[pose] ?? POSES_CHAINS.parado!;
-    base = lista[Math.floor(quadro / (QUADROS_ALTERNA[pose] ?? 1000)) % lista.length];
+    // caminhada de perfil: coxa balança, joelho dobra quando a perna vem pra frente, braços ao contrário
+    const corre = pose === 'correndo';
+    const amp = corre ? 38 : 26, joelho = corre ? 95 : 55;
+    const perna = (ph: number): [number, number] => {
+      const coxa = amp * Math.sin(ph);
+      const dobra = joelho * Math.max(0, Math.cos(ph)) * (0.35 + 0.65 * Math.max(0, Math.sin(ph + 0.9)));
+      return [coxa, -dobra - 4];
+    };
+    const braco = (ph: number): [number, number] => [-(corre ? 40 : 24) * Math.sin(ph), (corre ? 70 : 22) + 10 * Math.max(0, -Math.sin(ph))];
+    const v = [corre ? 10 : 4 + 2 * Math.sin(2 * fase), 3 * Math.sin(2 * fase), ...braco(fase), ...braco(fase + Math.PI), ...perna(fase), ...perna(fase + Math.PI), 1, 1];
+    return { v, lateral: true };
   }
-  // deslize durante a pose: gira devagar (até ~3°), sentido alterna a cada pose
-  const sentido = nPose % 2 ? 1 : -1;
-  const d = sentido * Math.min(3, (t - tInicioPose) * 2.5);
-  return {
-    tronco: base.tronco + d * 0.4,
-    cabeca: base.cabeca + d * 0.8,
-    bE: [base.bE[0] + d, base.bE[1]],
-    bD: [base.bD[0] + d, base.bD[1]],
-    pE: [base.pE, 0],
-    pD: [base.pD, 0],
-    lb: base.lb ?? 1,
-    la: base.la ?? 1,
-    frente: base.frente,
-  } as Angulos;
+  const lista = POSES_CHAINS[pose] ?? POSES_CHAINS.parado!;
+  let v = vet(lista[0]);
+  const hz = OSCILA[pose];
+  if (hz && lista.length > 1) v = lerp(vet(lista[0]), vet(lista[1]), 0.5 - 0.5 * Math.cos(2 * Math.PI * hz * (t - t0)));
+  // respiração e balanço contínuos (nunca congela)
+  const r = Math.sin(2 * Math.PI * 0.45 * t), r2 = Math.sin(2 * Math.PI * 0.3 * t + 1.3);
+  // troca de peso: a cada ~2,2 s um joelho relaxa e dobra, depois o outro
+  const peso = Math.sin(2 * Math.PI * 0.23 * t);
+  const out = [...v];
+  out[0] += 1.2 * r2 + 1.5 * peso; out[1] += 2 * r2 - 1.5 * peso;
+  out[2] += 2.5 * r; out[4] += 2.5 * r; out[3] += 3 * r; out[5] -= 3 * r;
+  const jE = Math.max(0, peso) * 14, jD = Math.max(0, -peso) * 14; // joelho que relaxa
+  out[6] -= jE * 0.5; out[7] += jE; out[8] += jD * 0.5; out[9] -= jD;
+  return { v: out, lateral: false, frente: lista[0].frente };
+};
+
+// Ângulos do quadro: transição animada (antecipação, passada do ponto, braço e cabeça atrasando)
+export const angulosChains = (p0: Pose, p1: Pose, t: number, t1: number, t0: number, fase: number): Angulos => {
+  const DUR = 0.32;
+  const b = poseViva(p1, t, t1, fase);
+  let v = b.v, lateral = b.lateral;
+  const u = (t - t1) / DUR;
+  if (u < 1 && p0 !== p1) {
+    const a = poseViva(p0, t, t0, fase);
+    const kCorpo = sm(u), kBraco = back((t - t1 - 0.04) / DUR), kCab = back((t - t1 - 0.08) / DUR);
+    const m = lerp(a.v, b.v, kCorpo);
+    const mb = lerp(a.v, b.v, kBraco), mc = lerp(a.v, b.v, kCab);
+    v = m.map((x, i) => (i >= 2 && i <= 5) || i >= 10 ? mb[i] : i === 1 ? mc[i] : x);
+    // antecipação: os joelhos dobram e o corpo afunda no meio da troca
+    const dip = Math.sin(Math.PI * Math.min(1, Math.max(0, u))) * 16;
+    v[6] -= dip * 0.5; v[7] += dip; v[8] += dip * 0.5; v[9] -= dip;
+    lateral = kCorpo > 0.5 ? b.lateral : a.lateral;
+  }
+  return { tronco: v[0], cabeca: v[1], bE: [v[2], v[3]], bD: [v[4], v[5]], pE: [v[6], v[7]], pD: [v[8], v[9]], lb: v[10], la: v[11], frente: b.frente, lateral } as Angulos;
 };
 
 type Pt = { x: number; y: number };
@@ -113,12 +137,14 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
   const s = (altura / 1080) * escala;
 
   // pernas: do quadril (0,0) até o pé, alargando
-  const perna = (hx: number, ang: number) => {
+  const perna = (hx: number, [sup, inf]: [number, number]) => {
     const q = { x: hx, y: 0 };
-    const v = vec(ang, P.perna);
-    return { q, pe: { x: q.x + v.x, y: q.y + v.y } };
+    const j = vec(sup, P.coxa), c = vec(sup + inf, P.canela);
+    const joelho = { x: q.x + j.x, y: q.y + j.y };
+    return { q, joelho, pe: { x: joelho.x + c.x, y: joelho.y + c.y } };
   };
-  const pE = perna(-P.quadrilX, a.pE[0]), pD = perna(P.quadrilX, a.pD[0]);
+  const lateral = (a as Angulos & { lateral?: boolean }).lateral;
+  const pE = perna(-P.quadrilX, a.pE), pD = perna(P.quadrilX, a.pD);
   const chao = Math.max(pE.pe.y, pD.pe.y) + P.pe / 2;
 
   // tronco reto do quadril até a base da cabeça
@@ -151,8 +177,9 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
       <g transform={`translate(${x * largura} ${y * altura + dy}) scale(${s * olhar * (1 + 0.1 * squash)} ${s * (1 - 0.15 * squash)}) translate(0 ${-chao})`}>
         {[pE, pD].map((p, i) => (
           <g key={i}>
-            <Capsula a={p.q} b={p.pe} wa={P.pernaTopo} wb={P.pe} cor={cor} />
-            <Capsula a={p.pe} b={{ x: p.pe.x + (i === 0 ? -1 : 1) * P.peLen, y: p.pe.y }} wa={P.pe} wb={P.pe} cor={cor} />
+            <Capsula a={p.q} b={p.joelho} wa={P.pernaTopo} wb={P.pernaTopo} cor={cor} />
+            <Capsula a={p.joelho} b={p.pe} wa={P.pernaTopo} wb={P.pe} cor={cor} />
+            <Capsula a={p.pe} b={{ x: p.pe.x + (lateral ? 1 : i === 0 ? -1 : 1) * P.peLen, y: p.pe.y }} wa={P.pe} wb={P.pe} cor={cor} />
           </g>
         ))}
         <Capsula a={{ x: 0, y: -P.troncoLarg * 0.3 }} b={topo} wa={P.troncoLarg} wb={P.troncoLarg} cor={cor} />

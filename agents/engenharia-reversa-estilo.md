@@ -90,3 +90,21 @@ Corpo afinado pra estética do GIF de referência (troll-dancing):
 - pescoço curto: o queixo entra 0,1 D no tronco e o ombro fica 0,11 D abaixo do topo do tronco: o braço sempre nasce do corpo, abaixo do rosto, nunca de dentro da cabeça.
 
 O resto do sistema continua igual: troca seca de pose, cabeça presa na frente do pescoço, braço na frente do rosto só ao acenar ou apontar, e câmera em avanço lento com corte seco.
+
+## 9. Ajuste v11: movimento real (decisão do joao)
+
+O joao pediu animação de movimento de verdade, e não troca de imagens. Por isso o motor deixou a troca seca e passou a funcionar assim:
+
+- **Pernas com joelho:** coxa e canela de 0,42 D cada. De frente, o joelho dobra pra fora.
+- **Transição de 0,32 s entre poses:**
+  - o corpo anda em *ease-in-out*;
+  - os braços entram 0,04 s depois, passando do ponto e voltando;
+  - a cabeça entra 0,08 s depois;
+  - os joelhos afundam no meio da troca (antecipação).
+- **Parado vivo:** respiração, balanço dos braços e troca de peso a cada cerca de 2 s, com um joelho relaxando por vez.
+- **Aceno e comemoração:** oscilação contínua entre duas chaves, e não troca de desenho.
+- **Caminhada de perfil:**
+  - a coxa balança e o joelho dobra quando a perna vem pra frente;
+  - o quadril sobe e desce pela geometria;
+  - os braços balançam ao contrário;
+  - o passo segue a distância percorrida, então o pé não escorrega.
