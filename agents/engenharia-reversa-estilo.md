@@ -20,6 +20,15 @@ A unidade é **D = diâmetro da cabeça** (D = 257 px no quadro medido, abertura
 - **Cor:** preto chapado, sem contorno no corpo, sem sombra e sem gradiente.
 - **Encaixe:** a silhueta é "cabeça grande + um pau grosso + duas perninhas". Braços caídos ficam colados ao tronco e formam um sino.
 
+### Calibração por sobreposição (v3)
+Renderizamos o boneco nas mesmas 5 poses da abertura da referência (`CALIBRA`), escalamos pela cabeça e sobrepusemos pixel a pixel: azul é só a referência, vermelho é só o nosso e preto é onde coincidem. Depois de 4 rodadas, os valores finais são:
+- tronco 0,68 D × 0,2 D;
+- pernas 0,25 D (de 0,12 D a 0,21 D no pé);
+- braço 0,22 D + 0,2 D, com 0,15 D de grossura, saindo colado embaixo da cabeça;
+- braços caídos abertos 17°.
+
+Algumas poses esticam o segmento (`lb`/`la` em `POSES_CHAINS`), como o desenho original faz. O Trollface é desenhado do tamanho do círculo D, pra não afinar o corpo por comparação.
+
 ## 2. Animação (contada quadro a quadro)
 
 - **As poses são TROCADAS, não animadas.** De um quadro pro outro o braço pula de "caído" pra "em T" pra "cruzado" pra "mão na cintura", sem nenhum quadro intermediário. Na abertura, as trocas acontecem nos quadros 5, 14, 24, 38, 39 e 56.

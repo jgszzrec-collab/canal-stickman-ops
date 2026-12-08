@@ -20,21 +20,21 @@ const ROSTOS = (banco as { rostos: Record<string, { arquivo: string }> }).rostos
 const D = 150; // diâmetro da cabeça
 // Medidas tiradas pixel a pixel de quadros 720p (D = 257 px no quadro medido)
 const P = {
-  tronco: 0.72 * D, troncoLarg: 0.26 * D,
-  perna: 0.4 * D, pernaTopo: 0.125 * D, pe: 0.2 * D, quadrilX: 0.06 * D,
-  braco: 0.27 * D, antebraco: 0.25 * D, bracoGrossura: 0.17 * D, ombroDesce: 0.07 * D,
+  tronco: 0.68 * D, troncoLarg: 0.2 * D,
+  perna: 0.25 * D, pernaTopo: 0.12 * D, pe: 0.21 * D, quadrilX: 0.05 * D,
+  braco: 0.22 * D, antebraco: 0.2 * D, bracoGrossura: 0.15 * D, ombroDesce: 0, ombroX: 0.02 * D,
 };
 
 // Poses-desenho de frente (graus: 0 = para baixo, positivo = para a direita da tela).
 // bE = braço da esquerda da tela, bD = da direita. [braço, antebraço relativo].
-type PoseC = { bE: [number, number]; bD: [number, number]; pE: number; pD: number; tronco: number; cabeca: number };
-const ABAIXO: PoseC = { bE: [-14, 0], bD: [14, 0], pE: -4, pD: 4, tronco: 0, cabeca: 0 };
+type PoseC = { lb?: number; la?: number; bE: [number, number]; bD: [number, number]; pE: number; pD: number; tronco: number; cabeca: number };
+const ABAIXO: PoseC = { bE: [-17, 0], bD: [17, 0], pE: -6, pD: 6, tronco: 0, cabeca: 0 };
 export const POSES_CHAINS: Partial<Record<Pose, PoseC[]>> = {
   parado: [ABAIXO],
   // T: braços esticados quase na horizontal
   abertos: [{ bE: [-84, 0], bD: [84, 0], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
   // braços cruzados no peito
-  cobrindo: [{ bE: [-28, 112], bD: [28, -112], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
+  cobrindo: [{ bE: [-75, 128], bD: [75, -128], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
   // "sei lá": braços baixos abertos, antebraços pra cima
   ombros: [{ bE: [-50, -78], bD: [50, 78], pE: -4, pD: 4, tronco: 0, cabeca: 8 }],
   apontando: [{ bE: [-14, 0], bD: [88, 0], pE: -4, pD: 4, tronco: -2, cabeca: -4 }],
@@ -51,9 +51,9 @@ export const POSES_CHAINS: Partial<Record<Pose, PoseC[]>> = {
     { bE: [-100, -50], bD: [100, 50], pE: -4, pD: 4, tronco: 0, cabeca: 4 },
   ],
   // mãos na cintura (quadro medido): braço na horizontal, antebraço caindo
-  agachado: [{ bE: [-90, 84], bD: [90, -84], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
+  agachado: [{ lb: 0.85, bE: [-90, 86], bD: [90, -86], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
   // braços baixos abertos pra frente
-  encolhido: [{ bE: [-38, -52], bD: [38, 52], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
+  encolhido: [{ lb: 1.4, la: 0.75, bE: [-50, -40], bD: [50, 40], pE: -4, pD: 4, tronco: 0, cabeca: 0 }],
   susto: [{ bE: [-130, -20], bD: [130, 20], pE: -10, pD: 10, tronco: 0, cabeca: 0 }],
 };
 const QUADROS_ALTERNA: Partial<Record<Pose, number>> = { acenando: 5, comemorando: 6, andando: 3, correndo: 2 };
@@ -80,7 +80,9 @@ export const angulosChains = (pose: Pose, t: number, tInicioPose: number, nPose:
     bD: [base.bD[0] + d, base.bD[1]],
     pE: [base.pE, 0],
     pD: [base.pD, 0],
-  };
+    lb: base.lb ?? 1,
+    la: base.la ?? 1,
+  } as Angulos;
 };
 
 type Pt = { x: number; y: number };
@@ -105,7 +107,7 @@ type Props = {
   angulos: Angulos; rosto?: string; olhar?: 1 | -1; dy?: number; opacidade?: number; squash?: number; cor?: string;
 };
 
-export const StickChains: React.FC<Props> = ({ x, y = 0.93, escala = 1, largura, altura, angulos: a, rosto, olhar = 1, dy = 0, opacidade = 1, squash = 0, cor = '#000000' }) => {
+export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura, altura, angulos: a, rosto, olhar = 1, dy = 0, opacidade = 1, squash = 0, cor = '#000000' }) => {
   const s = (altura / 1080) * escala;
 
   // pernas: do quadril (0,0) até o pé, alargando
@@ -122,22 +124,24 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.93, escala = 1, largura,
   const ux = topo.x / P.tronco, uy = topo.y / P.tronco;
   const ombro = { x: topo.x - ux * P.ombroDesce, y: topo.y - uy * P.ombroDesce };
   const braco = ([sup, inf]: [number, number]) => {
-    const c = vec(sup, P.braco), m = vec(sup + inf, P.antebraco);
-    const cot = { x: ombro.x + c.x, y: ombro.y + c.y };
+    const c = vec(sup, P.braco * ((a as Angulos & { lb?: number }).lb ?? 1)), m = vec(sup + inf, P.antebraco * ((a as Angulos & { la?: number }).la ?? 1));
+    const lado = sup < 0 ? -1 : 1;
+    const o = { x: ombro.x + lado * P.ombroX, y: ombro.y };
+    const cot = { x: o.x + c.x, y: o.y + c.y };
     const mao = { x: cot.x + m.x, y: cot.y + m.y };
-    return { cot, mao, frente: mao.y < ombro.y + 0.08 * D && Math.abs(mao.x) < 0.25 * D };
+    return { o, cot, mao, frente: mao.y < ombro.y + 0.08 * D && Math.abs(mao.x) < 0.25 * D };
   };
   const bE = braco(a.bE), bD = braco(a.bD);
 
   // cabeça encostada no topo do tronco (sem pescoço)
   const R = D / 2;
-  const dir = vec(180 + a.tronco, R * 0.92);
+  const dir = vec(180 + a.tronco, R * 0.97);
   const cab = { x: topo.x + dir.x, y: topo.y + dir.y };
 
   const w = P.bracoGrossura;
-  const desenhaBraco = (b: { cot: Pt; mao: Pt }, i: number) => (
+  const desenhaBraco = (b: { o: Pt; cot: Pt; mao: Pt }, i: number) => (
     <g key={i}>
-      <Capsula a={ombro} b={b.cot} wa={w} wb={w} cor={cor} />
+      <Capsula a={b.o} b={b.cot} wa={w} wb={w} cor={cor} />
       <Capsula a={b.cot} b={b.mao} wa={w} wb={w} cor={cor} />
     </g>
   );
@@ -149,7 +153,7 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.93, escala = 1, largura,
         {[bE, bD].filter((b) => !b.frente).map(desenhaBraco)}
         <g transform={`rotate(${a.cabeca} ${cab.x} ${cab.y})`}>
           {rosto && ROSTOS[rosto] ? (
-            <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={cab.x - R * 1.32} y={cab.y - R * 1.3} width={R * 2.64} height={R * 2.64} preserveAspectRatio="xMidYMid meet" />
+            <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={cab.x - R * 1.02} y={cab.y - R * 1.0} width={R * 2.04} height={R * 2.04} preserveAspectRatio="xMidYMid meet" />
           ) : (
             <circle cx={cab.x} cy={cab.y} r={R} fill="#fff" stroke={cor} strokeWidth={0.012 * D} />
           )}

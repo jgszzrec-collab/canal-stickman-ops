@@ -1,0 +1,160 @@
+{
+ "episodio": "CALIBRA",
+ "cenas": [
+  {
+   "id": "cal-abertos",
+   "duracao": 0.2,
+   "cenario": "branco",
+   "atores": [
+    {
+     "id": "c",
+     "x": 0.5,
+     "olhar": 1,
+     "escala": 2.3,
+     "estilo": "chains",
+     "pose": "parado"
+    }
+   ],
+   "acoes": [
+    {
+     "t": 0,
+     "ator": "c",
+     "tipo": "pose",
+     "pose": "abertos"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cal-parado",
+   "duracao": 0.2,
+   "cenario": "branco",
+   "atores": [
+    {
+     "id": "c",
+     "x": 0.5,
+     "olhar": 1,
+     "escala": 2.3,
+     "estilo": "chains",
+     "pose": "parado"
+    }
+   ],
+   "acoes": [
+    {
+     "t": 0,
+     "ator": "c",
+     "tipo": "pose",
+     "pose": "parado"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cal-cobrindo",
+   "duracao": 0.2,
+   "cenario": "branco",
+   "atores": [
+    {
+     "id": "c",
+     "x": 0.5,
+     "olhar": 1,
+     "escala": 2.3,
+     "estilo": "chains",
+     "pose": "parado"
+    }
+   ],
+   "acoes": [
+    {
+     "t": 0,
+     "ator": "c",
+     "tipo": "pose",
+     "pose": "cobrindo"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cal-agachado",
+   "duracao": 0.2,
+   "cenario": "branco",
+   "atores": [
+    {
+     "id": "c",
+     "x": 0.5,
+     "olhar": 1,
+     "escala": 2.3,
+     "estilo": "chains",
+     "pose": "parado"
+    }
+   ],
+   "acoes": [
+    {
+     "t": 0,
+     "ator": "c",
+     "tipo": "pose",
+     "pose": "agachado"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cal-encolhido",
+   "duracao": 0.2,
+   "cenario": "branco",
+   "atores": [
+    {
+     "id": "c",
+     "x": 0.5,
+     "olhar": 1,
+     "escala": 2.3,
+     "estilo": "chains",
+     "pose": "parado"
+    }
+   ],
+   "acoes": [
+    {
+     "t": 0,
+     "ator": "c",
+     "tipo": "pose",
+     "pose": "encolhido"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ]
+  }
+ ]
+}
