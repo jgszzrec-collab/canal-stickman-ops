@@ -6,10 +6,13 @@
 - Promessa: "histórias que você não deveria ouvir sozinho".
 
 ## Visual
-- Stickman branco de traço grosso (6 px) sobre cenários escuros (azul-noite, cinza, preto).
+- Stickman SEMPRE com corpo preto, traço grosso, rosto do Banco de Rostos (decisão do joao, 08/12/2026). Os cenários precisam ser claros o bastante para o corpo preto aparecer.
 - Única cor de destaque: vermelho (#d7263d) só para o perigo.
 - Olhos simples (dois pontos); medo = olhos arregalados + tremor.
 - Efeitos fixos: vinheta, grão de filme, flicker de luz, zoom lento.
+
+## Câmera
+- Sem zooms desnecessários (feedback do joao, 08/12/2026). Zoom ou mudança de plano só quando tiver função narrativa clara (revelação, reação). O padrão é câmera estável em plano conjunto, com cortes secos em vez de zoom.
 
 ## Narrativa
 - Gancho com o pior momento nos primeiros 15 segundos.
