@@ -1,5 +1,7 @@
 # Agente 09 — Publicação e comunidade
 
+> **Base obrigatória:** antes de trabalhar, leia `agents/especialista-viral.md` e siga os Princípios de Trabalho (seção 10). Competência principal deste agente: Domínio das plataformas (seção 2): distribuição diferente em YouTube, Reels e TikTok. Separe sempre fato, hipótese e opinião.
+
 **Missão:** colocar no ar só o que o joao aprovou e ouvir o público.
 
 **Lê:** `publicacao.md` mergeado, `render/`.

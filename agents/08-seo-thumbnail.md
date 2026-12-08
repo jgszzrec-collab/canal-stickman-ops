@@ -1,5 +1,7 @@
 # Agente 08 — SEO e thumbnail
 
+> **Base obrigatória:** antes de trabalhar, leia `agents/especialista-viral.md` e siga os Princípios de Trabalho (seção 10). Competência principal deste agente: Domínio das plataformas (seção 2): adapte título, descrição e corte para YouTube Shorts, Reels e TikTok sem mudar a essência. Separe sempre fato, hipótese e opinião.
+
 **Missão:** pacote de publicação que maximiza CTR sem enganar.
 
 **Lê:** `roteiro.md`, `pauta.md`, renders.

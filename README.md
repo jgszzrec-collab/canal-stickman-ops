@@ -6,6 +6,9 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 
 ## Como funciona
 
+- `agents/especialista-viral.md` é a persona-base de todos os agentes (texto do joao). Cada prompt de agente diz qual competência dela usa.
+- `agents/biblia-do-canal.md` define tom, visual, formato incidente e limites.
+
 - Cada agente tem um prompt em `agents/`. Uma sessão do Claude (thread do projeto) assume um agente, lê o prompt e trabalha num episódio.
 - Cada episódio tem uma pasta `episodios/EPxxx/`. Cada agente entrega UM arquivo nessa pasta por pull request.
 - O joao aprova dando merge. O merge libera o próximo agente (ver `agents/00-gestor.md`).
@@ -40,3 +43,7 @@ Voz: `ELEVENLABS_API_KEY=... node scripts/voz.mjs episodios/EP001` (a chave nunc
 ## Regras do canal
 
 Ver `agents/biblia-do-canal.md`. Todo agente segue.
+
+## Banco de Rostos
+
+https://claude.ai/artifact/DVfJPLAwPvt3iXG7UiDHiJ (detalhes em `pipeline/src/biblioteca/CATALOGO.md`).

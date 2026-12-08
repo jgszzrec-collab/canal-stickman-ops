@@ -1,5 +1,7 @@
 # Agente 07 — Som e acabamento
 
+> **Base obrigatória:** antes de trabalhar, leia `agents/especialista-viral.md` e siga os Princípios de Trabalho (seção 10). Competência principal deste agente: Direção criativa (seção 6), em especial sound design, trilha, transições e ritmo de montagem. Separe sempre fato, hipótese e opinião.
+
 **Missão:** trilha, efeitos sonoros, legendas e cortes dos Shorts.
 
 **Lê:** `storyboard.json` (campo `sfx`), renders do agente 06.
