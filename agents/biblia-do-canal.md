@@ -1,6 +1,7 @@
 # Bíblia do canal
 
 ## Identidade
+- Voz do narrador: "Sombra grave", gerada por código (Chatterbox, MIT), escolhida pelo joao em 11/12/2026. Sem ElevenLabs.
 - Idioma: pt-BR, narração em primeira pessoa, tom de quem conta um segredo à noite.
 - Público: jovem adulto (16+). Canal marcado como "não é para crianças".
 - Promessa: "histórias que você não deveria ouvir sozinho".
@@ -38,5 +39,5 @@ Inspirado na estrutura dos vídeos de "incidents" da internet. Personagem: corpo
 - **Clímax:** close-up do rosto corrompido ocupando a janela, corrupção 1 (inversão de cor e glitch pesado).
 - **Fechamento:** estática + texto vermelho piscando (`[ GRAVAÇÃO INTERROMPIDA ]`), gancho para o próximo incidente.
 - **Som (só efeitos, sem música):** ruído grave do ambiente que sobe de volume, batimento que acelera a partir da fase 3, apito agudo nas fases finais, estouro de estática em cada troca de fase.
-- **Narração:** a voz do ElevenLabs lê a frase de cada fase, seca e calma (contraste com a imagem). Nos longos, a narração conta a história entre as fases.
+- **Narração:** a voz do narrador ("Sombra grave", gerada por código) lê a frase de cada fase, seca e calma (contraste com a imagem). Nos longos, a narração conta a história entre as fases.
 - **Durações:** Short = 6 fases em ~30 s. Longo = 8 a 12 min, com a história narrada em capítulos e uma "fase" por virada.
