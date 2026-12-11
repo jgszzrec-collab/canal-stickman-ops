@@ -1,0 +1,21 @@
+{
+  "id": "youtube-king-trollge",
+  "plataforma": "youtube",
+  "criador": {
+    "id": "King Trollge",
+    "nome": "King Trollge"
+  },
+  "amostras": [],
+  "total_views": {
+    "valor": 17276251,
+    "status": "verificado",
+    "fonte": "vidIQ, consultado em 07/12/2026 (episodios/EP001/pauta.md, PR 1)",
+    "obtido_em": "2026-12-11T19:36:48+00:00"
+  },
+  "total_videos": {
+    "valor": 118,
+    "status": "verificado",
+    "fonte": "vidIQ, consultado em 07/12/2026 (episodios/EP001/pauta.md, PR 1)",
+    "obtido_em": "2026-12-11T19:36:48+00:00"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "ref_id": "youtube-2NAnqJRDrAQ",
+  "analista": "Claude (sessão VIACE), 11/12/2026",
+  "fontes_usadas": ["transcricao"],
+  "dimensoes": {
+    "conceito": [
+      {
+        "id": "inversao-da-ameaca",
+        "nome": "Inversão de quem é a ameaça",
+        "descricao": "O personagem que parece perigoso é quem tenta salvar; o perigo real estava escondido desde o início, num lugar que a protagonista não olhava.",
+        "evidencia": [
+          {"t": "01:31", "trecho": "He was one of those tall gaunt sketchy-looking clerks", "tipo": "fala"},
+          {"t": "03:00", "trecho": "he suddenly looked much more desperate than creepy", "tipo": "fala"}
+        ],
+        "por_que_funciona": "O espectador forma um julgamento junto com a protagonista e investe nele; quando o julgamento se inverte, a revelação reorganiza tudo o que já foi visto, o que gera surpresa e vontade de rever os sinais.",
+        "principio_transferivel": "Construa uma suspeita plausível sobre o personagem errado e esconda a ameaça verdadeira no espaço que o protagonista considera seguro.",
+        "status": "observado",
+        "confianca": "alta",
+        "tags": ["inversao", "falso-antagonista", "ameaca-escondida", "espaco-seguro-violado"]
+      },
+      {
+        "id": "situacao-cotidiana-universal",
+        "nome": "Situação cotidiana que todo mundo já viveu",
+        "descricao": "A premissa é uma parada rápida para abastecer à noite, algo que o público reconhece sem explicação.",
+        "evidencia": [
+          {"t": "00:46", "trecho": "I legitimately didn't have enough gas in the tank to get me to my exit", "tipo": "fala"}
+        ],
+        "por_que_funciona": "Quando o cenário é familiar, o espectador se coloca no lugar do personagem sem esforço e transfere o medo para a própria rotina; isso também favorece o compartilhamento do tipo 'isso pode acontecer com você'.",
+        "principio_transferivel": "Ancore o horror numa rotina banal e reconhecível, para que o medo continue depois do vídeo.",
+        "status": "inferido",
+        "confianca": "media",
+        "tags": ["cotidiano", "identificacao", "medo-pos-video"]
+      }
+    ],
+    "gancho": [
+      {
+        "id": "regra-de-cuidado-plantada",
+        "nome": "Conselho de cuidado plantado e quebrado",
+        "descricao": "Cedo, a mãe dá uma regra simples de segurança; logo depois a protagonista admite que a ignorou.",
+        "evidencia": [
+          {"t": "00:29", "trecho": "stop on the way but never on my way back", "tipo": "fala"},
+          {"t": "00:41", "trecho": "half ignored that advice", "tipo": "fala"}
+        ],
+        "por_que_funciona": "Uma regra dita e em seguida quebrada cria expectativa de consequência: o espectador passa a esperar o castigo e fica para ver qual será.",
+        "principio_transferivel": "Apresente uma regra de proteção clara e mostre o personagem quebrando-a cedo; a consequência prometida segura a atenção.",
+        "status": "observado",
+        "confianca": "media",
+        "tags": ["regra-quebrada", "promessa-de-consequencia"]
+      },
+      {
+        "id": "abertura-lenta-contexto",
+        "nome": "Abertura com contexto biográfico (fraqueza para Shorts)",
+        "descricao": "Os primeiros 20 s são contexto de emprego e trajeto, sem anomalia.",
+        "evidencia": [
+          {"t": "00:05", "trecho": "Back in the summer of 2016 I got my first job at 18 years old.", "tipo": "fala"}
+        ],
+        "por_que_funciona": "Num vídeo longo escolhido pela miniatura o espectador já se comprometeu e tolera contexto; num Short, onde a decisão de ficar ocorre em poucos segundos, a mesma abertura provavelmente perderia o público antes do conflito.",
+        "principio_transferivel": "Em formato curto, leve o contexto para depois da primeira anomalia; a abertura deve já conter algo errado.",
+        "status": "inferido",
+        "confianca": "media",
+        "tags": ["abertura-com-contexto", "anti-padrao-shorts"]
+      }
+    ],
+    "narrativa": [
+      {
+        "id": "pressao-crescente-pelo-interfone",
+        "nome": "Pressão que sobe a cada troca",
+        "descricao": "A conversa pelo interfone escala em degraus: problema no cartão, recibo incorreto, ameaça de chamar a polícia.",
+        "evidencia": [
+          {"t": "01:23", "trecho": "there was a problem with your credit card payment", "tipo": "fala"},
+          {"t": "02:32", "trecho": "if you attempt to leave, I'll call the police", "tipo": "fala"}
+        ],
+        "por_que_funciona": "Cada fala aumenta o custo de ir embora e o custo de entrar ao mesmo tempo; o dilema fica mais apertado sem precisar de nenhum evento sobrenatural.",
+        "principio_transferivel": "Escale um conflito por pedidos cada vez mais insistentes e estranhos, deixando o protagonista entre duas saídas ruins.",
+        "status": "observado",
+        "confianca": "alta",
+        "tags": ["escalada", "dilema", "pior-noticia"]
+      }
+    ],
+    "retencao": [
+      {
+        "id": "pista-muda-ignorada",
+        "nome": "Pista muda que o personagem não consegue ler",
+        "descricao": "O atendente tenta avisar algo que não se ouve através do vidro, abrindo uma lacuna de curiosidade curta antes da revelação.",
+        "evidencia": [
+          {"t": "02:58", "trecho": "He was mouthing something to me through the window", "tipo": "fala"}
+        ],
+        "por_que_funciona": "Uma informação que existe mas não chega ao personagem cria tensão máxima por alguns segundos: o espectador sabe que algo importante está sendo dito e quer ver quando vai ser entendido.",
+        "principio_transferivel": "Pouco antes da revelação, mostre uma mensagem que existe mas não chega ao protagonista (som abafado, distância, idioma, tela).",
+        "status": "observado",
+        "confianca": "media",
+        "tags": ["lacuna-de-curiosidade", "micro-revelacao", "comunicacao-bloqueada"]
+      },
+      {
+        "id": "revelacao-isolada-por-silencio",
+        "nome": "Revelação curta isolada por silêncio",
+        "descricao": "A frase da virada tem quatro palavras e é seguida pela maior pausa do vídeo (10,5 s), em 60% da duração.",
+        "evidencia": [
+          {"t": "03:19", "trecho": "guy in your car", "tipo": "fala"}
+        ],
+        "por_que_funciona": "Frase curta e sozinha é lida como impacto; o silêncio depois dá tempo para o espectador refazer mentalmente a cena e perceber o perigo que já estava ali.",
+        "principio_transferivel": "Entregue a virada em poucas palavras e dê respiro depois dela (no nosso caso, com som ambiente, não silêncio vazio).",
+        "status": "observado",
+        "confianca": "alta",
+        "tags": ["revelacao-curta", "respiro-pos-virada"]
+      }
+    ],
+    "emocao": [
+      {
+        "id": "irritacao-vira-medo",
+        "nome": "Irritação que vira medo",
+        "descricao": "A emoção dominante da protagonista é aborrecimento com o atendente até a virada, quando se transforma em pânico.",
+        "evidencia": [
+          {"t": "01:50", "trecho": "I didn't try to hide the annoyance in my voice", "tipo": "fala"},
+          {"t": "03:55", "trecho": "I started freaking out", "tipo": "fala"}
+        ],
+        "por_que_funciona": "Uma emoção cotidiana e um pouco antipática deixa o público confortável e até do lado dela contra o atendente; a troca brusca para o medo pega o espectador desprevenido junto com a personagem.",
+        "principio_transferivel": "Deixe o protagonista sentir algo comum e pequeno (irritação, pressa, tédio) antes do medo, para que a virada emocional seja maior.",
+        "status": "observado",
+        "confianca": "media",
+        "tags": ["contraste-emocional", "identificacao"]
+      }
+    ],
+    "payoff": [
+      {
+        "id": "explicacao-final-longa",
+        "nome": "Explicação e moral no último terço",
+        "descricao": "Depois da revelação, o vídeo explica o que aconteceu e termina com uma lição de vida explícita.",
+        "evidencia": [
+          {"t": "03:55", "trecho": "turns out the clerk had noticed the guy hanging around the side of the building", "tipo": "fala"},
+          {"t": "04:50", "trecho": "Always listen to your mom", "tipo": "fala"}
+        ],
+        "por_que_funciona": "Para um relato 'verdadeiro', o fechamento explicado dá alívio e credibilidade; mas também elimina a pergunta aberta, e o final previsível tende a reduzir comentários e reassistida.",
+        "principio_transferivel": "Em formato curto, termine pouco depois da virada e deixe a implicação para o espectador; explicar o mecanismo do perigo é opcional, moral explícita é dispensável.",
+        "status": "hipotese",
+        "confianca": "media",
+        "tags": ["final-explicado", "anti-padrao-shorts"]
+      }
+    ],
+    "visual": []
+  },
+  "lacunas": {
+    "visual": "Só a transcrição foi analisada; o vídeo não foi assistido nesta sessão. Visual não observável."
+  },
+  "elementos": {
+    "premissa": "Jovem para num posto à noite e um atendente insiste para ela entrar.",
+    "abertura": "Contexto biográfico e trajeto (lento); a regra da mãe aparece aos 29 s.",
+    "lacunas_curiosidade": "Por que o atendente quer que ela entre? O que ele está dizendo pelo vidro?",
+    "sequencia_informacao": "Regra -> quebra da regra -> pedido estranho -> escalada da insistência -> mensagem muda -> revelação -> explicação.",
+    "protagonista_conflito": "Protagonista jovem e sozinha; conflito aparente com o atendente, conflito real com um invasor escondido.",
+    "decisoes": "Ignorar a regra da mãe; recusar entrar; quase ir embora; finalmente correr para dentro.",
+    "escalada": "Pagamento -> recibo -> polícia -> desespero do atendente.",
+    "revelacoes": "Uma revelação central em 60% do vídeo (3:19 de 5:31).",
+    "progressao_emocional": "Rotina -> irritação -> desafio -> pausa desconfiada -> pânico -> alívio.",
+    "climax": "O bilhete no vidro e a corrida para dentro do posto.",
+    "final": "Explicação dos fatos pela câmera de segurança e moral explícita.",
+    "transicoes": "nao-observavel: só transcrição",
+    "mudancas_visuais": "nao-observavel: só transcrição",
+    "ritmo": "Fala contínua de cerca de 161 palavras por minuto; única pausa longa logo depois da revelação.",
+    "narracao_dialogo": "Relato em primeira pessoa com diálogos curtos pelo interfone.",
+    "memoraveis": "O bilhete escrito à mão no vidro com quatro palavras."
+  },
+  "conversao_hipoteses": [
+    {
+      "nome": "Relato com moral não cria motivo para voltar",
+      "hipotese": "O vídeo resolve tudo e fecha com lição; não há personagem, universo ou pergunta que continue em outro vídeo. Se o criador converte, deve ser pela constância do formato, não por este episódio.",
+      "confianca": "baixa",
+      "tags": ["sem-continuidade", "final-explicado"]
+    }
+  ]
+}

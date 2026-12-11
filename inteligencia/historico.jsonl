@@ -1,0 +1,14 @@
+{"em": "2026-12-11T19:36:48+00:00", "evento": "referencia", "ref": "youtube-2NAnqJRDrAQ", "situacao": "nova", "origem": "tokscript", "acesso": "ok"}
+{"em": "2026-12-11T19:36:48+00:00", "evento": "referencia", "ref": "youtube-Yex7iHPv9rY", "situacao": "nova", "origem": "tokscript", "acesso": "ok"}
+{"em": "2026-12-11T19:36:48+00:00", "evento": "referencia", "ref": "youtube-2NAnqJRDrAQ", "situacao": "duplicata", "origem": "tokscript", "acesso": "ok"}
+{"em": "2026-12-11T19:36:48+00:00", "evento": "criador", "criador": "youtube-king-trollge", "fonte": "vidIQ, consultado em 07/12/2026 (episodios/EP001/pauta.md, PR 1)"}
+{"em": "2026-12-11T19:36:48+00:00", "evento": "outlier", "ref": "youtube-2NAnqJRDrAQ", "classe": "indeterminado", "confianca": "nenhuma"}
+{"em": "2026-12-11T19:36:48+00:00", "evento": "outlier", "ref": "youtube-Yex7iHPv9rY", "classe": "provavel-outlier", "confianca": "baixa"}
+{"em": "2026-12-11T19:36:51+00:00", "evento": "pedido-analise", "ref": "youtube-2NAnqJRDrAQ"}
+{"em": "2026-12-11T19:36:57+00:00", "evento": "pedido-analise", "ref": "youtube-2NAnqJRDrAQ"}
+{"em": "2026-12-11T19:37:38+00:00", "evento": "analise", "ref": "youtube-2NAnqJRDrAQ", "status": "aceita", "mecanismos": 9}
+{"em": "2026-12-11T19:37:42+00:00", "evento": "conversao", "ref": "youtube-2NAnqJRDrAQ", "conclusao": "evidência insuficiente para qualquer conclusão sobre conversão em seguidores", "sinais": 0, "hipoteses": 1}
+{"em": "2026-12-11T19:37:42+00:00", "evento": "conversao", "ref": "youtube-Yex7iHPv9rY", "conclusao": "evidência insuficiente para qualquer conclusão sobre conversão em seguidores", "sinais": 0, "hipoteses": 0}
+{"em": "2026-12-11T19:37:42+00:00", "evento": "brief", "episodio": "DEMO", "mecanismos": 3}
+{"em": "2026-12-11T19:38:02+00:00", "evento": "brief", "episodio": "DEMO", "mecanismos": 8}
+{"em": "2026-12-11T19:41:35+00:00", "evento": "brief", "episodio": "DEMO", "mecanismos": 8}

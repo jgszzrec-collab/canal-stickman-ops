@@ -32,9 +32,14 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 | 9 | 09-publicacao | link do vídeo em `publicacao.md` |
 | 10 | 10-analista | `relatorios/AAAA-MM-DD.md` |
 | contínuo | 11-diretor-de-qualidade (portão entre etapas) | `estudos/qualidade/EPxxx-auditoria.md` |
+| contínuo | 13-inteligencia-viral (VIACE: descoberta, outliers, engenharia reversa, conversão, brief, desempenho) | `inteligencia/`, `episodios/EPxxx/brief.md` |
 | contínuo | 12-estrategista-de-retencao (antes do roteiro e depois da publicação) | `estudos/retencao/playbook.md`, `mapa-EPxxx.md`, `experimentos.md` |
 
 Aprovações do joao: depois de `pauta.md`, de `roteiro.md` e de `publicacao.md`.
+
+## Inteligência viral (VIACE)
+
+Pesquisa de referências e aprendizado com os próprios números, separados da criação. Código em `viace/`, dados em `inteligencia/`, manual em `viace/README.md`. Antes de cada roteiro: `python -m viace brief CURTO-xx --pedido "<ideia>"`. Testes: `python -m unittest discover -s viace/testes -t .`
 
 ## Pipeline
 

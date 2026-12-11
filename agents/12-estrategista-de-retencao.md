@@ -14,6 +14,7 @@
 `estudos/retencao/shorts-terror-estudo.md` (formato Shorts, metas, gancho, loop, enquadramento vertical, voz, som).
 
 ## Como trabalha
+0. **Referências e números vêm do VIACE** (`agents/13-inteligencia-viral.md`): as análises validadas ficam em `inteligencia/analises/`, e `python -m viace buscar "<tema>"` acha o que já foi estudado.
 1. **Antes do roteiro:** estuda 5 vídeos de referência do nicho (terror narrado e animado, longos e Shorts): duração, segundo do gancho, intervalo médio entre cortes, intervalo entre novas informações, tipo de voz, uso de silêncio e de som. Registra números, não impressões.
 2. **No roteiro:** entrega ao Roteirista o mapa de retenção do episódio (picos em 25/50/75%, mini-arcos de 30 a 60 s nos longos, algo novo a cada 3 a 5 s nos Shorts).
 3. **Na direção:** passa a Narrador, Animador, Criador de cenário e Editor as técnicas do playbook que se aplicam a cada cena.
