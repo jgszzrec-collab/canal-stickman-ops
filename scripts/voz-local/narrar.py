@@ -16,11 +16,14 @@ def blocos(md):
     out = []
     for p in partes:
         titulo, _, corpo = p.partition("\n")
+        m_est = re.search(r"\{(\w+)\}", titulo)
+        estagio = m_est.group(1) if m_est else "padrao"
+        titulo = re.sub(r"\s*\{\w+\}", "", titulo)
         t = re.sub(r"^\s*—\s*[^:\n]{1,30}:\s*", "— ", corpo, flags=re.M)  # diálogo: tira o nome
         t = t.replace("[pausa]", "...")
         t = re.sub(r"\[[^\]]+\]", "", t)
         t = re.sub(r"\s+", " ", t).strip()
-        if t: out.append((titulo.strip(), t))
+        if t: out.append((titulo.strip(), t, estagio))
     return out
 
 def compactar_silencio(audio, sr, max_s, limiar_db=-40.0, janela_s=0.01):
@@ -59,6 +62,20 @@ def frases(texto, maxc):
     if cur: out.append(cur)
     return out
 
+def estagiar(audio, sr, E):
+    """Aplica o estágio de direção: andamento (sem mudar o tom), tom e ganho, com rubberband do ffmpeg."""
+    import subprocess, tempfile
+    tempo, tom, ganho = E.get("tempo", 1), E.get("tom_semitons", 0), E.get("ganho_db", 0)
+    if tempo == 1 and tom == 0 and ganho == 0:
+        return audio
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+        ta.save(a, audio, sr)
+        filtro = f"rubberband=tempo={tempo}:pitch={2 ** (tom / 12):.5f}:formant=preserved,volume={ganho}dB"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-af", filtro, "-ar", str(sr), b], check=True)
+        y, _ = ta.load(b)
+    return y[:1]
+
 def transcrever(asr, w, sr):
     a16 = ta.functional.resample(w, sr, 16000)[0].numpy().astype(np.float32)
     segs, _ = asr.transcribe(a16, language="pt", word_timestamps=True)
@@ -81,7 +98,8 @@ def main():
     pref = "short" if a.shorts else "seq"
     tpath = os.path.join(a.pasta, "audio", "timestamps.json" if not a.shorts else "timestamps-shorts.json")
     tempos = json.load(open(tpath)) if os.path.exists(tpath) else {}
-    for n, (titulo, texto) in enumerate(seqs, 1):
+    for n, (titulo, texto, estagio) in enumerate(seqs, 1):
+        E = CFG.get("estagios", {}).get(estagio, {"exaggeration": CFG["exaggeration"], "cfg_weight": CFG["cfg_weight"], "tempo": 1, "ganho_db": 0, "tom_semitons": 0})
         if a.so and n != a.so: continue
         pedacos = []
         pausa = torch.zeros(1, int(m.sr * CFG["pausa_entre_frases_s"]))
@@ -89,7 +107,7 @@ def main():
             alvo = len(re.findall(r"\w+", f))
             for tentativa in range(3):
                 w = m.generate(f, language_id=CFG["language_id"], audio_prompt_path=ref,
-                               exaggeration=CFG["exaggeration"], cfg_weight=CFG["cfg_weight"], temperature=CFG["temperature"])
+                               exaggeration=E["exaggeration"], cfg_weight=E["cfg_weight"], temperature=CFG["temperature"])
                 ws = transcrever(asr, w, m.sr)
                 if ws and len(ws) >= 0.8 * alvo:
                     break
@@ -99,6 +117,7 @@ def main():
             fim = min(w.shape[1] / m.sr, ws[-1].end + 0.15) if ws else w.shape[1] / m.sr
             pedacos += [w[:, int(ini * m.sr):int(fim * m.sr)], pausa]
         audio = torch.cat(pedacos[:-1], dim=1)
+        audio = estagiar(audio, m.sr, E)
         audio = compactar_silencio(audio, m.sr, CFG["silencio_maximo_s"])
         palavras = [{"palavra": x.word.strip(), "inicio": round(x.start, 3), "fim": round(x.end, 3)} for x in transcrever(asr, audio, m.sr)]
         nome = f"{pref}-{n}.wav"

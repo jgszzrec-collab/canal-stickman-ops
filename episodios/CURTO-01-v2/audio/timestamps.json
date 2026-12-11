@@ -1,0 +1,428 @@
+{
+ "1": {
+  "titulo": "Sequência 1 — A terceira batida",
+  "arquivo": "seq-1.wav",
+  "duracao": 6.299,
+  "texto": "A terceira batida veio mais baixa que as outras. Como se quem batia... estivesse se abaixando.",
+  "palavras": [
+   {
+    "palavra": "A",
+    "inicio": 0.0,
+    "fim": 0.22
+   },
+   {
+    "palavra": "terceira",
+    "inicio": 0.22,
+    "fim": 0.74
+   },
+   {
+    "palavra": "batida",
+    "inicio": 0.74,
+    "fim": 1.3
+   },
+   {
+    "palavra": "veio",
+    "inicio": 1.3,
+    "fim": 1.56
+   },
+   {
+    "palavra": "mais",
+    "inicio": 1.56,
+    "fim": 1.8
+   },
+   {
+    "palavra": "baixa",
+    "inicio": 1.8,
+    "fim": 2.22
+   },
+   {
+    "palavra": "que",
+    "inicio": 2.22,
+    "fim": 2.36
+   },
+   {
+    "palavra": "as",
+    "inicio": 2.36,
+    "fim": 2.54
+   },
+   {
+    "palavra": "outras,",
+    "inicio": 2.54,
+    "fim": 2.84
+   },
+   {
+    "palavra": "como",
+    "inicio": 3.24,
+    "fim": 3.46
+   },
+   {
+    "palavra": "se",
+    "inicio": 3.46,
+    "fim": 3.62
+   },
+   {
+    "palavra": "quem",
+    "inicio": 3.62,
+    "fim": 3.82
+   },
+   {
+    "palavra": "batia",
+    "inicio": 3.82,
+    "fim": 4.5
+   },
+   {
+    "palavra": "estivesse",
+    "inicio": 4.5,
+    "fim": 5.16
+   },
+   {
+    "palavra": "se",
+    "inicio": 5.16,
+    "fim": 5.42
+   },
+   {
+    "palavra": "abaixando.",
+    "inicio": 5.42,
+    "fim": 6.1
+   }
+  ]
+ },
+ "2": {
+  "titulo": "Sequência 2 — Sozinho",
+  "arquivo": "seq-2.wav",
+  "duracao": 4.33,
+  "texto": "Eu moro sozinho no último andar. O único vizinho do andar morreu no domingo.",
+  "palavras": [
+   {
+    "palavra": "Eu",
+    "inicio": 0.0,
+    "fim": 0.22
+   },
+   {
+    "palavra": "moro",
+    "inicio": 0.22,
+    "fim": 0.54
+   },
+   {
+    "palavra": "sozinho",
+    "inicio": 0.54,
+    "fim": 1.02
+   },
+   {
+    "palavra": "no",
+    "inicio": 1.02,
+    "fim": 1.18
+   },
+   {
+    "palavra": "último",
+    "inicio": 1.18,
+    "fim": 1.44
+   },
+   {
+    "palavra": "andar,",
+    "inicio": 1.44,
+    "fim": 1.74
+   },
+   {
+    "palavra": "o",
+    "inicio": 2.16,
+    "fim": 2.22
+   },
+   {
+    "palavra": "único",
+    "inicio": 2.22,
+    "fim": 2.42
+   },
+   {
+    "palavra": "vizinho",
+    "inicio": 2.42,
+    "fim": 2.84
+   },
+   {
+    "palavra": "do",
+    "inicio": 2.84,
+    "fim": 2.9
+   },
+   {
+    "palavra": "andar",
+    "inicio": 2.9,
+    "fim": 3.14
+   },
+   {
+    "palavra": "morreu",
+    "inicio": 3.14,
+    "fim": 3.56
+   },
+   {
+    "palavra": "no",
+    "inicio": 3.56,
+    "fim": 3.66
+   },
+   {
+    "palavra": "domingo.",
+    "inicio": 3.66,
+    "fim": 4.14
+   }
+  ]
+ },
+ "3": {
+  "titulo": "Sequência 3 — A chave",
+  "arquivo": "seq-3.wav",
+  "duracao": 3.471,
+  "texto": "A chave reserva que ele me deu ainda está pendurada aqui.",
+  "palavras": [
+   {
+    "palavra": "A",
+    "inicio": 0.0,
+    "fim": 0.22
+   },
+   {
+    "palavra": "chave",
+    "inicio": 0.22,
+    "fim": 0.58
+   },
+   {
+    "palavra": "reserva",
+    "inicio": 0.58,
+    "fim": 1.2
+   },
+   {
+    "palavra": "que",
+    "inicio": 1.2,
+    "fim": 1.32
+   },
+   {
+    "palavra": "ele",
+    "inicio": 1.32,
+    "fim": 1.44
+   },
+   {
+    "palavra": "me",
+    "inicio": 1.44,
+    "fim": 1.58
+   },
+   {
+    "palavra": "deu",
+    "inicio": 1.58,
+    "fim": 1.84
+   },
+   {
+    "palavra": "ainda",
+    "inicio": 1.84,
+    "fim": 2.1
+   },
+   {
+    "palavra": "está",
+    "inicio": 2.1,
+    "fim": 2.38
+   },
+   {
+    "palavra": "pendurada",
+    "inicio": 2.38,
+    "fim": 3.02
+   },
+   {
+    "palavra": "aqui.",
+    "inicio": 3.02,
+    "fim": 3.26
+   }
+  ]
+ },
+ "4": {
+  "titulo": "Sequência 4 — Olho mágico",
+  "arquivo": "seq-4.wav",
+  "duracao": 3.075,
+  "texto": "Olhei pelo olho mágico. O corredor estava vazio.",
+  "palavras": [
+   {
+    "palavra": "Olhei",
+    "inicio": 0.0,
+    "fim": 0.36
+   },
+   {
+    "palavra": "pelo",
+    "inicio": 0.36,
+    "fim": 0.6
+   },
+   {
+    "palavra": "olho",
+    "inicio": 0.6,
+    "fim": 0.8
+   },
+   {
+    "palavra": "mágico,",
+    "inicio": 0.8,
+    "fim": 1.36
+   },
+   {
+    "palavra": "o",
+    "inicio": 1.54,
+    "fim": 1.6
+   },
+   {
+    "palavra": "corredor",
+    "inicio": 1.6,
+    "fim": 2.02
+   },
+   {
+    "palavra": "estava",
+    "inicio": 2.02,
+    "fim": 2.3
+   },
+   {
+    "palavra": "vazio.",
+    "inicio": 2.3,
+    "fim": 2.88
+   }
+  ]
+ },
+ "5": {
+  "titulo": "Sequência 5 — A sombra",
+  "arquivo": "seq-5.wav",
+  "duracao": 3.976,
+  "texto": "Mas a sombra de dois pés continuava ali. Embaixo da porta.",
+  "palavras": [
+   {
+    "palavra": "mas",
+    "inicio": 0.0,
+    "fim": 0.24
+   },
+   {
+    "palavra": "a",
+    "inicio": 0.24,
+    "fim": 0.4
+   },
+   {
+    "palavra": "sombra",
+    "inicio": 0.4,
+    "fim": 0.8
+   },
+   {
+    "palavra": "de",
+    "inicio": 0.8,
+    "fim": 0.94
+   },
+   {
+    "palavra": "dois",
+    "inicio": 0.94,
+    "fim": 1.18
+   },
+   {
+    "palavra": "pés",
+    "inicio": 1.18,
+    "fim": 1.62
+   },
+   {
+    "palavra": "continuava",
+    "inicio": 1.62,
+    "fim": 2.22
+   },
+   {
+    "palavra": "ali,",
+    "inicio": 2.22,
+    "fim": 2.56
+   },
+   {
+    "palavra": "embaixo",
+    "inicio": 2.82,
+    "fim": 3.12
+   },
+   {
+    "palavra": "da",
+    "inicio": 3.12,
+    "fim": 3.38
+   },
+   {
+    "palavra": "porta.",
+    "inicio": 3.38,
+    "fim": 3.68
+   }
+  ]
+ },
+ "6": {
+  "titulo": "Sequência 6 — O rangido",
+  "arquivo": "seq-6.wav",
+  "duracao": 2.556,
+  "texto": "Aí o armário rangeu. Atrás de mim.",
+  "palavras": [
+   {
+    "palavra": "Aí",
+    "inicio": 0.0,
+    "fim": 0.34
+   },
+   {
+    "palavra": "o",
+    "inicio": 0.34,
+    "fim": 0.48
+   },
+   {
+    "palavra": "armário",
+    "inicio": 0.48,
+    "fim": 0.9
+   },
+   {
+    "palavra": "rangiu,",
+    "inicio": 0.9,
+    "fim": 1.5
+   },
+   {
+    "palavra": "atrás",
+    "inicio": 1.68,
+    "fim": 1.98
+   },
+   {
+    "palavra": "de",
+    "inicio": 1.98,
+    "fim": 2.22
+   },
+   {
+    "palavra": "mim.",
+    "inicio": 2.22,
+    "fim": 2.36
+   }
+  ]
+ },
+ "7": {
+  "titulo": "Sequência 7 — Lá dentro",
+  "arquivo": "seq-7.wav",
+  "duracao": 2.744,
+  "texto": "E alguém, lá dentro, bateu três vezes.",
+  "palavras": [
+   {
+    "palavra": "E",
+    "inicio": 0.0,
+    "fim": 0.22
+   },
+   {
+    "palavra": "alguém,",
+    "inicio": 0.22,
+    "fim": 0.56
+   },
+   {
+    "palavra": "lá",
+    "inicio": 0.82,
+    "fim": 0.96
+   },
+   {
+    "palavra": "dentro,",
+    "inicio": 0.96,
+    "fim": 1.34
+   },
+   {
+    "palavra": "bateu",
+    "inicio": 1.66,
+    "fim": 1.96
+   },
+   {
+    "palavra": "três",
+    "inicio": 1.96,
+    "fim": 2.2
+   },
+   {
+    "palavra": "vezes.",
+    "inicio": 2.2,
+    "fim": 2.54
+   }
+  ]
+ }
+}

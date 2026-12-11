@@ -52,3 +52,20 @@ Agente 11 (Diretor de qualidade), com o playbook do agente 12. Vídeo: `render` 
 
 ### 7. Formato
 - 30 s é formato de Short: fazer a versão 9:16 como principal, com legenda queimada (até 3 palavras por vez) e final que emende no começo (as batidas do fim viram as do começo).
+
+---
+
+# Auditoria CURTO-01 v2 (Short 9:16, 30,4 s)
+
+**Resultado: melhorou de 4,9 para 6,9, mas ainda abaixo do mínimo de 8.** O que foi aplicado e o que falta:
+
+| Área | v1 | v2 | O que mudou | O que ainda falta para 8 |
+|---|---|---|---|---|
+| Roteiro | 6 | 7,5 | Gancho concreto ("a terceira batida veio mais baixa"), armário entreaberto e rangido plantados, chave e foto do vizinho na tela, final emenda no começo | Um detalhe sensorial a mais no meio (cheiro, frio) |
+| Voz | 4 | 6 | 167 palavras/min (era 202), 3 estágios, descoberta mais baixa e grave | Ainda acima de 150/min; o motor muda pouco a intenção entre estágios; testar sussurro em camada na frase final |
+| Câmera | 5 | 7,5 | 8 planos: rente ao chão no vão, sala com espaço negativo, detalhe da chave, ponto de vista do olho mágico, ombro com giro, avanço na fresta | Movimento de câmera com mais variação (leve balanço de mão nos planos de medo) |
+| Cenário | 4 | 7 | Sala escura com luz motivada (vão, luar, standby vermelho), tábuas com tons variados, reboco, sofá, TV, tapete, foto, chave, corredor com lâmpada falhando | Sombras de contato mais suaves e textura de madeira no armário e na porta |
+| Efeitos visuais | 3 | 6 | Poeira no luar e no vão, sombra projetada do personagem, tremor nas batidas, aberração cromática, queda de exposição e congelamento no impacto | Desfoque de profundidade nos planos fechados; luz piscando no quarto quando o corredor falha |
+| Efeitos sonoros | 4 | 7 | Mix estéreo em camadas: batidas com junta do dedo + corpo + painel, 3ª batida abafada, armário à esquerda, rangidos, passos, respiração, grave de 42→52 Hz, riser que para antes da queda, impacto em 5 camadas, −14 LUFS | Respiração e roupa mais presentes no primeiro plano; ambiente do corredor quando ele olha |
+| Animação | 6 | 6 | Tremor de medo, hesitação antes de virar | O boneco ainda não "atua" com o corpo nos planos fechados (inclinar para o olho mágico, mão na maçaneta) |
+| Retenção | 7 | 8 | Gancho visual no 1º quadro, novidade a cada 2 a 4 s, loop | Medir no YouTube depois de publicar |
