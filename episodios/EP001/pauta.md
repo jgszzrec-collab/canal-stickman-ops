@@ -116,8 +116,9 @@ Posto 24h iluminado no meio da estrada escura, stickman pequeno atrás do vidro 
 7. **Contador que reinicia por capítulo (B).** Se virar série, cada noite recomeça em `FASE 1` e o título acumula: "Posto 24h — Noite 2".
 8. **Não explicar no final (C).** Nada de moral nem de explicação do monstro.
 
-### Ponto para o joao decidir (conflito com a bíblia)
-[CÁLCULO] O Chosen One roda a cerca de 47 palavras por minuto. A bíblia pede 1.500 a 1.800 palavras em 10 a 12 min, ou seja, ~150 palavras por minuto, que é ritmo de relato narrado como o do Kaylart. [HIPÓTESE] No formato incidente, metade dessa densidade pode render mais: menos narração, mais fase, som e imagem. Sugestão: o Agente 03 escreve um roteiro de ~900 a 1.100 palavras para o EP001 e o Analista compara a retenção. Mudar o número da bíblia é decisão sua.
+### Densidade da narração: decidido
+[CÁLCULO] O Chosen One roda a cerca de 47 palavras por minuto; a bíblia pede ~150 (1.500 a 1.800 palavras em 10 a 12 min).
+**Decisão do joao (11/12/2026): seguir a bíblia.** O EP001 usa 1.500 a 1.800 palavras, com a história narrada entre as fases. O Analista acompanha a retenção para ver se a densidade pesa no formato incidente.
 
 ## Limitações desta pesquisa
 
@@ -128,6 +129,6 @@ Posto 24h iluminado no meio da estrada escura, stickman pequeno atrás do vidro 
 ## Para o agente 02 (História)
 
 - Não recontar nenhuma das 3 referências. Usar delas só: inversão de ameaça (1), estrutura de saga (2), lugar cotidiano (3).
-- Seguir os 8 padrões da seção "Estrutura de roteiro dos outliers" (gancho pelo resultado, lenda na metade, fecho que repete a abertura).
+- Seguir os 8 padrões da seção "Estrutura de roteiro dos outliers" (gancho pelo resultado, lenda na metade, fecho que repete a abertura). Narração com a densidade da bíblia: 1.500 a 1.800 palavras.
 - Evitar as regras-clichê do gênero (não olhar, não responder batida, não abrir a porta depois das 3h) e qualquer regra sobre ficar calmo (proximidade com "Remain Calm").
 - Final aberto que deixe a "Noite 2" pronta.
