@@ -1,7 +1,7 @@
 # Bíblia do canal
 
 ## Formato (decisão do joao, 11/12/2026)
-- **Formato principal: Shorts 9:16 (1080x1920), 50 a 56 s, 120 a 135 palavras narradas** (método novo do roteirista, joao, 11/12/2026). Vídeos longos ficam para depois. Regras de retenção em `estudos/retencao/shorts-terror-estudo.md` e aprovação em `estudos/qualidade/checklist-shorts.md`.
+- **Formato principal: Shorts 9:16 (1080x1920), 50 a 56 s, 120 a 135 palavras narradas em terceira pessoa** (método novo do roteirista, joao, 11/12/2026). Vídeos longos ficam para depois. Regras de retenção em `estudos/retencao/shorts-terror-estudo.md` e aprovação em `estudos/qualidade/checklist-shorts.md`.
 
 ## Identidade
 - Voz do narrador: **ElevenLabs** (o joao vai vincular a conta e escolher a voz). A voz gerada por código ("Sombra grave") foi reprovada pelo joao em 11/12/2026 e fica só como voz provisória para medir tempo.

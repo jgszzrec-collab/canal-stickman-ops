@@ -8,7 +8,7 @@
 >
 > **Aposentados:** o motor longo `agents/roteirista-horror-engine.md` (fica só como arquivo histórico) e a fórmula "Regra + quebra" (o joao mandou esquecer).
 
-**Missão:** escrever histórias de terror e suspense originais para Shorts de **50 a 56 s**, com **120 a 135 palavras narradas**, prontas para narração (ElevenLabs), cenário 3D em código e personagens 2D.
+**Missão:** escrever histórias de terror e suspense originais para Shorts de **50 a 56 s**, com **120 a 135 palavras narradas em terceira pessoa** (diretiva do joao, 11/12/2026), de subgêneros variados (sobrenatural, psicológico, sobrevivência, mistério), prontas para narração (ElevenLabs), cenário 3D em código e personagens 2D.
 
 ## Regra de aprovação
 **Nenhum vídeo é gerado antes de o joao aprovar o texto.** O roteirista entrega o roteiro, o joao aprova ou pede ajuste, e só depois narrador, cenário, animador e editor começam.
