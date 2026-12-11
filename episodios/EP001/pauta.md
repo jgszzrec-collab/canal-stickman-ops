@@ -1,33 +1,43 @@
 # EP001 — Pauta (Agente 01 Tendências)
 
-> Pesquisa feita em 08/12/2026. Legenda usada em todo o documento: **[FATO]** dado verificado com fonte, **[CÁLCULO]** conta feita por mim sobre um fato, **[HIPÓTESE]** leitura minha que os dados não provam, **[OPINIÃO]** julgamento criativo.
+> Pesquisa feita em 08/12/2026; formato atualizado em 11/12/2026 para Shorts, seguindo a bíblia atual (`agents/biblia-do-canal.md`, commit b2f50b4). Legenda usada em todo o documento: **[FATO]** dado verificado com fonte, **[CÁLCULO]** conta feita por mim sobre um fato, **[HIPÓTESE]** leitura minha que os dados não provam, **[OPINIÃO]** julgamento criativo.
 
 ## Veredito
 
-**Aprovar com ajustes.** O cenário (posto de estrada à noite) tem demanda comprovada em inglês e está em alta agora. O rascunho, porém, tinha dois problemas: estava no formato "terror de regras" narrado em primeira pessoa, que não é o formato principal da bíblia, e as regras propostas ("não olhe para a bomba 3", "se ele bater, não responda") são os clichês mais batidos do gênero. Esta versão funde as duas coisas: **cada fase do incidente é uma regra do papel colado no caixa**, e o ângulo é brasileiro (BR, frentista, caminhoneiro) em vez de genérico.
+**Aprovar com ajustes.** O cenário (posto de estrada à noite) tem demanda comprovada em inglês e está em alta agora. O rascunho, porém, tinha dois problemas: punha as 7 regras num vídeo só, o que não cabe nos 20 a 28 s do formato atual, e as regras propostas ("não olhe para a bomba 3", "se ele bater, não responda") são os clichês mais batidos do gênero. Esta versão resolve isso com a fórmula de Shorts da bíblia, **"Regra + quebra"**: cada Short é uma regra do papel colado no caixa, e o ângulo é brasileiro (BR, frentista, caminhoneiro) em vez de genérico. As 7 regras viram uma série de 7 Shorts.
 
 ## Título
 
-- **Provisório:** O incidente "Posto 24h" (25 caracteres)
-- **Alternativa 1:** Regra 4 do posto da BR: nunca abasteça a bomba 3 (47)
-- **Alternativa 2:** O papel colado no caixa do posto tinha 7 regras (48)
+- **Provisório:** Regra 4 do posto da BR: nunca abasteça a bomba 3 (47 caracteres)
+- **Alternativa 1:** O papel colado no caixa do posto tinha 7 regras (48)
+- **Alternativa 2:** Posto 24h, regra 4 (19)
 
-[OPINIÃO] Na cartela de abertura fica `O incidente "Posto 24h"`, que é a assinatura do formato. No título do YouTube, testar a Alternativa 1 primeiro: número de regra + lugar familiar + proibição concreta gera a pergunta "por quê?" antes do clique. O agente 08 decide o título final.
+[OPINIÃO] Em Shorts o título pesa menos que o 1º segundo, mas número de regra + lugar familiar + proibição concreta já gera o "por quê?". O agente 08 decide o título final.
 
 ## Formato
 
-**Incidente animado** (formato principal da bíblia) com mecânica de **terror de regras**: as 7 fases do longo correspondem às 7 regras, e cada fase termina com uma regra sendo cumprida ou quebrada. Short: 6 fases em ~30 s, como define a bíblia.
+**Short 9:16 de terror de regras** (formato principal da bíblia desde 11/12/2026), em série: **"Posto 24h", 7 Shorts, um por regra.** O EP001 é a regra 4, a mais forte para estrear; as outras saem em qualquer ordem, porque cada Short se sustenta sozinho.
+
+Regras do formato que valem para o EP001 (bíblia e `estudos/qualidade/checklist-shorts.md`):
+- 20 a 28 s, 45 a 60 palavras, narração em primeira pessoa.
+- Gancho completo em até 2,5 s, com imagem, texto na tela e som juntos no 1º segundo.
+- Nenhum plano parado mais de 2 s; 12 a 18 planos; close na maioria.
+- Final que emenda no começo (loop). Sem quadro preto, sem quadro congelado.
+- Sem música, só efeitos; voz sem silêncio acima de 0,20 s.
+- Cenário 3D (posto) com personagens 2D.
 
 ## Premissa (2 frases)
 
-Você aceita cobrir o turno da madrugada num posto 24h isolado da BR e o frentista que sai te entrega um papel com 7 regras escritas à mão, sem explicar nenhuma. Uma a uma, a noite mostra por que cada regra existe, até chegar à regra 7, que foi escrita com outra letra.
+Série: no turno da madrugada num posto 24h isolado da BR, o frentista anterior deixou um papel com 7 regras escritas à mão, sem explicar nenhuma. EP001: a regra 4 diz para nunca abastecer a bomba 3, e às 3h um carro sem motorista para exatamente nela.
+
+[OPINIÃO] A bomba 3 é o cenário da regra, não a regra-clichê "não olhe". O detalhe concreto do gancho (carro parado, motor ligado, banco vazio) já mostra que algo está errado sem explicar nada. A virada final fica com o Agente 02, mas tem que mudar o sentido do começo para o loop funcionar.
 
 ## Ajustes em relação ao rascunho
 
-1. **Segunda pessoa e fases** em vez de relato em primeira pessoa, para casar com a bíblia (`FASE 1`…, legenda "Você…").
+1. **Um Short por regra**, em vez de um vídeo com as 7 regras. Cabe na fórmula "Regra + quebra" do estudo de retenção e transforma o piloto numa série.
 2. **Regras com cor brasileira, não genéricas.** [OPINIÃO] Trocar "não olhe para a bomba 3" por regras que só existem num posto de BR: o caminhoneiro que pede para "completar" um tanque que já está cheio, o Pix que cai de uma chave que não existe, o rádio PX que chama o seu nome, o carro de farol alto parado no acostamento. O agente 02 escreve as regras; aqui fica só a direção.
 3. **A ameaça precisa ser algo que o "você" cria, não só algo que aparece.** Ver lição do vídeo 1 abaixo.
-4. **Pensar em série desde o EP001.** Ver lição do vídeo 2: o maior outlier do nicho é uma saga em capítulos. Final aberto que deixa "Posto 24h — Noite 2" pronta.
+4. **Pensar em série desde o EP001.** Ver lição do vídeo 2: o maior outlier do nicho é uma saga em capítulos. Em Shorts, a série é o próprio papel: "regra 1 de 7", "regra 2 de 7"…
 
 ## Evidência de demanda
 
@@ -106,19 +116,20 @@ Posto 24h iluminado no meio da estrada escura, stickman pequeno atrás do vidro 
 - [FATO] De 3:32 até o fim, quase 1/3 do vídeo é explicação e moral.
 - [OPINIÃO] O vídeo fez 3 mi apesar desse final, não por causa dele. No nosso formato, o terço final é o lugar da escalada, nunca de explicação.
 
-### Padrões comuns e como aplicar no "Posto 24h"
-1. **Começar pelo resultado (A e B).** [FATO] Os dois outliers abrem pelo pior momento, como a bíblia já manda. Para o EP001: abrir com o posto vazio, de luzes acesas, e o papel das regras no balcão com a regra 7 numa letra diferente. Em até 30 s, sem explicar nada.
-2. **A regra aparece nos primeiros 30 s (C).** O papel tem que estar na tela antes de qualquer outra coisa acontecer.
-3. **Normalidade curta.** [HIPÓTESE] A Disneyland gasta cerca de 33% do vídeo em normalidade, o que cabe em 17 min mas pesa em 10. Proposta: no máximo 2 min (fases 1 e 2).
-4. **Ironia dramática (A).** Mostrar ao espectador algo que o "você" não vê: por exemplo, a câmera de segurança no canto da tela mostrando a bomba 3.
-5. **A lenda vem de um personagem, perto da metade (A, ~58%; C, ~60%).** Proposta: um caminhoneiro conta o que aconteceu com o frentista anterior, na fase 4 de 7.
-6. **Fechar com a abertura e uma informação nova (A).** A cena final repete a primeira (posto vazio, papel), mas agora com uma regra 8 escrita na sua letra. É o gancho da "Noite 2".
-7. **Contador que reinicia por capítulo (B).** Se virar série, cada noite recomeça em `FASE 1` e o título acumula: "Posto 24h — Noite 2".
-8. **Não explicar no final (C).** Nada de moral nem de explicação do monstro.
+### Padrões comuns e como aplicar no Short "Posto 24h"
+[OPINIÃO] Os três outliers são vídeos longos. Abaixo fica só o que sobrevive a 20–28 s, cruzado com o estudo de retenção do canal.
+
+1. **Começar pelo resultado (A e B).** [FATO] Os dois outliers abrem pelo pior momento. No Short: o 1º segundo já mostra o carro parado na bomba 3 com o banco vazio, e o texto "Regra 4: nunca abasteça a bomba 3" na tela.
+2. **A regra aparece no gancho (C).** [FATO] No Kaylart a regra vem em 0:29 de 5:31. No Short ela tem que estar no 1º segundo, junto com a quebra.
+3. **Sem normalidade.** [HIPÓTESE] Os 33% de normalidade da Disneyland não cabem num Short. Começar já no meio da ação.
+4. **Ironia dramática em um plano (A).** Um corte para a câmera de segurança mostrando o que o narrador não vê. Cabe em 1 plano de até 2 s.
+5. **A lenda vira um detalhe (A e C).** Sem personagem contando história. O passado do posto aparece como detalhe concreto: por exemplo, o nome do frentista anterior no crachá esquecido no balcão.
+6. **O fim repete o começo com uma informação nova (A).** É o mesmo princípio do loop: a última frase e o último quadro emendam no primeiro, mas o espectador agora entende de outro jeito.
+7. **Série com contador (B).** "Regra 4 de 7" no canto da tela. Cada Short fecha sozinho, e o contador puxa o próximo.
+8. **Não explicar no final (C).** Nem moral nem explicação. O final deixa a pergunta aberta, e a pergunta gera replay e comentário.
 
 ### Densidade da narração: decidido
-[CÁLCULO] O Chosen One roda a cerca de 47 palavras por minuto; a bíblia pede ~150 (1.500 a 1.800 palavras em 10 a 12 min).
-**Decisão do joao (11/12/2026): seguir a bíblia.** O EP001 usa 1.500 a 1.800 palavras, com a história narrada entre as fases. O Analista acompanha a retenção para ver se a densidade pesa no formato incidente.
+**Decisão do joao (11/12/2026): seguir a bíblia.** A bíblia atual define Shorts como formato principal, então o EP001 tem **45 a 60 palavras em 20 a 28 s**. O número antigo (1.500 a 1.800 palavras) valia para vídeos longos, que ficaram para depois.
 
 ## Limitações desta pesquisa
 
@@ -129,6 +140,7 @@ Posto 24h iluminado no meio da estrada escura, stickman pequeno atrás do vidro 
 ## Para o agente 02 (História)
 
 - Não recontar nenhuma das 3 referências. Usar delas só: inversão de ameaça (1), estrutura de saga (2), lugar cotidiano (3).
-- Seguir os 8 padrões da seção "Estrutura de roteiro dos outliers" (gancho pelo resultado, lenda na metade, fecho que repete a abertura). Narração com a densidade da bíblia: 1.500 a 1.800 palavras.
+- O EP001 é um Short: regra 4, 45 a 60 palavras, 20 a 28 s, fórmula "Regra + quebra" e final em loop. Seguir os 8 padrões da seção "Estrutura de roteiro dos outliers" e o `estudos/qualidade/checklist-shorts.md`.
+- Escrever as 7 regras da série de uma vez, para manter a coerência do papel.
 - Evitar as regras-clichê do gênero (não olhar, não responder batida, não abrir a porta depois das 3h) e qualquer regra sobre ficar calmo (proximidade com "Remain Calm").
-- Final aberto que deixe a "Noite 2" pronta.
+- O final de cada Short muda o sentido do começo e emenda nele.
