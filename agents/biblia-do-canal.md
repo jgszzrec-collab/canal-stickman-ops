@@ -1,7 +1,7 @@
 # Bíblia do canal
 
 ## Formato (decisão do joao, 11/12/2026)
-- **Formato principal: Shorts 9:16 (1080x1920), 20 a 28 s, em loop.** Vídeos longos ficam para depois. Regras de retenção em `estudos/retencao/shorts-terror-estudo.md` e aprovação em `estudos/qualidade/checklist-shorts.md`.
+- **Formato principal: Shorts 9:16 (1080x1920), 50 a 56 s, 120 a 135 palavras narradas** (método novo do roteirista, joao, 11/12/2026). Vídeos longos ficam para depois. Regras de retenção em `estudos/retencao/shorts-terror-estudo.md` e aprovação em `estudos/qualidade/checklist-shorts.md`.
 
 ## Identidade
 - Voz do narrador: **ElevenLabs** (o joao vai vincular a conta e escolher a voz). A voz gerada por código ("Sombra grave") foi reprovada pelo joao em 11/12/2026 e fica só como voz provisória para medir tempo.
@@ -28,7 +28,7 @@
 - Gancho com o pior momento nos primeiros 15 segundos.
 - 4 a 6 capítulos, cada um termina numa virada.
 - Falso alívio antes do clímax. Final aberto que pode virar continuação.
-- Roteiro segue o motor `agents/roteirista-horror-engine.md`. Longo: 6 a 12 minutos (130 a 150 palavras por minuto). Short: 45 a 58 segundos (~130 palavras).
+- Roteiro segue `agents/03-roteirista.md` (prompts do joao: `roteirista-shorts-master.md` + `roteirista-viral-growth.md`). Short: 50 a 56 s, 120 a 135 palavras. **Nenhum vídeo é gerado antes de o joao aprovar o texto.** O motor longo e a fórmula "Regra + quebra" estão aposentados.
 
 ## Limites (monetização)
 - Terror por clima, som e sugestão. Sem sangue, gore ou mutilação mostrada.

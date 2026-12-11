@@ -23,7 +23,7 @@ Agente 12 (Estrategista de retenção), revisado pelo agente 11 (Diretor de qual
 - Faixa ideal de Shorts: **15 a 30 s**; histórias aceitam até 30–45 s, com uma batida nova a cada 5–7 s. Acima de 45 s a queda é forte. **[fonte]** (Opus)
 - Loops funcionam melhor **abaixo de 20–25 s**; acima de 35 s quase não fazem loop. **[fonte]** (Virvid)
 - Texto: **25 a 60 palavras para menos de 30 s**. **[fonte]** ([EasyViral](https://easyviral.ai/blog/we-analyzed-500-viral-faceless-shorts))
-- **Padrão do canal [nossa leitura]:** Shorts de **20 a 28 s**, **45 a 60 palavras**. O "Três batidas" v2 tinha 30 s e 75 palavras: longo demais para fazer loop.
+- **Padrão do canal [decisão do joao, 11/12/2026]:** Shorts de **50 a 56 s**, **120 a 135 palavras narradas**. É mais longo que a faixa dos estudos, então a história precisa trazer **uma descoberta nova a cada 5 a 7 s** para segurar a queda; loop perfeito fica mais difícil e vira bônus, não exigência.
 
 ## 3. Gancho (0 a 2,5 s)
 - Imagem, texto na tela e som chegam **juntos no 1º segundo**. Gancho completo em **2 a 2,5 s**. **[fonte]** (EasyViral; [Opus, ganchos](https://www.opus.pro/blog/youtube-shorts-hook-formulas))
@@ -36,7 +36,7 @@ Agente 12 (Estrategista de retenção), revisado pelo agente 11 (Diretor de qual
 - **Uma premissa, uma imagem que piora, uma virada.** Nada de filme comprimido. **[fonte]** ([ShortsNinja](https://shortsninja.com/blog/horror-story-plots/))
 - Formatos que rendem em Shorts, porque não precisam de explicação: terror doméstico, loop de tempo, sósia, celular/"found footage", narrador não confiável, isolamento. **[fonte]** (ShortsNinja)
 - O final **muda o sentido** do que veio antes, ou deixa uma pergunta aberta. Isso gera replay e comentário. **[fonte]** (ShortsNinja; ViralPilot)
-- **[nossa leitura]** Fórmula do canal: **"Regra + quebra"**. Em 1 frase: a regra/normalidade. Em 2 a 3 frases: o detalhe que não bate. Na última frase: a revelação que obriga a rever o começo. Cada frase cabe em um ou dois planos.
+- A estrutura do roteiro agora vem de `agents/roteirista-shorts-master.md` (conhecido → anomalia → consequência, seções 3 e 6). A antiga fórmula "Regra + quebra" foi aposentada pelo joao.
 
 ## 5. Loop (o que mais pesa em Shorts curtos)
 - Juntar pelo menos 2: **frase final que emenda na primeira**, **último quadro igual ao primeiro**, **som contínuo** passando pelo ponto de loop. **[fonte]** (Virvid)
@@ -72,15 +72,15 @@ Regras novas:
 
 ## 10. Experimentos (um por vez)
 1. Texto de gancho na tela no 1º segundo x sem texto.
-2. 20 s x 28 s com a mesma história.
+2. 50 s x 56 s com a mesma história.
 3. Último quadro igual ao primeiro x final diferente.
 4. Personagem em close (rosto ≥ 40% da largura) x planos médios.
 
 ---
 
 ## Plano do próximo Short (aplicando tudo)
-- **20 a 26 s, 45 a 60 palavras**, fórmula "regra + quebra", começando no meio da ação.
+- **50 a 56 s, 120 a 135 palavras**, roteiro pelos prompts do joao, começando no meio da ação. Texto aprovado pelo joao antes de qualquer vídeo.
 - **Quadro 1:** close no detalhe errado + texto de gancho grande + o primeiro som, juntos.
-- **14 a 18 planos**, nenhum acima de 2 s, a maioria em close, com avanço em profundidade.
+- **28 a 36 planos**, nenhum acima de 2 s, a maioria em close, com avanço em profundidade.
 - **Final emenda no começo:** mesma imagem, mesma frase e o mesmo ambiente.
 - Voz do ElevenLabs assim que o joao vincular; até lá, roteiro e animação ficam prontos com voz provisória só para medir o tempo.

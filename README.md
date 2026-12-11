@@ -23,7 +23,7 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 |---|---|---|
 | 1 | 01-tendencias | `pauta.md` |
 | 2 | 02-historia | `argumento.md` |
-| 3 | 03-roteirista (motor: `roteirista-horror-engine.md`) | `roteiro.md` (3 partes), `narracao.md`, `shorts.md` |
+| 3 | 03-roteirista (prompts: `roteirista-shorts-master.md` + `roteirista-viral-growth.md`) | `roteiro.md` (identidade, roteiro, validação, notas virais), `narracao.md`; vídeo só depois da aprovação do joao |
 | 4 | 04-criador-de-cenario (3D em código) | `cenarios.json`, `biblioteca/cenarios3d/*.tsx` |
 | 5 | 05-narrador-voz (voz por código, "Sombra grave") | `audio/seq-N.wav`, `audio/timestamps.json` |
 | 6 | 06-animador (personagens 2D) | `storyboard.json`, `pipeline/src/episodios/EPxxx.tsx`, `render/longo.mp4` |

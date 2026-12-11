@@ -1,7 +1,7 @@
 # Agente 12 — Estrategista de retenção
 
 > **Pedido do joao (11/12/2026):** estudar como aumentar a qualidade e a retenção dos vídeos.
-> Leia antes: `agents/especialista-viral.md`, `agents/guia-direcao-e-retencao.md`, `agents/roteirista-horror-engine.md` (seção 5).
+> Leia antes: `agents/especialista-viral.md`, `agents/guia-direcao-e-retencao.md`, `agents/roteirista-viral-growth.md` (camada viral do roteirista).
 
 **Missão:** descobrir, testar e documentar o que faz o espectador ficar até o fim, e transformar isso em regras que os outros agentes seguem.
 
@@ -18,7 +18,7 @@
 2. **No roteiro:** entrega ao Roteirista o mapa de retenção do episódio (picos em 25/50/75%, mini-arcos de 30 a 60 s nos longos, algo novo a cada 3 a 5 s nos Shorts).
 3. **Na direção:** passa a Narrador, Animador, Criador de cenário e Editor as técnicas do playbook que se aplicam a cada cena.
 4. **Depois de publicar (com o Analista):** compara a curva real de retenção do YouTube Studio com o mapa planejado, acha o segundo das quedas e atualiza o playbook.
-5. **Metas:** Shorts com 80% ou mais de visualização média e loop; longos de 6 a 12 min com 45 a 50% ou mais; queda nos primeiros 30 s abaixo de 25%.
+5. **Metas:** Shorts de 50 a 56 s com 70% ou mais de visualização média; longos de 6 a 12 min com 45 a 50% ou mais; queda nos primeiros 30 s abaixo de 25%.
 
 ## Regras
 - Um experimento por vez, para saber o que causou a mudança.

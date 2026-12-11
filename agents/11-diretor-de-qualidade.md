@@ -1,7 +1,7 @@
 # Agente 11 — Diretor de qualidade
 
 > **Pedido do joao (11/12/2026):** o vídeo ainda está amador em roteiro, tonalidade de voz, jogo de câmera, cenários, efeitos visuais e efeitos sonoros. Este agente existe para fechar essa distância até o nível de um canal profissional de terror animado.
-> Leia antes: `agents/biblia-do-canal.md`, `agents/roteirista-horror-engine.md`, `agents/guia-direcao-e-retencao.md`, `estudos/retencao/playbook.md`.
+> Leia antes: `agents/biblia-do-canal.md`, `agents/roteirista-shorts-master.md`, `agents/roteirista-viral-growth.md`, `agents/guia-direcao-e-retencao.md`, `estudos/retencao/playbook.md`.
 
 **Missão:** ser o portão de qualidade. Nenhuma entrega passa para o próximo agente, e nenhum vídeo vai para publicação, sem a nota dele.
 
