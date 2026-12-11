@@ -4,7 +4,7 @@
 
 ## Veredito
 
-**Aprovar com ajustes.** O cenário (posto de estrada à noite) tem demanda comprovada em inglês e está em alta agora. O rascunho, porém, tinha dois problemas: punha as 7 regras num vídeo só, o que não cabe nos 20 a 28 s do formato atual, e as regras propostas ("não olhe para a bomba 3", "se ele bater, não responda") são os clichês mais batidos do gênero. Esta versão resolve isso com a fórmula de Shorts da bíblia, **"Regra + quebra"**: cada Short é uma regra do papel colado no caixa, e o ângulo é brasileiro (BR, frentista, caminhoneiro) em vez de genérico. As 7 regras viram uma série de 7 Shorts.
+**Aprovar com ajustes.** O cenário (posto de estrada à noite) tem demanda comprovada em inglês e está em alta agora. O rascunho, porém, tinha dois problemas: punha as 7 regras num vídeo só, o que não cabe nos 20 a 28 s do formato atual, e as regras propostas ("não olhe para a bomba 3", "se ele bater, não responda") são os clichês mais batidos do gênero. Esta versão resolve isso assim: cada Short é uma regra do papel colado no caixa, e o ângulo é brasileiro (BR, frentista, caminhoneiro) em vez de genérico. As 7 regras viram uma série de 7 Shorts.
 
 ## Título
 
@@ -34,7 +34,7 @@ Série: no turno da madrugada num posto 24h isolado da BR, o frentista anterior 
 
 ## Ajustes em relação ao rascunho
 
-1. **Um Short por regra**, em vez de um vídeo com as 7 regras. Cabe na fórmula "Regra + quebra" do estudo de retenção e transforma o piloto numa série.
+1. **Um Short por regra**, em vez de um vídeo com as 7 regras. Isso transforma o piloto numa série.
 2. **Regras com cor brasileira, não genéricas.** [OPINIÃO] Trocar "não olhe para a bomba 3" por regras que só existem num posto de BR: o caminhoneiro que pede para "completar" um tanque que já está cheio, o Pix que cai de uma chave que não existe, o rádio PX que chama o seu nome, o carro de farol alto parado no acostamento. O agente 02 escreve as regras; aqui fica só a direção.
 3. **A ameaça precisa ser algo que o "você" cria, não só algo que aparece.** Ver lição do vídeo 1 abaixo.
 4. **Pensar em série desde o EP001.** Ver lição do vídeo 2: o maior outlier do nicho é uma saga em capítulos. Em Shorts, a série é o próprio papel: "regra 1 de 7", "regra 2 de 7"…
@@ -116,18 +116,6 @@ Posto 24h iluminado no meio da estrada escura, stickman pequeno atrás do vidro 
 - [FATO] De 3:32 até o fim, quase 1/3 do vídeo é explicação e moral.
 - [OPINIÃO] O vídeo fez 3 mi apesar desse final, não por causa dele. No nosso formato, o terço final é o lugar da escalada, nunca de explicação.
 
-### Padrões comuns e como aplicar no Short "Posto 24h"
-[OPINIÃO] Os três outliers são vídeos longos. Abaixo fica só o que sobrevive a 20–28 s, cruzado com o estudo de retenção do canal.
-
-1. **Começar pelo resultado (A e B).** [FATO] Os dois outliers abrem pelo pior momento. No Short: o 1º segundo já mostra o carro parado na bomba 3 com o banco vazio, e o texto "Regra 4: nunca abasteça a bomba 3" na tela.
-2. **A regra aparece no gancho (C).** [FATO] No Kaylart a regra vem em 0:29 de 5:31. No Short ela tem que estar no 1º segundo, junto com a quebra.
-3. **Sem normalidade.** [HIPÓTESE] Os 33% de normalidade da Disneyland não cabem num Short. Começar já no meio da ação.
-4. **Ironia dramática em um plano (A).** Um corte para a câmera de segurança mostrando o que o narrador não vê. Cabe em 1 plano de até 2 s.
-5. **A lenda vira um detalhe (A e C).** Sem personagem contando história. O passado do posto aparece como detalhe concreto: por exemplo, o nome do frentista anterior no crachá esquecido no balcão.
-6. **O fim repete o começo com uma informação nova (A).** É o mesmo princípio do loop: a última frase e o último quadro emendam no primeiro, mas o espectador agora entende de outro jeito.
-7. **Série com contador (B).** "Regra 4 de 7" no canto da tela. Cada Short fecha sozinho, e o contador puxa o próximo.
-8. **Não explicar no final (C).** Nem moral nem explicação. O final deixa a pergunta aberta, e a pergunta gera replay e comentário.
-
 ### Densidade da narração: decidido
 **Decisão do joao (11/12/2026): seguir a bíblia.** A bíblia atual define Shorts como formato principal, então o EP001 tem **45 a 60 palavras em 20 a 28 s**. O número antigo (1.500 a 1.800 palavras) valia para vídeos longos, que ficaram para depois.
 
@@ -140,7 +128,6 @@ Posto 24h iluminado no meio da estrada escura, stickman pequeno atrás do vidro 
 ## Para o agente 02 (História)
 
 - Não recontar nenhuma das 3 referências. Usar delas só: inversão de ameaça (1), estrutura de saga (2), lugar cotidiano (3).
-- O EP001 é um Short: regra 4, 45 a 60 palavras, 20 a 28 s, fórmula "Regra + quebra" e final em loop. Seguir os 8 padrões da seção "Estrutura de roteiro dos outliers" e o `estudos/qualidade/checklist-shorts.md`.
+- O EP001 é um Short (20 a 28 s, 45 a 60 palavras). O método de roteiro será definido pelo joao; esta pauta não impõe fórmula de roteiro.
 - Escrever as 7 regras da série de uma vez, para manter a coerência do papel.
 - Evitar as regras-clichê do gênero (não olhar, não responder batida, não abrir a porta depois das 3h) e qualquer regra sobre ficar calmo (proximidade com "Remain Calm").
-- O final de cada Short muda o sentido do começo e emenda nele.
