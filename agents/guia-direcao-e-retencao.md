@@ -56,7 +56,7 @@ Referências de mercado ([AIR Media-Tech](https://air.io/en/youtube-hacks/advanc
 - **Interrupção de padrão** entre 25 e 35 s no longo: mudança brusca de plano, silêncio ou estouro de som.
 - **Re-gancho a cada ~2 minutos** no longo: uma nova pergunta ("mas a regra 5 era pior").
 - **Ciclo gancho-entrega:** cada resposta abre uma nova pergunta, e nenhum capítulo termina "resolvido".
-- **Silêncio estratégico:** cerca de 1 s de quase silêncio antes de um susto. A trilha cai, só o ambiente fica.
+- **Silêncio estratégico:** cerca de 1 s de quase silêncio antes de um susto. Os efeitos somem, só o ambiente fica (o canal não usa música).
 - **Cortar na emoção, não no relógio.** O corte vem na revelação ou na reação, não em intervalo fixo.
 - **Final:** sem despedida. Termine na imagem mais forte e numa pergunta aberta ou no gancho do próximo episódio.
 
@@ -73,7 +73,7 @@ Referências de mercado ([AIR Media-Tech](https://air.io/en/youtube-hacks/advanc
 ## 7. Som
 
 - Passos automáticos pelo motor. O susto (`sfx/susto.mp3`) vem colado no corte. O whoosh vem antes de uma corrida ou de um movimento brusco de câmera.
-- Trilha sob a voz entre -20 e -25 dB nas partes calmas e mais alta nos picos (mesma fonte da AIR).
+- Sem música de fundo (regra do joao). Ambiente sob a voz entre -20 e -25 dB nas partes calmas, efeitos mais altos nos picos.
 - Som antes da imagem: ouvir a ameaça antes de vê-la gera mais tensão do que mostrar direto (*opinião de direção, a testar*).
 
 ## 8. Checklist do Animador (agente 06) antes de entregar o storyboard

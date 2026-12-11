@@ -20,7 +20,7 @@
 2. **Cada sequência da PARTE 2 traz, além do que o motor pede, três linhas para a produção:**
    - `Cenário 3D:` o lugar, a hora, a luz e os objetos que importam (o Criador de cenário constrói isso em código);
    - `Personagens 2D:` quem aparece e o estado emocional de cada um (o Animador escolhe pose e rosto a partir disso);
-   - `Som:` o ruído ou o silêncio que a cena pede.
+   - `Som:` o efeito sonoro ou o silêncio que a cena pede (nunca música).
 3. **Escreva para ser visto:** ações que um stickman consegue mostrar (andar, parar, encolher, apontar, olhar, recuar, correr). Evite ações que dependem de mãos detalhadas ou de expressão sutil.
 4. **Diálogos** em `narracao.md` vêm marcados `— Nome: fala` para o narrador saber que é voz de personagem.
 5. **Marcações de leitura** permitidas só em `narracao.md`: `[pausa]`, `[sussurro]`, `[mais lento]`. Nada de rubrica dentro da narração.

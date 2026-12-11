@@ -12,6 +12,9 @@
 - Olhos simples (dois pontos); medo = olhos arregalados + tremor.
 - Efeitos fixos: vinheta, grão de filme, flicker de luz, zoom lento.
 
+## Som
+- **Regra fixa (joao, 11/12/2026): sem música de fundo em nenhuma geração. Só efeitos sonoros que combinem com a tensão e o tema da cena** (passos, porta, vento, chuva, zumbido de lâmpada, respiração, batida, estática). Ambiente do lugar conta como efeito; melodia, trilha ou pad musical não.
+
 ## Câmera
 - Sem zooms desnecessários (feedback do joao, 08/12/2026). Zoom ou mudança de plano só quando tiver função narrativa clara (revelação, reação). O padrão é câmera estável em plano conjunto, com cortes secos em vez de zoom.
 
@@ -34,6 +37,6 @@ Inspirado na estrutura dos vídeos de "incidents" da internet. Personagem: corpo
 - **Escalada:** cada fase tem `corrupcao` de 0 a 1. Ela controla: distorção RGB, scanlines, estática, engasgo da animação, escurecimento, e o rosto da ameaça (olhos vazios que esticam, sorriso largo demais com dentes).
 - **Clímax:** close-up do rosto corrompido ocupando a janela, corrupção 1 (inversão de cor e glitch pesado).
 - **Fechamento:** estática + texto vermelho piscando (`[ GRAVAÇÃO INTERROMPIDA ]`), gancho para o próximo incidente.
-- **Som:** drone grave que sobe de volume, batimento que acelera a partir da fase 3, apito agudo nas fases finais, estouro de estática em cada troca de fase.
+- **Som (só efeitos, sem música):** ruído grave do ambiente que sobe de volume, batimento que acelera a partir da fase 3, apito agudo nas fases finais, estouro de estática em cada troca de fase.
 - **Narração:** a voz do ElevenLabs lê a frase de cada fase, seca e calma (contraste com a imagem). Nos longos, a narração conta a história entre as fases.
 - **Durações:** Short = 6 fases em ~30 s. Longo = 8 a 12 min, com a história narrada em capítulos e uma "fase" por virada.

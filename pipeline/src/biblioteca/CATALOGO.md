@@ -15,7 +15,7 @@ Próximos do sprint 0: cenários `estrada`, `quarto-escuro`, `floresta`, `corred
 - **Campos por fase:** `fase`, `legenda`, `corrupcao` (0 a 1), `duracao` (s), `cenario` + `personagens` OU `closeUp` (`{ "cor": "#d7263d" }`)
 - **Personagem:** aceita `corrupcao` própria (olhos vazios, sorriso, braços longos, engasgo)
 - **Efeitos automáticos por corrupção:** `Glitch` (RGB + saltos + inversão em 1), `Scanlines`, `Estatica`, escurecimento
-- **Trilha:** `trilha` aponta para `pipeline/public/trilhas/*.mp3`
+- **Trilha:** `trilha` aponta para `pipeline/public/trilhas/*.mp3`. **Não usar em episódios novos:** o canal não tem música de fundo (regra do joao, 11/12/2026); só efeitos sonoros.
 - Exemplo completo: `episodios/TESTE-ESTILO/incidente.json`
 
 ## Banco de Rostos (nuvem)

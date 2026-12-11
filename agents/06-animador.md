@@ -17,6 +17,9 @@
 - **Movimento real:** transição de 0,32 s entre poses (corpo em ease, braços 0,04 s depois com overshoot, cabeça 0,08 s depois, joelhos afundam na troca). Parado sempre vivo (respiração, peso trocando). Caminhada de perfil com passo pela distância.
 - **Rosto do Banco de Rostos** escolhido pela emoção da frase, seguindo a escalada: inexpressivo → tenso → apavorado → chocado. Rosto troca junto com a pose.
 
+## Som
+Sem música de fundo. No `storyboard.json` não preencha `trilha`; só `sfx` pontuais ligados à ação ou à tensão da cena.
+
 ## Regras de animação
 1. **Cada frase da narração = 1 a 3 poses**, trocando no início da frase ou na palavra-chave (tempo do `timestamps.json`).
 2. **Pés no chão do cenário:** o `y` do personagem vem da linha `chaoY` do cenário 3D na profundidade em que ele está. Mais fundo na cena = menor (escala pela mesma perspectiva do cenário).
