@@ -3,6 +3,7 @@
 Uso:  python scripts/voz-local/narrar.py episodios/EP001 [--so 3]
 Lê:   narracao.md (blocos "## Sequência N — nome"), ou shorts.md com --shorts
 Grava: audio/seq-N.wav e audio/timestamps.json (início e fim de cada palavra, em segundos)
+Regra fixa (joao): todo silêncio maior que 0,20 s é cortado para 0,20 s, inclusive o que vier de [pausa].
 """
 import argparse, json, os, re, sys
 import numpy as np, torch, torchaudio as ta
@@ -22,6 +23,31 @@ def blocos(md):
         if t: out.append((titulo.strip(), t))
     return out
 
+def compactar_silencio(audio, sr, max_s, limiar_db=-40.0, janela_s=0.01):
+    """Corta todo silêncio maior que max_s, deixando exatamente max_s (regra fixa do joao)."""
+    x = audio[0].numpy()
+    j = max(1, int(sr * janela_s))
+    n = len(x) // j
+    rms = np.sqrt(np.mean(x[: n * j].reshape(n, j) ** 2, axis=1) + 1e-12)
+    silencio = 20 * np.log10(rms) < limiar_db
+    manter = np.ones(n, dtype=bool)
+    k = int(round(max_s / janela_s))
+    i = 0
+    while i < n:
+        if silencio[i]:
+            f = i
+            while f < n and silencio[f]: f += 1
+            if f - i > k:
+                corte_ini = i + k // 2          # deixa metade do respiro antes e metade depois
+                manter[corte_ini: corte_ini + (f - i - k)] = False
+            i = f
+        else:
+            i += 1
+    mascara = np.repeat(manter, j)
+    resto = x[n * j:]
+    y = np.concatenate([x[: n * j][mascara], resto])
+    return torch.from_numpy(y).unsqueeze(0)
+
 def frases(texto, maxc):
     fr = re.findall(r"[^.!?…]+(?:\.\.\.|[.!?…])*\s*", texto)
     out, cur = [], ""
@@ -33,16 +59,21 @@ def frases(texto, maxc):
     if cur: out.append(cur)
     return out
 
+def transcrever(asr, w, sr):
+    a16 = ta.functional.resample(w, sr, 16000)[0].numpy().astype(np.float32)
+    segs, _ = asr.transcribe(a16, language="pt", word_timestamps=True)
+    return [x for sg in segs for x in sg.words]
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("pasta"); ap.add_argument("--shorts", action="store_true"); ap.add_argument("--so", type=int)
+    ap.add_argument("pasta"); ap.add_argument("--shorts", action="store_true"); ap.add_argument("--so", type=int); ap.add_argument("--seed", type=int, help="troca a semente para refazer um trecho que saiu errado")
     a = ap.parse_args()
     arq = "shorts.md" if a.shorts else "narracao.md"
     seqs = blocos(open(os.path.join(a.pasta, arq), encoding="utf-8").read())
     if not seqs: sys.exit(f"Nenhum bloco '## ' em {arq}")
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from faster_whisper import WhisperModel
-    torch.manual_seed(CFG["seed"])
+    torch.manual_seed(a.seed if a.seed is not None else CFG["seed"])
     m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     ref = os.path.join(AQUI, CFG["referencia"])
     asr = WhisperModel("small", device="cpu", compute_type="int8")
@@ -52,28 +83,24 @@ def main():
     tempos = json.load(open(tpath)) if os.path.exists(tpath) else {}
     for n, (titulo, texto) in enumerate(seqs, 1):
         if a.so and n != a.so: continue
-        pedacos, palavras, t0 = [], [], 0.0
+        pedacos = []
         pausa = torch.zeros(1, int(m.sr * CFG["pausa_entre_frases_s"]))
         for f in frases(texto, CFG["max_caracteres_por_bloco"]):
             alvo = len(re.findall(r"\w+", f))
             for tentativa in range(3):
                 w = m.generate(f, language_id=CFG["language_id"], audio_prompt_path=ref,
                                exaggeration=CFG["exaggeration"], cfg_weight=CFG["cfg_weight"], temperature=CFG["temperature"])
-                a16 = ta.functional.resample(w, m.sr, 16000)[0].numpy().astype(np.float32)
-                segs, _ = asr.transcribe(a16, language="pt", word_timestamps=True)
-                ws = [x for sg in segs for x in sg.words]
+                ws = transcrever(asr, w, m.sr)
                 if ws and len(ws) >= 0.8 * alvo:
                     break
                 print(f"  refazendo trecho (ouvi {len(ws)} de {alvo} palavras)", flush=True)
             # corta sobras: o modelo às vezes deixa silêncio longo ou murmúrio depois da última palavra
             ini = max(0.0, ws[0].start - 0.05) if ws else 0.0
-            fim = min(w.shape[1] / m.sr, ws[-1].end + 0.25) if ws else w.shape[1] / m.sr
-            w = w[:, int(ini * m.sr):int(fim * m.sr)]
-            for x in ws:
-                palavras.append({"palavra": x.word.strip(), "inicio": round(t0 + x.start - ini, 3), "fim": round(t0 + x.end - ini, 3)})
-            pedacos += [w, pausa]
-            t0 += w.shape[1] / m.sr + pausa.shape[1] / m.sr
+            fim = min(w.shape[1] / m.sr, ws[-1].end + 0.15) if ws else w.shape[1] / m.sr
+            pedacos += [w[:, int(ini * m.sr):int(fim * m.sr)], pausa]
         audio = torch.cat(pedacos[:-1], dim=1)
+        audio = compactar_silencio(audio, m.sr, CFG["silencio_maximo_s"])
+        palavras = [{"palavra": x.word.strip(), "inicio": round(x.start, 3), "fim": round(x.end, 3)} for x in transcrever(asr, audio, m.sr)]
         nome = f"{pref}-{n}.wav"
         ta.save(os.path.join(a.pasta, "audio", nome), audio, m.sr)
         tempos[str(n)] = {"titulo": titulo, "arquivo": nome, "duracao": round(audio.shape[1] / m.sr, 3), "texto": texto, "palavras": palavras}

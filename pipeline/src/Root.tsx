@@ -15,6 +15,7 @@ import { TAKE5 } from './episodios/TAKE5';
 import { TAKE6 } from './episodios/TAKE6';
 import { TAKE7 } from './episodios/TAKE7';
 import { Teste3D } from './episodios/Teste3D';
+import { Curto01, CURTO01_FRAMES } from './episodios/Curto01';
 import { CALIBRA } from './episodios/CALIBRA';
 import { EpisodioV2View, duracaoEpisodioV2 } from './biblioteca/Motor';
 
@@ -43,5 +44,6 @@ export const Root: React.FC = () => (
     <Composition id="TAKE7-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE7)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE7 }} />
     <Composition id="TAKE7-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE7)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE7 }} />
     <Composition id="TESTE3D" component={Teste3D} durationInFrames={300} fps={30} width={1920} height={1080} />
+    <Composition id="CURTO01" component={Curto01} durationInFrames={CURTO01_FRAMES} fps={30} width={1920} height={1080} />
   </>
 );

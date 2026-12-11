@@ -1,0 +1,449 @@
+{
+ "1": {
+  "titulo": "Sequência 1 — Três batidas",
+  "arquivo": "seq-1.wav",
+  "duracao": 3.85,
+  "texto": "Às três da manhã, alguém bateu na minha porta. ... Três batidas. Devagar.",
+  "palavras": [
+   {
+    "palavra": "Às",
+    "inicio": 0.0,
+    "fim": 0.3
+   },
+   {
+    "palavra": "três",
+    "inicio": 0.3,
+    "fim": 0.44
+   },
+   {
+    "palavra": "da",
+    "inicio": 0.44,
+    "fim": 0.6
+   },
+   {
+    "palavra": "manhã,",
+    "inicio": 0.6,
+    "fim": 0.98
+   },
+   {
+    "palavra": "alguém",
+    "inicio": 1.02,
+    "fim": 1.28
+   },
+   {
+    "palavra": "bateu",
+    "inicio": 1.28,
+    "fim": 1.64
+   },
+   {
+    "palavra": "na",
+    "inicio": 1.64,
+    "fim": 1.7
+   },
+   {
+    "palavra": "minha",
+    "inicio": 1.7,
+    "fim": 1.82
+   },
+   {
+    "palavra": "porta.",
+    "inicio": 1.82,
+    "fim": 2.18
+   },
+   {
+    "palavra": "Três",
+    "inicio": 2.44,
+    "fim": 2.6
+   },
+   {
+    "palavra": "batidas.",
+    "inicio": 2.6,
+    "fim": 3.1
+   },
+   {
+    "palavra": "Devagar.",
+    "inicio": 3.34,
+    "fim": 3.68
+   }
+  ]
+ },
+ "2": {
+  "titulo": "Sequência 2 — O vizinho",
+  "arquivo": "seq-2.wav",
+  "duracao": 6.64,
+  "texto": "Eu moro sozinho no último andar. O único vizinho do andar... foi enterrado na semana passada. Eu mesmo ajudei a carregar o caixão.",
+  "palavras": [
+   {
+    "palavra": "Eu",
+    "inicio": 0.0,
+    "fim": 0.2
+   },
+   {
+    "palavra": "moro",
+    "inicio": 0.2,
+    "fim": 0.54
+   },
+   {
+    "palavra": "sozinho",
+    "inicio": 0.54,
+    "fim": 0.94
+   },
+   {
+    "palavra": "no",
+    "inicio": 0.94,
+    "fim": 1.08
+   },
+   {
+    "palavra": "último",
+    "inicio": 1.08,
+    "fim": 1.3
+   },
+   {
+    "palavra": "andar.",
+    "inicio": 1.3,
+    "fim": 1.56
+   },
+   {
+    "palavra": "O",
+    "inicio": 1.92,
+    "fim": 2.02
+   },
+   {
+    "palavra": "único",
+    "inicio": 2.02,
+    "fim": 2.18
+   },
+   {
+    "palavra": "vizinho",
+    "inicio": 2.18,
+    "fim": 2.6
+   },
+   {
+    "palavra": "do",
+    "inicio": 2.6,
+    "fim": 2.72
+   },
+   {
+    "palavra": "andar",
+    "inicio": 2.72,
+    "fim": 2.98
+   },
+   {
+    "palavra": "foi",
+    "inicio": 2.98,
+    "fim": 3.24
+   },
+   {
+    "palavra": "enterrado",
+    "inicio": 3.24,
+    "fim": 3.68
+   },
+   {
+    "palavra": "na",
+    "inicio": 3.68,
+    "fim": 3.82
+   },
+   {
+    "palavra": "semana",
+    "inicio": 3.82,
+    "fim": 4.04
+   },
+   {
+    "palavra": "passada.",
+    "inicio": 4.04,
+    "fim": 4.64
+   },
+   {
+    "palavra": "Eu",
+    "inicio": 4.88,
+    "fim": 4.96
+   },
+   {
+    "palavra": "mesmo",
+    "inicio": 4.96,
+    "fim": 5.2
+   },
+   {
+    "palavra": "ajudei",
+    "inicio": 5.2,
+    "fim": 5.64
+   },
+   {
+    "palavra": "a",
+    "inicio": 5.64,
+    "fim": 5.64
+   },
+   {
+    "palavra": "carregar",
+    "inicio": 5.64,
+    "fim": 6.0
+   },
+   {
+    "palavra": "o",
+    "inicio": 6.0,
+    "fim": 6.06
+   },
+   {
+    "palavra": "caixão.",
+    "inicio": 6.06,
+    "fim": 6.48
+   }
+  ]
+ },
+ "3": {
+  "titulo": "Sequência 3 — A sombra",
+  "arquivo": "seq-3.wav",
+  "duracao": 9.07,
+  "texto": "Fui até a porta sem acender a luz. Pelo vão, dava pra ver a sombra de dois pés. Parados. Prendi a respiração e esperei ele ir embora. Ele não foi.",
+  "palavras": [
+   {
+    "palavra": "Fui",
+    "inicio": 0.0,
+    "fim": 0.4
+   },
+   {
+    "palavra": "até",
+    "inicio": 0.4,
+    "fim": 0.6
+   },
+   {
+    "palavra": "a",
+    "inicio": 0.6,
+    "fim": 0.72
+   },
+   {
+    "palavra": "porta",
+    "inicio": 0.72,
+    "fim": 1.0
+   },
+   {
+    "palavra": "sem",
+    "inicio": 1.0,
+    "fim": 1.3
+   },
+   {
+    "palavra": "acender",
+    "inicio": 1.3,
+    "fim": 1.64
+   },
+   {
+    "palavra": "a",
+    "inicio": 1.64,
+    "fim": 1.8
+   },
+   {
+    "palavra": "luz.",
+    "inicio": 1.8,
+    "fim": 2.02
+   },
+   {
+    "palavra": "Pelo",
+    "inicio": 2.4,
+    "fim": 2.62
+   },
+   {
+    "palavra": "vão,",
+    "inicio": 2.62,
+    "fim": 2.92
+   },
+   {
+    "palavra": "dava",
+    "inicio": 3.1,
+    "fim": 3.3
+   },
+   {
+    "palavra": "pra",
+    "inicio": 3.3,
+    "fim": 3.46
+   },
+   {
+    "palavra": "ver",
+    "inicio": 3.46,
+    "fim": 3.64
+   },
+   {
+    "palavra": "a",
+    "inicio": 3.64,
+    "fim": 3.74
+   },
+   {
+    "palavra": "sombra",
+    "inicio": 3.74,
+    "fim": 4.06
+   },
+   {
+    "palavra": "de",
+    "inicio": 4.06,
+    "fim": 4.18
+   },
+   {
+    "palavra": "dois",
+    "inicio": 4.18,
+    "fim": 4.34
+   },
+   {
+    "palavra": "pés,",
+    "inicio": 4.34,
+    "fim": 4.76
+   },
+   {
+    "palavra": "parados.",
+    "inicio": 4.94,
+    "fim": 5.42
+   },
+   {
+    "palavra": "Prendi",
+    "inicio": 5.76,
+    "fim": 6.02
+   },
+   {
+    "palavra": "a",
+    "inicio": 6.02,
+    "fim": 6.06
+   },
+   {
+    "palavra": "respiração",
+    "inicio": 6.06,
+    "fim": 6.74
+   },
+   {
+    "palavra": "e",
+    "inicio": 6.74,
+    "fim": 6.94
+   },
+   {
+    "palavra": "esperei",
+    "inicio": 6.94,
+    "fim": 7.32
+   },
+   {
+    "palavra": "ele",
+    "inicio": 7.32,
+    "fim": 7.54
+   },
+   {
+    "palavra": "ir",
+    "inicio": 7.54,
+    "fim": 7.74
+   },
+   {
+    "palavra": "embora.",
+    "inicio": 7.74,
+    "fim": 8.06
+   },
+   {
+    "palavra": "Ele",
+    "inicio": 8.44,
+    "fim": 8.52
+   },
+   {
+    "palavra": "não",
+    "inicio": 8.52,
+    "fim": 8.68
+   },
+   {
+    "palavra": "foi.",
+    "inicio": 8.68,
+    "fim": 8.9
+   }
+  ]
+ },
+ "4": {
+  "titulo": "Sequência 4 — De dentro",
+  "arquivo": "seq-4.wav",
+  "duracao": 5.04,
+  "texto": "Aí bateram de novo. Três vezes. ... Só que dessa vez... a batida veio de dentro do meu armário.",
+  "palavras": [
+   {
+    "palavra": "Aí",
+    "inicio": 0.0,
+    "fim": 0.28
+   },
+   {
+    "palavra": "bateram",
+    "inicio": 0.28,
+    "fim": 0.68
+   },
+   {
+    "palavra": "de",
+    "inicio": 0.68,
+    "fim": 0.82
+   },
+   {
+    "palavra": "novo,",
+    "inicio": 0.82,
+    "fim": 1.08
+   },
+   {
+    "palavra": "três",
+    "inicio": 1.28,
+    "fim": 1.44
+   },
+   {
+    "palavra": "vezes,",
+    "inicio": 1.44,
+    "fim": 1.8
+   },
+   {
+    "palavra": "só",
+    "inicio": 2.14,
+    "fim": 2.34
+   },
+   {
+    "palavra": "que",
+    "inicio": 2.34,
+    "fim": 2.48
+   },
+   {
+    "palavra": "dessa",
+    "inicio": 2.48,
+    "fim": 2.64
+   },
+   {
+    "palavra": "vez",
+    "inicio": 2.64,
+    "fim": 2.96
+   },
+   {
+    "palavra": "a",
+    "inicio": 2.96,
+    "fim": 3.26
+   },
+   {
+    "palavra": "batida",
+    "inicio": 3.26,
+    "fim": 3.64
+   },
+   {
+    "palavra": "veio",
+    "inicio": 3.64,
+    "fim": 3.84
+   },
+   {
+    "palavra": "de",
+    "inicio": 3.84,
+    "fim": 4.0
+   },
+   {
+    "palavra": "dentro",
+    "inicio": 4.0,
+    "fim": 4.26
+   },
+   {
+    "palavra": "do",
+    "inicio": 4.26,
+    "fim": 4.4
+   },
+   {
+    "palavra": "meu",
+    "inicio": 4.4,
+    "fim": 4.5
+   },
+   {
+    "palavra": "armário.",
+    "inicio": 4.5,
+    "fim": 4.9
+   }
+  ]
+ }
+}

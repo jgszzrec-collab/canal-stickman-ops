@@ -17,9 +17,10 @@ python scripts/voz-local/narrar.py episodios/EP001 --shorts   # shorts.md
 O script gera frase a frase (até 150 caracteres por vez), confere cada trecho com transcrição automática, refaz o trecho se faltar palavra (até 3 vezes) e corta sobras de silêncio ou murmúrio no fim. Leva cerca de 3 s de processamento por 1 s de fala.
 
 ## Regras
+- **Silêncio máximo de 0,20 s (regra fixa do joao).** O `narrar.py` corta todo silêncio maior que isso depois de montar a sequência, inclusive o que vier de `[pausa]`, e só então mede o tempo de cada palavra.
 - **Voz fixa:** referência e ajustes em `scripts/voz-local/narrador.json`. Não troque sem aprovação do joao.
 - Se um dia usar o ElevenLabs de reserva, a chave `ELEVENLABS_API_KEY` vem só do ambiente, nunca de arquivo.
-- **Interpretação:** narração seca e calma, com contraste com o horror da imagem. Acelera um pouco na escalada (ato 3) e desacelera no clímax. `[pausa]` vira reticências; `[sussurro]` e `[mais lento]` são ignorados por enquanto (o motor ainda não tem esse controle).
+- **Interpretação:** narração seca e calma, com contraste com o horror da imagem. Acelera um pouco na escalada (ato 3) e desacelera no clímax. `[pausa]` vira reticências (e o silêncio dela também é limitado a 0,20 s); `[sussurro]` e `[mais lento]` são ignorados por enquanto (o motor ainda não tem esse controle).
 - **Diálogos** (`— Nome: fala`): mesma voz, só com mudança de intenção. Uma segunda voz só com aprovação do joao.
 - **Pronúncia:** confira nomes próprios, siglas e números. Corrija com grafia fonética no texto enviado à API, nunca no roteiro.
 - **Tempo:** gere só o que mudou ao refazer (`--so N`).

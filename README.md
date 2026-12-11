@@ -17,7 +17,7 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 ## Fluxo de um episódio
 
 > **Regra fixa:** cenário sempre 3D (desenhado em código), personagens sempre 2D.
-> Núcleo de produção: **roteirista → narrador-voz → criador de cenário → animador.** O cenário 3D pode ser feito em paralelo com a voz, porque só depende do roteiro.
+> Núcleo de produção: **roteirista → narrador-voz → criador de cenário → animador → editor.** O cenário 3D pode ser feito em paralelo com a voz, porque só depende do roteiro.
 
 | Etapa | Agente | Entrega em `episodios/EPxxx/` |
 |---|---|---|
@@ -27,7 +27,7 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 | 4 | 04-criador-de-cenario (3D em código) | `cenarios.json`, `biblioteca/cenarios3d/*.tsx` |
 | 5 | 05-narrador-voz (voz por código, "Sombra grave") | `audio/seq-N.wav`, `audio/timestamps.json` |
 | 6 | 06-animador (personagens 2D) | `storyboard.json`, `pipeline/src/episodios/EPxxx.tsx`, `render/longo.mp4` |
-| 7 | 07-som-e-final | `render/final.mp4`, `render/short-1..3.mp4` |
+| 7 | 07-editor | `render/final.mp4`, `render/short-1..3.mp4`, `render/legendas.srt` |
 | 8 | 08-seo-thumbnail | `publicacao.md`, `thumbs/*.png` |
 | 9 | 09-publicacao | link do vídeo em `publicacao.md` |
 | 10 | 10-analista | `relatorios/AAAA-MM-DD.md` |

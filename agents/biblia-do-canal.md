@@ -14,6 +14,7 @@
 - Efeitos fixos: vinheta, grão de filme, flicker de luz, zoom lento.
 
 ## Som
+- **Regra fixa (joao, 11/12/2026): nenhum silêncio maior que 0,20 s em áudio gerado.** O narrador corta na geração e o editor confere no final.
 - **Regra fixa (joao, 11/12/2026): sem música de fundo em nenhuma geração. Só efeitos sonoros que combinem com a tensão e o tema da cena** (passos, porta, vento, chuva, zumbido de lâmpada, respiração, batida, estática). Ambiente do lugar conta como efeito; melodia, trilha ou pad musical não.
 
 ## Câmera

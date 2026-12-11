@@ -8,7 +8,7 @@
   "cfg_weight": 0.35,
   "temperature": 0.7,
   "seed": 7,
-  "pausa_entre_frases_s": 0.35,
-  "pausa_entre_sequencias_s": 0.8,
-  "max_caracteres_por_bloco": 150
+  "pausa_entre_frases_s": 0.2,
+  "max_caracteres_por_bloco": 150,
+  "silencio_maximo_s": 0.2
 }
