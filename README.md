@@ -17,7 +17,7 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 ## Fluxo de um episódio
 
 > **Regra fixa:** cenário sempre 3D (desenhado em código), personagens sempre 2D.
-> Núcleo de produção: **roteirista → narrador-voz → criador de cenário → animador → editor.** O cenário 3D pode ser feito em paralelo com a voz, porque só depende do roteiro.
+> Núcleo de produção: **roteirista → narrador-voz → criador de cenário → animador → editor**, com o **estrategista de retenção** planejando antes e o **diretor de qualidade** aprovando cada etapa (nenhum vídeo sai com média abaixo de 8). O cenário 3D pode ser feito em paralelo com a voz, porque só depende do roteiro.
 
 | Etapa | Agente | Entrega em `episodios/EPxxx/` |
 |---|---|---|
@@ -31,6 +31,8 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 | 8 | 08-seo-thumbnail | `publicacao.md`, `thumbs/*.png` |
 | 9 | 09-publicacao | link do vídeo em `publicacao.md` |
 | 10 | 10-analista | `relatorios/AAAA-MM-DD.md` |
+| contínuo | 11-diretor-de-qualidade (portão entre etapas) | `estudos/qualidade/EPxxx-auditoria.md` |
+| contínuo | 12-estrategista-de-retencao (antes do roteiro e depois da publicação) | `estudos/retencao/playbook.md`, `mapa-EPxxx.md`, `experimentos.md` |
 
 Aprovações do joao: depois de `pauta.md`, de `roteiro.md` e de `publicacao.md`.
 
