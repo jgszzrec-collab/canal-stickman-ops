@@ -3,3 +3,6 @@ node_modules/
 *.local
 pipeline/out/
 episodios/*/render/*.mp4
+inteligencia/pedidos/
+__pycache__/
+*.pyc

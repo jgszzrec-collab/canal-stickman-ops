@@ -1,0 +1,107 @@
+{
+  "id": "youtube-Yex7iHPv9rY",
+  "plataforma": "youtube",
+  "video_id": "Yex7iHPv9rY",
+  "url": "https://www.youtube.com/watch?v=Yex7iHPv9rY",
+  "url_canonica": "https://www.youtube.com/watch?v=Yex7iHPv9rY",
+  "categoria": "terror",
+  "subcategorias": [
+    "terror-animado"
+  ],
+  "origem": {
+    "tipo": "tokscript",
+    "adaptador": "tokscript",
+    "arquivo": "tokscript-stored-Yex7iHPv9rY.json"
+  },
+  "titulo": {
+    "valor": "Trollge: The DISNEYLAND INCIDENT",
+    "status": "verificado",
+    "fonte": "tokscript",
+    "obtido_em": "2026-12-11T17:03:05.261Z"
+  },
+  "criador": {
+    "valor": {
+      "id": "King Trollge",
+      "nome": "King Trollge"
+    },
+    "status": "verificado",
+    "fonte": "tokscript",
+    "obtido_em": "2026-12-11T17:03:05.261Z"
+  },
+  "publicado_em": {
+    "valor": null,
+    "status": "indisponivel",
+    "fonte": null,
+    "obtido_em": "2026-12-11T19:36:48+00:00",
+    "nota": "tokscript não informou a data de publicação (publish_date da biblioteca é a data de coleta)"
+  },
+  "duracao_s": {
+    "valor": 1010,
+    "status": "verificado",
+    "fonte": "tokscript",
+    "obtido_em": "2026-12-11T17:03:05.261Z"
+  },
+  "metricas": {
+    "views": {
+      "valor": 1152419,
+      "status": "verificado",
+      "fonte": "tokscript",
+      "obtido_em": "2026-12-11T17:03:05.261Z"
+    },
+    "likes": {
+      "valor": null,
+      "status": "indisponivel",
+      "fonte": null,
+      "obtido_em": "2026-12-11T19:36:48+00:00",
+      "nota": "a fonte não informou"
+    },
+    "comentarios": {
+      "valor": null,
+      "status": "indisponivel",
+      "fonte": null,
+      "obtido_em": "2026-12-11T19:36:48+00:00",
+      "nota": "a fonte não informou"
+    },
+    "compartilhamentos": {
+      "valor": null,
+      "status": "indisponivel",
+      "fonte": null,
+      "obtido_em": "2026-12-11T19:36:48+00:00",
+      "nota": "tokscript não informou (Instagram nunca informa)"
+    }
+  },
+  "transcricao": {
+    "status": "indisponivel"
+  },
+  "acesso": {
+    "status": "ok"
+  },
+  "coletado_em": "2026-12-11T19:36:48+00:00",
+  "historico": [],
+  "outlier": {
+    "calculado_em": "2026-12-11T19:36:48+00:00",
+    "classe": "provavel-outlier",
+    "confianca": "baixa",
+    "raciocinio": [
+      "Sem amostra de vídeos (0 comparáveis). Base estimada: 17.276.251 views totais / 118 vídeos = média 146.409.",
+      "Este vídeo tem 7.9x essa média. A média de canal mistura formatos e é puxada para cima pelos próprios picos, então a razão real contra a mediana tende a ser MAIOR; mesmo assim é estimativa."
+    ],
+    "views": 1152419,
+    "formato": "longo",
+    "idade_dias": null,
+    "base": {
+      "tipo": "agregado-do-canal",
+      "n": null,
+      "media_estimada": 146409,
+      "razao_vs_media": 7.87,
+      "fonte": "vidIQ, consultado em 07/12/2026 (episodios/EP001/pauta.md, PR 1)"
+    },
+    "engajamento": {
+      "taxa": null,
+      "status": "indisponivel"
+    },
+    "alertas": [
+      "data de publicação indisponível: idade do vídeo desconhecida"
+    ]
+  }
+}

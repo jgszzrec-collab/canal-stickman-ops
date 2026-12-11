@@ -1,0 +1,366 @@
+{
+  "episodio": "DEMO",
+  "pedido": "terror doméstico, alguém usa a casa enquanto o protagonista está fora, posto ou rotina noturna",
+  "subgenero": "psicologico",
+  "gerado_em": "2026-12-11T19:41:35+00:00",
+  "biblioteca": {
+    "referencias": 2,
+    "analisadas": 1,
+    "insights": 10
+  },
+  "secoes": {
+    "direcao": [
+      {
+        "id": "youtube-2NAnqJRDrAQ#situacao-cotidiana-universal",
+        "tipo": "mecanismo",
+        "ref": "youtube-2NAnqJRDrAQ",
+        "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+        "titulo": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+        "dimensao": "conceito",
+        "nome": "Situação cotidiana que todo mundo já viveu",
+        "status": "inferido",
+        "confianca": "media",
+        "outlier": "indeterminado",
+        "por_que": "Quando o cenário é familiar, o espectador se coloca no lugar do personagem sem esforço e transfere o medo para a própria rotina; isso também favorece o compartilhamento do tipo 'isso pode acontecer com você'.",
+        "principio": "Ancore o horror numa rotina banal e reconhecível, para que o medo continue depois do vídeo.",
+        "evidencia": [
+          {
+            "t": "00:46",
+            "trecho": "I legitimately didn't have enough gas in the tank to get me to my exit",
+            "tipo": "fala"
+          }
+        ],
+        "tags": [
+          "cotidiano",
+          "identificacao",
+          "medo-pos-video"
+        ],
+        "pontuacao": 4.4
+      },
+      {
+        "id": "youtube-2NAnqJRDrAQ#inversao-da-ameaca",
+        "tipo": "mecanismo",
+        "ref": "youtube-2NAnqJRDrAQ",
+        "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+        "titulo": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+        "dimensao": "conceito",
+        "nome": "Inversão de quem é a ameaça",
+        "status": "observado",
+        "confianca": "alta",
+        "outlier": "indeterminado",
+        "por_que": "O espectador forma um julgamento junto com a protagonista e investe nele; quando o julgamento se inverte, a revelação reorganiza tudo o que já foi visto, o que gera surpresa e vontade de rever os sinais.",
+        "principio": "Construa uma suspeita plausível sobre o personagem errado e esconda a ameaça verdadeira no espaço que o protagonista considera seguro.",
+        "evidencia": [
+          {
+            "t": "01:31",
+            "trecho": "He was one of those tall gaunt sketchy-looking clerks",
+            "tipo": "fala"
+          },
+          {
+            "t": "03:00",
+            "trecho": "he suddenly looked much more desperate than creepy",
+            "tipo": "fala"
+          }
+        ],
+        "tags": [
+          "inversao",
+          "falso-antagonista",
+          "ameaca-escondida",
+          "espaco-seguro-violado"
+        ],
+        "pontuacao": 3.0
+      },
+      {
+        "id": "youtube-2NAnqJRDrAQ#pressao-crescente-pelo-interfone",
+        "tipo": "mecanismo",
+        "ref": "youtube-2NAnqJRDrAQ",
+        "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+        "titulo": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+        "dimensao": "narrativa",
+        "nome": "Pressão que sobe a cada troca",
+        "status": "observado",
+        "confianca": "alta",
+        "outlier": "indeterminado",
+        "por_que": "Cada fala aumenta o custo de ir embora e o custo de entrar ao mesmo tempo; o dilema fica mais apertado sem precisar de nenhum evento sobrenatural.",
+        "principio": "Escale um conflito por pedidos cada vez mais insistentes e estranhos, deixando o protagonista entre duas saídas ruins.",
+        "evidencia": [
+          {
+            "t": "01:23",
+            "trecho": "there was a problem with your credit card payment",
+            "tipo": "fala"
+          },
+          {
+            "t": "02:32",
+            "trecho": "if you attempt to leave, I'll call the police",
+            "tipo": "fala"
+          }
+        ],
+        "tags": [
+          "escalada",
+          "dilema",
+          "pior-noticia"
+        ],
+        "pontuacao": 3.0
+      }
+    ],
+    "gancho": [
+      {
+        "id": "youtube-2NAnqJRDrAQ#regra-de-cuidado-plantada",
+        "tipo": "mecanismo",
+        "ref": "youtube-2NAnqJRDrAQ",
+        "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+        "titulo": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+        "dimensao": "gancho",
+        "nome": "Conselho de cuidado plantado e quebrado",
+        "status": "observado",
+        "confianca": "media",
+        "outlier": "indeterminado",
+        "por_que": "Uma regra dita e em seguida quebrada cria expectativa de consequência: o espectador passa a esperar o castigo e fica para ver qual será.",
+        "principio": "Apresente uma regra de proteção clara e mostre o personagem quebrando-a cedo; a consequência prometida segura a atenção.",
+        "evidencia": [
+          {
+            "t": "00:29",
+            "trecho": "stop on the way but never on my way back",
+            "tipo": "fala"
+          },
+          {
+            "t": "00:41",
+            "trecho": "half ignored that advice",
+            "tipo": "fala"
+          }
+        ],
+        "tags": [
+          "regra-quebrada",
+          "promessa-de-consequencia"
+        ],
+        "pontuacao": 2.0
+      }
+    ],
+    "retencao": [
+      {
+        "id": "youtube-2NAnqJRDrAQ#pista-muda-ignorada",
+        "tipo": "mecanismo",
+        "ref": "youtube-2NAnqJRDrAQ",
+        "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+        "titulo": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+        "dimensao": "retencao",
+        "nome": "Pista muda que o personagem não consegue ler",
+        "status": "observado",
+        "confianca": "media",
+        "outlier": "indeterminado",
+        "por_que": "Uma informação que existe mas não chega ao personagem cria tensão máxima por alguns segundos: o espectador sabe que algo importante está sendo dito e quer ver quando vai ser entendido.",
+        "principio": "Pouco antes da revelação, mostre uma mensagem que existe mas não chega ao protagonista (som abafado, distância, idioma, tela).",
+        "evidencia": [
+          {
+            "t": "02:58",
+            "trecho": "He was mouthing something to me through the window",
+            "tipo": "fala"
+          }
+        ],
+        "tags": [
+          "lacuna-de-curiosidade",
+          "micro-revelacao",
+          "comunicacao-bloqueada"
+        ],
+        "pontuacao": 4.1
+      },
+      {
+        "id": "youtube-2NAnqJRDrAQ#revelacao-isolada-por-silencio",
+        "tipo": "mecanismo",
+        "ref": "youtube-2NAnqJRDrAQ",
+        "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+        "titulo": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+        "dimensao": "retencao",
+        "nome": "Revelação curta isolada por silêncio",
+        "status": "observado",
+        "confianca": "alta",
+        "outlier": "indeterminado",
+        "por_que": "Frase curta e sozinha é lida como impacto; o silêncio depois dá tempo para o espectador refazer mentalmente a cena e perceber o perigo que já estava ali.",
+        "principio": "Entregue a virada em poucas palavras e dê respiro depois dela (no nosso caso, com som ambiente, não silêncio vazio).",
+        "evidencia": [
+          {
+            "t": "03:19",
+            "trecho": "guy in your car",
+            "tipo": "fala"
+          }
+        ],
+        "tags": [
+          "revelacao-curta",
+          "respiro-pos-virada"
+        ],
+        "pontuacao": 3.0
+      }
+    ],
+    "emocao": [
+      {
+        "id": "youtube-2NAnqJRDrAQ#irritacao-vira-medo",
+        "tipo": "mecanismo",
+        "ref": "youtube-2NAnqJRDrAQ",
+        "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+        "titulo": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+        "dimensao": "emocao",
+        "nome": "Irritação que vira medo",
+        "status": "observado",
+        "confianca": "media",
+        "outlier": "indeterminado",
+        "por_que": "Uma emoção cotidiana e um pouco antipática deixa o público confortável e até do lado dela contra o atendente; a troca brusca para o medo pega o espectador desprevenido junto com a personagem.",
+        "principio": "Deixe o protagonista sentir algo comum e pequeno (irritação, pressa, tédio) antes do medo, para que a virada emocional seja maior.",
+        "evidencia": [
+          {
+            "t": "01:50",
+            "trecho": "I didn't try to hide the annoyance in my voice",
+            "tipo": "fala"
+          },
+          {
+            "t": "03:55",
+            "trecho": "I started freaking out",
+            "tipo": "fala"
+          }
+        ],
+        "tags": [
+          "contraste-emocional",
+          "identificacao"
+        ],
+        "pontuacao": 2.0
+      }
+    ],
+    "escalada": [],
+    "payoff": [],
+    "conversao": [
+      {
+        "id": "youtube-2NAnqJRDrAQ#conv0",
+        "tipo": "conversao",
+        "ref": "youtube-2NAnqJRDrAQ",
+        "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+        "titulo": null,
+        "dimensao": "conversao",
+        "nome": "Relato com moral não cria motivo para voltar",
+        "status": "hipotese",
+        "confianca": "baixa",
+        "outlier": null,
+        "por_que": "O vídeo resolve tudo e fecha com lição; não há personagem, universo ou pergunta que continue em outro vídeo. Se o criador converte, deve ser pela constância do formato, não por este episódio.",
+        "principio": null,
+        "evidencia": null,
+        "tags": [
+          "sem-continuidade",
+          "final-explicado"
+        ],
+        "pontuacao": 0.4
+      }
+    ]
+  },
+  "saturacao": {
+    "tropos_no_canal": {
+      "tres-da-manha": [
+        "CURTO-01",
+        "CURTO-03"
+      ],
+      "batida-na-porta": [
+        "CURTO-01"
+      ],
+      "camera-gravando-a-noite": [
+        "CURTO-03"
+      ]
+    },
+    "tropos_saturados_no_canal": [
+      "tres-da-manha"
+    ],
+    "tags_repetidas_nos_briefs": [],
+    "tags_comuns_no_nicho": {},
+    "referencias_analisadas": 1
+  },
+  "referencias_usadas": [
+    "youtube-2NAnqJRDrAQ"
+  ],
+  "tags_recomendadas": [
+    "ameaca-escondida",
+    "comunicacao-bloqueada",
+    "contraste-emocional",
+    "cotidiano",
+    "dilema",
+    "escalada",
+    "espaco-seguro-violado",
+    "falso-antagonista",
+    "final-explicado",
+    "identificacao",
+    "inversao",
+    "lacuna-de-curiosidade",
+    "medo-pos-video",
+    "micro-revelacao",
+    "pior-noticia",
+    "promessa-de-consequencia",
+    "regra-quebrada",
+    "respiro-pos-virada",
+    "revelacao-curta",
+    "sem-continuidade"
+  ],
+  "mecanismos_recomendados": [
+    "youtube-2NAnqJRDrAQ#situacao-cotidiana-universal",
+    "youtube-2NAnqJRDrAQ#inversao-da-ameaca",
+    "youtube-2NAnqJRDrAQ#pressao-crescente-pelo-interfone",
+    "youtube-2NAnqJRDrAQ#regra-de-cuidado-plantada",
+    "youtube-2NAnqJRDrAQ#pista-muda-ignorada",
+    "youtube-2NAnqJRDrAQ#revelacao-isolada-por-silencio",
+    "youtube-2NAnqJRDrAQ#irritacao-vira-medo",
+    "youtube-2NAnqJRDrAQ#conv0"
+  ],
+  "anti_padroes": [
+    {
+      "id": "youtube-2NAnqJRDrAQ#abertura-lenta-contexto",
+      "tipo": "mecanismo",
+      "ref": "youtube-2NAnqJRDrAQ",
+      "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+      "titulo": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+      "dimensao": "gancho",
+      "nome": "Abertura com contexto biográfico (fraqueza para Shorts)",
+      "status": "inferido",
+      "confianca": "media",
+      "outlier": "indeterminado",
+      "por_que": "Num vídeo longo escolhido pela miniatura o espectador já se comprometeu e tolera contexto; num Short, onde a decisão de ficar ocorre em poucos segundos, a mesma abertura provavelmente perderia o público antes do conflito.",
+      "principio": "Em formato curto, leve o contexto para depois da primeira anomalia; a abertura deve já conter algo errado.",
+      "evidencia": [
+        {
+          "t": "00:05",
+          "trecho": "Back in the summer of 2016 I got my first job at 18 years old.",
+          "tipo": "fala"
+        }
+      ],
+      "tags": [
+        "abertura-com-contexto",
+        "anti-padrao-shorts"
+      ],
+      "pontuacao": 1.4
+    },
+    {
+      "id": "youtube-2NAnqJRDrAQ#explicacao-final-longa",
+      "tipo": "mecanismo",
+      "ref": "youtube-2NAnqJRDrAQ",
+      "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+      "titulo": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+      "dimensao": "payoff",
+      "nome": "Explicação e moral no último terço",
+      "status": "hipotese",
+      "confianca": "media",
+      "outlier": "indeterminado",
+      "por_que": "Para um relato 'verdadeiro', o fechamento explicado dá alívio e credibilidade; mas também elimina a pergunta aberta, e o final previsível tende a reduzir comentários e reassistida.",
+      "principio": "Em formato curto, termine pouco depois da virada e deixe a implicação para o espectador; explicar o mecanismo do perigo é opcional, moral explícita é dispensável.",
+      "evidencia": [
+        {
+          "t": "03:55",
+          "trecho": "turns out the clerk had noticed the guy hanging around the side of the building",
+          "tipo": "fala"
+        },
+        {
+          "t": "04:50",
+          "trecho": "Always listen to your mom",
+          "tipo": "fala"
+        }
+      ],
+      "tags": [
+        "final-explicado",
+        "anti-padrao-shorts"
+      ],
+      "pontuacao": 0.8
+    }
+  ]
+}

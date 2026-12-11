@@ -1,0 +1,171 @@
+{
+  "id": "youtube-2NAnqJRDrAQ",
+  "plataforma": "youtube",
+  "video_id": "2NAnqJRDrAQ",
+  "url": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+  "url_canonica": "https://www.youtube.com/watch?v=2NAnqJRDrAQ",
+  "categoria": "terror",
+  "subcategorias": [
+    "terror-animado",
+    "terror-narrado"
+  ],
+  "origem": {
+    "tipo": "tokscript",
+    "adaptador": "tokscript",
+    "arquivo": "tokscript-stored-2NAnqJRDrAQ.json"
+  },
+  "titulo": {
+    "valor": "Horror Story ANIMATED - \"Don't stop for gas at night\"",
+    "status": "verificado",
+    "fonte": "tokscript",
+    "obtido_em": "2026-12-08T06:06:35.568Z"
+  },
+  "criador": {
+    "valor": {
+      "id": "Kaylart",
+      "nome": "Kaylart"
+    },
+    "status": "verificado",
+    "fonte": "tokscript",
+    "obtido_em": "2026-12-08T06:06:35.568Z"
+  },
+  "publicado_em": {
+    "valor": null,
+    "status": "indisponivel",
+    "fonte": null,
+    "obtido_em": "2026-12-11T19:36:48+00:00",
+    "nota": "tokscript não informou a data de publicação (publish_date da biblioteca é a data de coleta)"
+  },
+  "duracao_s": {
+    "valor": 331,
+    "status": "verificado",
+    "fonte": "tokscript",
+    "obtido_em": "2026-12-08T06:06:35.568Z"
+  },
+  "metricas": {
+    "views": {
+      "valor": 3177859,
+      "status": "verificado",
+      "fonte": "tokscript",
+      "obtido_em": "2026-12-08T06:06:35.568Z"
+    },
+    "likes": {
+      "valor": null,
+      "status": "indisponivel",
+      "fonte": null,
+      "obtido_em": "2026-12-11T19:36:48+00:00",
+      "nota": "a fonte não informou"
+    },
+    "comentarios": {
+      "valor": null,
+      "status": "indisponivel",
+      "fonte": null,
+      "obtido_em": "2026-12-11T19:36:48+00:00",
+      "nota": "a fonte não informou"
+    },
+    "compartilhamentos": {
+      "valor": null,
+      "status": "indisponivel",
+      "fonte": null,
+      "obtido_em": "2026-12-11T19:36:48+00:00",
+      "nota": "tokscript não informou (Instagram nunca informa)"
+    }
+  },
+  "transcricao": {
+    "status": "disponivel",
+    "formato": "vtt",
+    "texto": "WEBVTT\n\n00:00:05.080 --> 00:00:09.000\nBack in the summer of 2016 I got my first job at 18 years old.\n\n00:00:09.550 --> 00:00:13.829\nI was excited about the work but not about the commute without traffic\n\n00:00:13.830 --> 00:00:18.299\nIt was a 30-minute drive both ways, and I normally got off work around midnight\n\n00:00:18.300 --> 00:00:21.630\nAnd the last thing I wanted to do was drive a half hour to get home\n\n00:00:22.390 --> 00:00:23.550\nDuring the first few weeks\n\n00:00:23.550 --> 00:00:25.150\nI was still getting used to my new\n\n00:00:25.150 --> 00:00:29.340\nRoutine and one of the first things my mother told me was to keep an eye on my gas tank\n\n00:00:29.460 --> 00:00:35.340\nAnd if I ever needed more I should leave early and stop on the way but never on my way back.\n\n00:00:36.220 --> 00:00:41.320\nI understood her concern. I was a petite 18-year old female and I looked even younger\n\n00:00:41.920 --> 00:00:45.980\nBut being who I was I have forgotten half ignored that advice\n\n00:00:46.750 --> 00:00:53.340\nAnd one night on my way home. I realized I legitimately didn't have enough gas in the tank to get me to my exit\n\n00:00:53.340 --> 00:00:59.099\nI pulled into the first station. I could find not caring about the brand or the cost of the gas.\n\n00:00:59.920 --> 00:01:01.920\nI decided to make it as quick as possible\n\n00:01:02.129 --> 00:01:06.298\nAnd only put in about ten dollars worth just to get myself out of there\n\n00:01:06.299 --> 00:01:13.289\nI swiped my card and began pumping gas and once it got to the $10 mark, I shut it off and printed out my receipt\n\n00:01:14.140 --> 00:01:15.869\nThinking the worst was behind me\n\n00:01:15.869 --> 00:01:22.409\nI was about to climb back into my car and book at home. When a voice came from the tiny intercom above the pump\n\n00:01:23.259 --> 00:01:26.309\nMa'am, there was a problem with your credit card payment.\n\n00:01:26.890 --> 00:01:31.529\nI paused and glanced at the guy at the counter and felt the chill spiraled down my neck\n\n00:01:31.780 --> 00:01:38.129\nHe was one of those tall gaunt sketchy-looking clerks and was staring right out the window at me\n\n00:01:38.620 --> 00:01:43.620\nBeckoning me to come inside. I stepped back towards the gas pump and pressed the button on the intercom\n\n00:01:44.940 --> 00:01:49.220\nWhat's wrong with my card? I have a receipt it went through just fine.\n\n00:01:50.160 --> 00:01:56.840\nI didn't try to hide the annoyance in my voice. I didn't like the look of the sky or the way. He sounded\n\n00:01:57.360 --> 00:02:03.000\nI just need you to come inside ma'am. Your receipt is incorrect. I'm going to need to run your card in here\n\n00:02:03.040 --> 00:02:05.120\nHe replied a bit too quickly\n\n00:02:05.960 --> 00:02:08.779\nI looked back at the guy through the window in frustration\n\n00:02:09.420 --> 00:02:13.040\nThere was no way I was going in there. Well, we'll be alone with him\n\n00:02:13.500 --> 00:02:17.200\nHe was staring at me wide-eyed like some kind of creep.\n\n00:02:18.000 --> 00:02:19.290\nI stood my ground\n\n00:02:19.290 --> 00:02:21.980\nPulled out my phone and checked to my credit card app\n\n00:02:21.980 --> 00:02:27.200\nI held it up stupidly as if he could see it from there and I pressed the intercom button again\n\n00:02:27.630 --> 00:02:31.639\nIt went through. I see it on my statement. I'm not coming in\n\n00:02:32.280 --> 00:02:36.580\nMa'am, if you attempt to leave, I'll call the police. I have your tag number\n\n00:02:37.260 --> 00:02:39.260\nPlease come inside.\n\n00:02:39.440 --> 00:02:43.220\nI then shouted at him from across the parking lot instead of pressing the intercom\n\n00:02:43.760 --> 00:02:46.180\nOver $10 a gas. They're gonna call the cops\n\n00:02:46.980 --> 00:02:49.080\nfuck you, I'm leaving!\n\n00:02:50.060 --> 00:02:52.780\nI walked a few steps around my car and gave him the finger\n\n00:02:52.780 --> 00:02:58.540\nI was just about to walk back around my car and climb into the driver's seat when I paused\n\n00:02:58.800 --> 00:03:00.980\nHe was mouthing something to me through the window\n\n00:03:00.980 --> 00:03:05.900\nI would have ignored it, but he suddenly looked much more desperate than creepy\n\n00:03:06.360 --> 00:03:13.249\nHe kept beckoning me forward and calling out something that I couldn't hear through the window. I must have made a weird look\n\n00:03:13.769 --> 00:03:19.069\nBecause five seconds later, he slammed a piece of paper on the window where he had hastily written\n\n00:03:19.829 --> 00:03:21.829\nguy in your car\n\n00:03:32.280 --> 00:03:38.580\nI booked and inside the station and once I was there the clerk locked the door and told me to get down\n\n00:03:39.260 --> 00:03:43.140\nHe had his eyes on my car and had a gun in his hand.\n\n00:03:43.940 --> 00:03:49.840\nI squatted down behind the counter and watched the security cameras as a tall guy in sweatpants and a windbreaker\n\n00:03:50.260 --> 00:03:55.260\nNudged my back door open slit out quickly and jogged away into the night.\n\n00:03:55.780 --> 00:04:02.280\nI started freaking out turns out the clerk had noticed the guy hanging around the side of the building on the monitors.\n\n00:04:02.960 --> 00:04:06.240\nAnd as soon as I pulled in he made a beeline for my car\n\n00:04:06.709 --> 00:04:11.918\nHe crouched down and opened the door and slit himself inside as I was swiping my card\n\n00:04:12.230 --> 00:04:16.419\nBeing careful not to close the door all the way behind him so that I wouldn't hear anything\n\n00:04:17.959 --> 00:04:24.038\nThe clerk had noticed all of this on the camera and immediately called the cops who arrived a few minutes later\n\n00:04:25.099 --> 00:04:31.629\nThey searched the area and my car but we're not able to locate the guy or anything that will lead back to him\n\n00:04:32.330 --> 00:04:38.349\nThe gas station clerk probably saved my life because who knows what would have happened if I had driven off?\n\n00:04:38.630 --> 00:04:44.709\nWith that stranger in the back seat. I think the lesson here is obvious. It's not enough to be cautious\n\n00:04:45.250 --> 00:04:49.630\nyou have to stay alert as well be suspicious by not stupid and\n\n00:04:50.540 --> 00:04:52.540\nAlways listen to your mom\n\n00:05:02.300 --> 00:05:04.300\n \n",
+    "fonte": "tokscript",
+    "metodo": "native-captions",
+    "obtido_em": "2026-12-08T06:06:35.568Z"
+  },
+  "acesso": {
+    "status": "ok"
+  },
+  "coletado_em": "2026-12-11T19:36:48+00:00",
+  "historico": [],
+  "origens": [
+    {
+      "tipo": "tokscript",
+      "adaptador": "tokscript",
+      "arquivo": "tokscript-stored-2NAnqJRDrAQ.json"
+    }
+  ],
+  "outlier": {
+    "calculado_em": "2026-12-11T19:36:48+00:00",
+    "classe": "indeterminado",
+    "confianca": "nenhuma",
+    "raciocinio": [
+      "Sem linha de base do criador (0 vídeos comparáveis; mínimo 5) e sem totais do canal. Views altas sozinhas não provam desempenho excepcional."
+    ],
+    "views": 3177859,
+    "formato": "longo",
+    "idade_dias": null,
+    "base": null,
+    "engajamento": {
+      "taxa": null,
+      "status": "indisponivel"
+    },
+    "alertas": [
+      "data de publicação indisponível: idade do vídeo desconhecida"
+    ]
+  },
+  "metricas_transcricao": {
+    "n_palavras": 890,
+    "com_tempos": true,
+    "pessoa_dominante": "primeira",
+    "pronomes": {
+      "primeira": 89,
+      "segunda": 10,
+      "terceira": 18
+    },
+    "contadores": [],
+    "eco_abertura_final": {
+      "maior_trecho_repetido": null,
+      "tamanho": 0
+    },
+    "fim_da_transcricao_s": 292.5,
+    "duracao_base_s": 331.0,
+    "duracao_base_fonte": "duração do vídeo",
+    "inicio_da_fala_s": 5.08,
+    "ppm": 161.3,
+    "palavras_por_decimo": [
+      114,
+      98,
+      122,
+      97,
+      106,
+      103,
+      74,
+      93,
+      83,
+      0
+    ],
+    "abertura_10s": "Back in the summer of 2016 I got my first job at 18 years old. I was excited about the work but not about the commute without traffic It was a 30-minute drive both ways, and I normally got off work around midnight",
+    "fecho_10s": "",
+    "pausas": [
+      {
+        "de": "03:21",
+        "ate": "03:32",
+        "s": 10.5,
+        "posicao_pct": 61
+      },
+      {
+        "de": "04:16",
+        "ate": "04:17",
+        "s": 1.5,
+        "posicao_pct": 77
+      }
+    ],
+    "trilha_ou_efeito_pct": 0,
+    "linhas_isoladas": [
+      {
+        "t": "03:19",
+        "posicao_pct": 60,
+        "texto": "guy in your car",
+        "pausa_s": 10.5
+      }
+    ],
+    "calculado_em": "2026-12-11T19:36:57+00:00"
+  }
+}

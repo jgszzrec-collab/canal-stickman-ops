@@ -1,0 +1,26 @@
+{
+  "ref_id": "youtube-2NAnqJRDrAQ",
+  "calculado_em": "2026-12-11T19:37:42+00:00",
+  "A_verificado": {
+    "status": "indisponivel",
+    "motivo": "referência externa: plataformas não publicam seguidores ganhos por vídeo"
+  },
+  "B_sinais": [],
+  "C_hipoteses": [
+    {
+      "nome": "Relato com moral não cria motivo para voltar",
+      "hipotese": "O vídeo resolve tudo e fecha com lição; não há personagem, universo ou pergunta que continue em outro vídeo. Se o criador converte, deve ser pela constância do formato, não por este episódio.",
+      "confianca": "baixa",
+      "tags": [
+        "sem-continuidade",
+        "final-explicado"
+      ],
+      "status": "hipotese"
+    }
+  ],
+  "dados_faltando": [
+    "menos de 5 títulos do criador: sem leitura de série, assinatura ou personagem recorrente",
+    "seguidores ou views totais do criador indisponíveis"
+  ],
+  "conclusao": "evidência insuficiente para qualquer conclusão sobre conversão em seguidores"
+}

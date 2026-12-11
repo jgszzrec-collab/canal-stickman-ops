@@ -1,0 +1,16 @@
+{
+  "ref_id": "youtube-Yex7iHPv9rY",
+  "calculado_em": "2026-12-11T19:37:42+00:00",
+  "A_verificado": {
+    "status": "indisponivel",
+    "motivo": "referência externa: plataformas não publicam seguidores ganhos por vídeo"
+  },
+  "B_sinais": [],
+  "C_hipoteses": [],
+  "dados_faltando": [
+    "transcrição indisponível: sem leitura de chamadas na fala",
+    "menos de 5 títulos do criador: sem leitura de série, assinatura ou personagem recorrente",
+    "seguidores ou views totais do criador indisponíveis"
+  ],
+  "conclusao": "evidência insuficiente para qualquer conclusão sobre conversão em seguidores"
+}

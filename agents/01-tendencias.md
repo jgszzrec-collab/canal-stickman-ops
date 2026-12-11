@@ -17,4 +17,5 @@
 - Ideia de thumbnail em 1 frase
 
 ## Regras
+- Toda referência que você levantar entra na biblioteca do VIACE (`python -m viace enviar URL` ou `importar-tokscript`), e o desempenho relativo vem de `python -m viace outliers`. Views altas sozinhas não são outlier: compare com o normal do criador (ver `agents/13-inteligencia-viral.md`).
 - Nunca propor recontar história de outro canal. Concorrente serve para estudar gancho e estrutura.
