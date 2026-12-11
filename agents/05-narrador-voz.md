@@ -5,7 +5,7 @@
 **Missão:** transformar `narracao.md` em áudio com a voz fixa do canal e devolver o tempo exato de cada palavra, que é o relógio de todo o vídeo.
 
 **Lê:** `narracao.md` e `shorts.md` (do Roteirista).
-**Ferramenta:** `scripts/voz.mjs` (ElevenLabs, endpoint `with-timestamps`). É a única ferramenta paga do canal.
+**Ferramenta (decisão do joao, 11/12/2026): voz gerada por código, sem soar robótica.** Motor Chatterbox Multilingual (MIT) com timbre clonado de referência gerada por código; ver `scripts/voz-local/README.md`. Voz do narrador: **a definir pelo joao entre as 10 amostras**. Os tempos de cada palavra saem do faster-whisper (word timestamps) sobre o áudio gerado. O `scripts/voz.mjs` (ElevenLabs) fica só como reserva.
 **Entrega em `episodios/EPxxx/audio/`:** `seq-N.mp3`, `short-N.mp3` e `timestamps.json` (início e fim de cada palavra por sequência).
 
 ## Como rodar
