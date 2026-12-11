@@ -75,6 +75,50 @@ Você aceita cobrir o turno da madrugada num posto 24h isolado da BR e o frentis
 
 Posto 24h iluminado no meio da estrada escura, stickman pequeno atrás do vidro da conveniência e, encostado na bomba 3 sob a lâmpada vermelha, o rosto corrompido grande demais, sorrindo para a câmera, com um papel "REGRA 4" rasgado no canto.
 
+## Estrutura de roteiro dos outliers (engenharia reversa)
+
+> Feita em 11/12/2026 sobre as transcrições com tempo (tokscript). Os tempos são do próprio vídeo, em min:s.
+
+### A. "Trollge: The DISNEYLAND INCIDENT" (King Trollge)
+[FATO] https://www.youtube.com/watch?v=Yex7iHPv9rY, 1.152.419 views, publicado em 22/06/2024, 16:50 de duração. Existe uma "PART 2" (https://www.youtube.com/watch?v=EudMIcGWRBs).
+
+| Trecho | Tempo | O que acontece | Função |
+|---|---|---|---|
+| Gancho | 0:04–1:05 | Telejornal: cinco corpos encontrados na Disneyland, parque fechado. Fala solta: "Lucas, espero que não tenha sido você". | Começa pelo resultado. A pergunta não é "o que vai acontecer?", e sim "como chegou nisso?". |
+| Normalidade | 1:21–6:55 (passos 1 a 10) | Atrasado para o trabalho, a paquera, o convite para a Disney, a preparação para o encontro. | Cria empatia e faz o espectador esperar a tragédia que já conhece. Ocupa cerca de 33% do vídeo. |
+| Ironia dramática | 7:41–8:25 | Cena paralela: o mascote é humilhado pelo chefe e tem o salário cortado. | O espectador sabe de algo que o protagonista não sabe. |
+| A lenda | 9:42–10:18 (~58%) | Um menino conta o boato: o mascote matou uma família no parque, anos atrás. | A ameaça ganha nome e história quase na metade, contada por um personagem secundário. |
+| Escalada | 11:05–15:00 (passos 11 a 15) | A amiga some, aparece um grito, ela é encontrada ferida, "só um de vocês pode ser salvo", sala das câmeras, perseguição. | Cada passo é uma nova pior notícia. |
+| Fecho | 15:25–16:50 | O mesmo telejornal da abertura, agora com informação nova ("três sobreviventes"). Virada final: o corpo do mascote sumiu do necrotério. | Fecha o círculo com a abertura e deixa o gancho para a Part 2, que existe. |
+
+### B. "The Trollge: 'The Chosen One' Incident Full Movie" (MrSheesh)
+[FATO] https://www.youtube.com/watch?v=gAKJ_s0XNtg, 1.514.717 views, publicado em 11/01/2024, 72:05 de duração. É a compilação dos capítulos.
+
+- **Gancho em 30 s:** [FATO] os passos 1 a 5 acontecem entre 0:01 e 0:30. Gritos no quarto dos pais, a criatura foge, você reza. Não há apresentação nem contexto.
+- **Contador que reinicia:** [FATO] o "Step one" recomeça em 2:50, 4:16, 8:43 e 23:21. [HIPÓTESE] Cada capítulo funciona como um mini-incidente completo, o que permite ver um capítulo sozinho e também maratonar o filme.
+- **Pouca fala:** [CÁLCULO] 3.422 palavras faladas em 72 min, cerca de 47 palavras por minuto (entre 19 e 73 por minuto nos blocos de 5 min). O resto do vídeo é imagem e música. [HIPÓTESE] Com pouco texto, a história atravessa idiomas, o que ajuda a explicar o alcance de um canal pequeno.
+- **Fecho:** [FATO] um narrador resume a saga e a última frase retoma o formato: "Take these steps to heaven".
+
+### C. "Don't stop for gas at night" (Kaylart): comparação com o relato narrado
+[FATO] 5:31 de duração, 3.177.859 views.
+- [FATO] A regra aparece cedo: o conselho da mãe ("nunca pare na volta") está em 0:29. A regra é quebrada em 0:46.
+- [FATO] A revelação ("guy in your car") vem em 3:19, cerca de 60% do vídeo.
+- [FATO] De 3:32 até o fim, quase 1/3 do vídeo é explicação e moral.
+- [OPINIÃO] O vídeo fez 3 mi apesar desse final, não por causa dele. No nosso formato, o terço final é o lugar da escalada, nunca de explicação.
+
+### Padrões comuns e como aplicar no "Posto 24h"
+1. **Começar pelo resultado (A e B).** [FATO] Os dois outliers abrem pelo pior momento, como a bíblia já manda. Para o EP001: abrir com o posto vazio, de luzes acesas, e o papel das regras no balcão com a regra 7 numa letra diferente. Em até 30 s, sem explicar nada.
+2. **A regra aparece nos primeiros 30 s (C).** O papel tem que estar na tela antes de qualquer outra coisa acontecer.
+3. **Normalidade curta.** [HIPÓTESE] A Disneyland gasta cerca de 33% do vídeo em normalidade, o que cabe em 17 min mas pesa em 10. Proposta: no máximo 2 min (fases 1 e 2).
+4. **Ironia dramática (A).** Mostrar ao espectador algo que o "você" não vê: por exemplo, a câmera de segurança no canto da tela mostrando a bomba 3.
+5. **A lenda vem de um personagem, perto da metade (A, ~58%; C, ~60%).** Proposta: um caminhoneiro conta o que aconteceu com o frentista anterior, na fase 4 de 7.
+6. **Fechar com a abertura e uma informação nova (A).** A cena final repete a primeira (posto vazio, papel), mas agora com uma regra 8 escrita na sua letra. É o gancho da "Noite 2".
+7. **Contador que reinicia por capítulo (B).** Se virar série, cada noite recomeça em `FASE 1` e o título acumula: "Posto 24h — Noite 2".
+8. **Não explicar no final (C).** Nada de moral nem de explicação do monstro.
+
+### Ponto para o joao decidir (conflito com a bíblia)
+[CÁLCULO] O Chosen One roda a cerca de 47 palavras por minuto. A bíblia pede 1.500 a 1.800 palavras em 10 a 12 min, ou seja, ~150 palavras por minuto, que é ritmo de relato narrado como o do Kaylart. [HIPÓTESE] No formato incidente, metade dessa densidade pode render mais: menos narração, mais fase, som e imagem. Sugestão: o Agente 03 escreve um roteiro de ~900 a 1.100 palavras para o EP001 e o Analista compara a retenção. Mudar o número da bíblia é decisão sua.
+
 ## Limitações desta pesquisa
 
 - O tokscript está no plano gratuito: 5 transcrições por dia e sem listagem de canais. Não consegui calcular outliers por canal pelo próprio tokscript; as médias acima vêm de totais do vidIQ divididos pelo número de vídeos (média simples, puxada para cima pelos próprios outliers).
@@ -84,5 +128,6 @@ Posto 24h iluminado no meio da estrada escura, stickman pequeno atrás do vidro 
 ## Para o agente 02 (História)
 
 - Não recontar nenhuma das 3 referências. Usar delas só: inversão de ameaça (1), estrutura de saga (2), lugar cotidiano (3).
+- Seguir os 8 padrões da seção "Estrutura de roteiro dos outliers" (gancho pelo resultado, lenda na metade, fecho que repete a abertura).
 - Evitar as regras-clichê do gênero (não olhar, não responder batida, não abrir a porta depois das 3h) e qualquer regra sobre ficar calmo (proximidade com "Remain Calm").
 - Final aberto que deixe a "Noite 2" pronta.
