@@ -73,7 +73,7 @@ Algumas poses esticam o segmento (`lb`/`la` em `POSES_CHAINS`), como o desenho o
 Use isto ao roteirizar e animar qualquer cena nova. Nada de copiar sequência, personagem ou cenário da referência: só a linguagem.
 
 1. **Corpo sempre igual:** `estilo: "chains"` (cabeça presa no tronco e na frente do pescoço e dos braços; só o braço que acena ou aponta passa na frente do rosto, sem pescoço, braços saindo colados embaixo da cabeça). Personagens se diferenciam só por rosto, acessório e objeto na mão.
-2. **Cada frase da narração = 1 a 3 poses.** Troque a pose seco no início da frase ou da palavra-chave e segure de 0,3 a 1 s. Nunca anime o caminho entre poses.
+2. **Cada frase da narração = 1 a 3 poses.** Troque a pose no início da frase ou da palavra-chave e segure de 0,3 a 1 s. A partir da v11 a troca é animada (transição de 0,32 s, ver seção 9).
 3. **Rosto troca junto com a pose,** seguindo a escalada do Banco de Rostos.
 4. **Ênfase = alternar 2 poses rápido** (0,3 s cada, por exemplo `abertos`/`encolhido`) em vez de um movimento grande.
 5. **Entrar e sair de quadro andando:** o corpo desliza e as pernas alternam a cada 3 quadros. Não existe caminhada no lugar.

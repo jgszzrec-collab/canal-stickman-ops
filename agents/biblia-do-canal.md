@@ -6,7 +6,8 @@
 - Promessa: "histórias que você não deveria ouvir sozinho".
 
 ## Visual
-- Stickman SEMPRE com corpo preto, traço grosso, rosto do Banco de Rostos (decisão do joao, 08/12/2026). Os cenários precisam ser claros o bastante para o corpo preto aparecer.
+- **Regra fixa (joao, 11/12/2026): cenário SEMPRE 3D, desenhado em código. Personagens SEMPRE 2D.** O Criador de cenário faz o mundo 3D (perspectiva, luz, sombra); o Animador põe os personagens 2D por cima, com os pés no chão do cenário.
+- Stickman SEMPRE com corpo preto, traço fino (estilo chains v11, ver `engenharia-reversa-estilo.md`), rosto do Banco de Rostos (decisão do joao, 08/12/2026). Os cenários precisam ser claros o bastante para o corpo preto aparecer.
 - Única cor de destaque: vermelho (#d7263d) só para o perigo.
 - Olhos simples (dois pontos); medo = olhos arregalados + tremor.
 - Efeitos fixos: vinheta, grão de filme, flicker de luz, zoom lento.
@@ -18,7 +19,7 @@
 - Gancho com o pior momento nos primeiros 15 segundos.
 - 4 a 6 capítulos, cada um termina numa virada.
 - Falso alívio antes do clímax. Final aberto que pode virar continuação.
-- Longo: 10 a 12 minutos (~1.500 a 1.800 palavras). Short: 45 a 58 segundos (~130 palavras).
+- Roteiro segue o motor `agents/roteirista-horror-engine.md`. Longo: 6 a 12 minutos (130 a 150 palavras por minuto). Short: 45 a 58 segundos (~130 palavras).
 
 ## Limites (monetização)
 - Terror por clima, som e sugestão. Sem sangue, gore ou mutilação mostrada.

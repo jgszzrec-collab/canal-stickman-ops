@@ -1,6 +1,6 @@
 # Guia de direção, enquadramento e retenção
 
-Leitura obrigatória para os agentes 03 (Roteiro), 04 (Diretor de cena), 06 (Animação) e 07 (Som). Tudo aqui vira campos do motor v2 (`pipeline/src/biblioteca/Motor.tsx`).
+Leitura obrigatória para os agentes 03 (Roteiro), 04 (Criador de cenário 3D), 06 (Animador 2D) e 07 (Som). Tudo aqui vira campos do motor v2 (`pipeline/src/biblioteca/Motor.tsx`).
 
 Fato, hipótese e opinião estão marcados. Números de fontes externas são referências de mercado, não garantias: o Analista (10) valida com os dados do próprio canal.
 
@@ -45,7 +45,7 @@ Receita padrão do motor: `camera: [{ t: 0, plano: "close", alvo: "voce", holand
 3. **Direção de tela consistente.** Quem foge corre sempre para o mesmo lado da tela na sequência. A ameaça vem do lado oposto. Mudar o lado desorienta sem querer.
 4. **Uma ideia por plano.** Se o plano precisa mostrar duas coisas, são dois planos.
 5. **Reação depois da causa.** Primeiro mostre o que o personagem viu (ou o som), depois o rosto dele. A troca de rosto (`tipo: "rosto"`) vem no mesmo instante do corte para o close.
-6. **Antecipação, ação, finalização.** Antes de correr, uma fração de segundo de susto ou agachamento. Depois de parar, uma pose de respiração. O motor mistura as poses, mas a ordem das ações é do Diretor de cena.
+6. **Antecipação, ação, finalização.** Antes de correr, uma fração de segundo de susto ou agachamento. Depois de parar, uma pose de respiração. O motor mistura as poses, mas a ordem das ações é do Animador.
 
 ## 5. Ritmo e retenção
 
@@ -76,7 +76,7 @@ Referências de mercado ([AIR Media-Tech](https://air.io/en/youtube-hacks/advanc
 - Trilha sob a voz entre -20 e -25 dB nas partes calmas e mais alta nos picos (mesma fonte da AIR).
 - Som antes da imagem: ouvir a ameaça antes de vê-la gera mais tensão do que mostrar direto (*opinião de direção, a testar*).
 
-## 8. Checklist do Diretor de cena (agente 04) antes de entregar o storyboard
+## 8. Checklist do Animador (agente 06) antes de entregar o storyboard
 
 - [ ] O frame 1 tem movimento, um rosto forte e uma legenda que abre uma pergunta.
 - [ ] Nenhum plano passa do limite de tempo da seção 5.

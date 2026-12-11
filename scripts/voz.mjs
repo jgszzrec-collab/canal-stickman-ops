@@ -1,6 +1,7 @@
 // Gera a narração de um episódio com ElevenLabs e salva os tempos de cada caractere.
 // Uso: ELEVENLABS_API_KEY=... node scripts/voz.mjs episodios/EP001
-// Lê roteiro.md (blocos "## Capítulo") e grava audio/cap-N.mp3 + audio/timestamps.json.
+// Lê narracao.md (blocos "## Sequência"); nos episódios antigos, roteiro.md ("## Capítulo").
+// Grava audio/seq-N.mp3 (ou cap-N.mp3) + audio/timestamps.json.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -11,14 +12,16 @@ if (!pasta || !chave) {
   process.exit(1);
 }
 const cfg = JSON.parse(await readFile(new URL('./voz.config.json', import.meta.url), 'utf8'));
-const roteiro = await readFile(path.join(pasta, 'roteiro.md'), 'utf8');
+const novo = await readFile(path.join(pasta, 'narracao.md'), 'utf8').catch(() => null);
+const roteiro = novo ?? (await readFile(path.join(pasta, 'roteiro.md'), 'utf8'));
+const prefixo = novo ? 'seq' : 'cap';
 
 // Separa capítulos e limpa marcações que não devem ser lidas
 const capitulos = roteiro
   .split(/^## /m)
   .slice(1)
   .map((b) => b.split('\n').slice(1).join('\n'))
-  .map((t) => t.replace(/\[pausa\]/g, '...').replace(/\[[^\]]+\]/g, '').replace(/\s+/g, ' ').trim())
+  .map((t) => t.replace(/^\s*—\s*[^:\n]{1,30}:\s*/gm, '— ').replace(/\[pausa\]/g, '...').replace(/\[[^\]]+\]/g, '').replace(/\s+/g, ' ').trim())
   .filter(Boolean);
 
 await mkdir(path.join(pasta, 'audio'), { recursive: true });
@@ -34,7 +37,7 @@ for (const [i, texto] of capitulos.entries()) {
   );
   if (!r.ok) throw new Error(`ElevenLabs ${r.status}: ${await r.text()}`);
   const j = await r.json();
-  const arquivo = `cap-${i + 1}.mp3`;
+  const arquivo = `${prefixo}-${i + 1}.mp3`;
   await writeFile(path.join(pasta, 'audio', arquivo), Buffer.from(j.audio_base64, 'base64'));
   tempos.push({ arquivo, texto, alinhamento: j.alignment });
   console.log(`ok ${arquivo} (${texto.length} caracteres)`);
