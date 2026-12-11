@@ -7,6 +7,18 @@ import { FPS } from './biblioteca/tema';
 import { Incidente, duracaoIncidente } from './biblioteca/Incidente';
 import { TESTE } from './episodios/TESTE';
 import { TESTE2 } from './episodios/TESTE2';
+import { TAKE } from './episodios/TAKE';
+import { TAKE2 } from './episodios/TAKE2';
+import { TAKE3 } from './episodios/TAKE3';
+import { TAKE4 } from './episodios/TAKE4';
+import { TAKE5 } from './episodios/TAKE5';
+import { TAKE6 } from './episodios/TAKE6';
+import { TAKE7 } from './episodios/TAKE7';
+import { Teste3D } from './episodios/Teste3D';
+import { Curto01, CURTO01_FRAMES } from './episodios/Curto01';
+import { Curto01v2, CURTO01V2_FRAMES } from './episodios/Curto01v2';
+import { CALIBRA } from './episodios/CALIBRA';
+import { EpisodioV2View, duracaoEpisodioV2 } from './biblioteca/Motor';
 
 export const Root: React.FC = () => (
   <>
@@ -17,5 +29,23 @@ export const Root: React.FC = () => (
     <Composition id="TESTE-Short" component={Incidente} durationInFrames={duracaoIncidente(TESTE)} fps={FPS} width={1080} height={1920} defaultProps={{ storyboard: TESTE }} />
     <Composition id="ROSTOS-Longo" component={Incidente} durationInFrames={duracaoIncidente(TESTE2)} fps={FPS} width={1920} height={1080} defaultProps={{ storyboard: TESTE2 }} />
     <Composition id="ROSTOS-Short" component={Incidente} durationInFrames={duracaoIncidente(TESTE2)} fps={FPS} width={1080} height={1920} defaultProps={{ storyboard: TESTE2 }} />
+    <Composition id="TAKE-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE }} />
+    <Composition id="TAKE-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE }} />
+    <Composition id="TAKE2-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE2)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE2 }} />
+    <Composition id="TAKE2-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE2)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE2 }} />
+    <Composition id="TAKE3-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE3)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE3 }} />
+    <Composition id="TAKE3-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE3)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE3 }} />
+    <Composition id="TAKE4-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE4)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE4 }} />
+    <Composition id="TAKE4-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE4)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE4 }} />
+    <Composition id="TAKE5-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE5)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE5 }} />
+    <Composition id="CALIBRA" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(CALIBRA)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: CALIBRA }} />
+    <Composition id="TAKE5-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE5)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE5 }} />
+    <Composition id="TAKE6-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE6)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE6 }} />
+    <Composition id="TAKE6-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE6)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE6 }} />
+    <Composition id="TAKE7-Longo" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE7)} fps={FPS} width={1920} height={1080} defaultProps={{ ep: TAKE7 }} />
+    <Composition id="TAKE7-Short" component={EpisodioV2View} durationInFrames={duracaoEpisodioV2(TAKE7)} fps={FPS} width={1080} height={1920} defaultProps={{ ep: TAKE7 }} />
+    <Composition id="TESTE3D" component={Teste3D} durationInFrames={300} fps={30} width={1920} height={1080} />
+    <Composition id="CURTO01" component={Curto01} durationInFrames={CURTO01_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CURTO01V2" component={Curto01v2} durationInFrames={CURTO01V2_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

@@ -1,0 +1,41 @@
+{
+  "episodio": "TAKE-ANIMACAO",
+  "trilha": "sfx/ambiente.mp3",
+  "volumeTrilha": 0.5,
+  "cenas": [
+    {
+      "id": "take",
+      "duracao": 10,
+      "cenario": "posto-noite",
+      "efeitos": ["vinheta", "grao"],
+      "atores": [{ "id": "voce", "x": 0.16, "rosto": "r09-inexpressivo", "olhar": 1 }],
+      "acoes": [
+        { "t": 0.4, "ator": "voce", "tipo": "andar", "ate": 0.46, "dur": 2.4 },
+        { "t": 2.95, "ator": "voce", "tipo": "olhar", "lado": -1 },
+        { "t": 3.05, "ator": "voce", "tipo": "rosto", "rosto": "r01-chocado" },
+        { "t": 3.1, "ator": "voce", "tipo": "susto" },
+        { "t": 3.7, "ator": "voce", "tipo": "correr", "ate": 0.86, "dur": 1.7 },
+        { "t": 5.5, "ator": "voce", "tipo": "rosto", "rosto": "r07-tenso" },
+        { "t": 5.55, "ator": "voce", "tipo": "pose", "pose": "agachado" },
+        { "t": 7.1, "ator": "voce", "tipo": "pose", "pose": "parado" },
+        { "t": 7.2, "ator": "voce", "tipo": "rosto", "rosto": "r12-debochado" },
+        { "t": 7.5, "ator": "voce", "tipo": "andar", "ate": 0.64, "dur": 1.6 },
+        { "t": 9.15, "ator": "voce", "tipo": "olhar", "lado": 1 },
+        { "t": 9.2, "ator": "voce", "tipo": "pose", "pose": "apontando" },
+        { "t": 9.2, "ator": "voce", "tipo": "rosto", "rosto": "r13-zoeiro" }
+      ],
+      "camera": [
+        { "t": 0, "plano": "conjunto", "alvo": "voce" },
+        { "t": 3.05, "plano": "close", "alvo": "voce", "corte": true, "holandes": -5 },
+        { "t": 3.7, "plano": "medio", "alvo": "voce", "transicao": 0.45, "tremor": 0.5 },
+        { "t": 5.5, "plano": "close", "alvo": "voce", "transicao": 1.4, "holandes": 6, "altura": "alta" },
+        { "t": 7.2, "plano": "conjunto", "alvo": "voce", "transicao": 1.1 },
+        { "t": 9.2, "plano": "medio", "alvo": "voce", "corte": true }
+      ],
+      "sons": [
+        { "t": 3.05, "arquivo": "sfx/susto.mp3", "volume": 0.9 },
+        { "t": 3.6, "arquivo": "sfx/whoosh.mp3", "volume": 0.6 }
+      ]
+    }
+  ]
+}

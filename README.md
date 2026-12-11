@@ -8,6 +8,7 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 
 - `agents/especialista-viral.md` é a persona-base de todos os agentes (texto do joao). Cada prompt de agente diz qual competência dela usa.
 - `agents/biblia-do-canal.md` define tom, visual, formato incidente e limites.
+- `agents/guia-direcao-e-retencao.md` define enquadramentos, construção de cena, hooks visuais e ritmo, e documenta o motor de animação v2.
 
 - Cada agente tem um prompt em `agents/`. Uma sessão do Claude (thread do projeto) assume um agente, lê o prompt e trabalha num episódio.
 - Cada episódio tem uma pasta `episodios/EPxxx/`. Cada agente entrega UM arquivo nessa pasta por pull request.
@@ -15,18 +16,23 @@ Blueprint: https://claude.ai/artifact/XckfuMxTcSBoruDhcjTPNT
 
 ## Fluxo de um episódio
 
+> **Regra fixa:** cenário sempre 3D (desenhado em código), personagens sempre 2D.
+> Núcleo de produção: **roteirista → narrador-voz → criador de cenário → animador → editor**, com o **estrategista de retenção** planejando antes e o **diretor de qualidade** aprovando cada etapa (nenhum vídeo sai com média abaixo de 8). O cenário 3D pode ser feito em paralelo com a voz, porque só depende do roteiro.
+
 | Etapa | Agente | Entrega em `episodios/EPxxx/` |
 |---|---|---|
 | 1 | 01-tendencias | `pauta.md` |
 | 2 | 02-historia | `argumento.md` |
-| 3 | 03-roteirista | `roteiro.md`, `shorts.md` |
-| 4 | 04-diretor-de-cena | `storyboard.json` |
-| 5 | 05-voz | `audio/*.mp3`, `audio/timestamps.json` |
-| 6 | 06-animador-remotion | composição em `pipeline/src/episodios/EPxxx.tsx`, `render/longo.mp4` |
-| 7 | 07-som-e-final | `render/final.mp4`, `render/short-1..3.mp4` |
+| 3 | 03-roteirista (motor: `roteirista-horror-engine.md`) | `roteiro.md` (3 partes), `narracao.md`, `shorts.md` |
+| 4 | 04-criador-de-cenario (3D em código) | `cenarios.json`, `biblioteca/cenarios3d/*.tsx` |
+| 5 | 05-narrador-voz (voz por código, "Sombra grave") | `audio/seq-N.wav`, `audio/timestamps.json` |
+| 6 | 06-animador (personagens 2D) | `storyboard.json`, `pipeline/src/episodios/EPxxx.tsx`, `render/longo.mp4` |
+| 7 | 07-editor | `render/final.mp4`, `render/short-1..3.mp4`, `render/legendas.srt` |
 | 8 | 08-seo-thumbnail | `publicacao.md`, `thumbs/*.png` |
 | 9 | 09-publicacao | link do vídeo em `publicacao.md` |
 | 10 | 10-analista | `relatorios/AAAA-MM-DD.md` |
+| contínuo | 11-diretor-de-qualidade (portão entre etapas) | `estudos/qualidade/EPxxx-auditoria.md` |
+| contínuo | 12-estrategista-de-retencao (antes do roteiro e depois da publicação) | `estudos/retencao/playbook.md`, `mapa-EPxxx.md`, `experimentos.md` |
 
 Aprovações do joao: depois de `pauta.md`, de `roteiro.md` e de `publicacao.md`.
 

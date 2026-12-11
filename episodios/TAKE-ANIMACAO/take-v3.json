@@ -1,0 +1,55 @@
+{
+  "episodio": "TAKE-ANIMACAO-v3",
+  "trilha": "sfx/batida.mp3",
+  "volumeTrilha": 0.45,
+  "cenas": [
+    {
+      "id": "take-v3",
+      "duracao": 10,
+      "cenario": "estudio-branco",
+      "atores": [
+        {
+          "id": "voce",
+          "x": 0.5,
+          "rosto": "r10-feliz",
+          "olhar": 1,
+          "escala": 2.0
+        }
+      ],
+      "acoes": [
+        {
+          "t": 0.4,
+          "ator": "voce",
+          "tipo": "rosto",
+          "rosto": "r13-zoeiro"
+        },
+        {
+          "t": 0.4,
+          "ator": "voce",
+          "tipo": "dancar",
+          "dur": 9.6
+        },
+        {
+          "t": 4.2,
+          "ator": "voce",
+          "tipo": "rosto",
+          "rosto": "r12-debochado"
+        },
+        {
+          "t": 7.4,
+          "ator": "voce",
+          "tipo": "rosto",
+          "rosto": "r13-zoeiro"
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "plano": "geral",
+          "alvo": "voce"
+        }
+      ],
+      "sons": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "nome": "Sombra grave (voz 1)",
+  "aprovada_por": "joao, 11/12/2026",
+  "referencia": "ref/narrador-sombra-grave.wav",
+  "referencia_origem": "Piper pt_BR faber-medium com tom abaixado (asetrate 0.84)",
+  "language_id": "pt",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "seed": 7,
+  "pausa_entre_frases_s": 0.2,
+  "max_caracteres_por_bloco": 150,
+  "silencio_maximo_s": 0.2,
+  "estagios": {
+    "padrao": {
+      "exaggeration": 0.45,
+      "cfg_weight": 0.35,
+      "tempo": 0.9,
+      "ganho_db": 0,
+      "tom_semitons": 0
+    },
+    "preparacao": {
+      "exaggeration": 0.35,
+      "cfg_weight": 0.35,
+      "tempo": 0.88,
+      "ganho_db": 0,
+      "tom_semitons": 0
+    },
+    "descoberta": {
+      "exaggeration": 0.55,
+      "cfg_weight": 0.3,
+      "tempo": 0.85,
+      "ganho_db": -3,
+      "tom_semitons": -0.5
+    },
+    "virada": {
+      "exaggeration": 0.3,
+      "cfg_weight": 0.3,
+      "tempo": 0.82,
+      "ganho_db": -4,
+      "tom_semitons": -1
+    }
+  },
+  "_estagios_doc": "Direção em estágios (playbook de retenção): marque o bloco com {estagio} no título, ex.: '## Sequência 2 — Chave {descoberta}'. tempo < 1 desacelera sem mudar o tom (rubberband)."
+}

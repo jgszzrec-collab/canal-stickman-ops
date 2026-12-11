@@ -2,5 +2,12 @@
   "voice_id": "DEFINIR_COM_O_JOAO",
   "model_id": "eleven_multilingual_v2",
   "output_format": "mp3_44100_128",
-  "voice_settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true }
+  "voice_settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true,
+    "speed": 0.92
+  },
+  "_nota": "Ajustes iniciais do estudo de Shorts (estudos/retencao/shorts-terror-estudo.md, seção 8). voice_id: o joao escolhe ao vincular o ElevenLabs."
 }

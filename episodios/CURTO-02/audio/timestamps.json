@@ -1,0 +1,143 @@
+{
+ "1": {
+  "titulo": "Sequência 1 — A mensagem",
+  "arquivo": "seq-1.wav",
+  "duracao": 3.932,
+  "texto": "Às três e doze da manhã, o número da minha mãe me mandou uma foto.",
+  "palavras": [
+   {
+    "palavra": "Às",
+    "inicio": 0.0,
+    "fim": 0.44
+   },
+   {
+    "palavra": "13h12",
+    "inicio": 0.44,
+    "fim": 0.94
+   },
+   {
+    "palavra": "da",
+    "inicio": 0.94,
+    "fim": 1.16
+   },
+   {
+    "palavra": "manhã,",
+    "inicio": 1.16,
+    "fim": 1.58
+   },
+   {
+    "palavra": "o",
+    "inicio": 1.8,
+    "fim": 1.86
+   },
+   {
+    "palavra": "número",
+    "inicio": 1.86,
+    "fim": 2.12
+   },
+   {
+    "palavra": "da",
+    "inicio": 2.12,
+    "fim": 2.36
+   },
+   {
+    "palavra": "minha",
+    "inicio": 2.36,
+    "fim": 2.54
+   },
+   {
+    "palavra": "mãe",
+    "inicio": 2.54,
+    "fim": 2.82
+   },
+   {
+    "palavra": "me",
+    "inicio": 2.82,
+    "fim": 2.98
+   },
+   {
+    "palavra": "mandou",
+    "inicio": 2.98,
+    "fim": 3.32
+   },
+   {
+    "palavra": "uma",
+    "inicio": 3.32,
+    "fim": 3.46
+   },
+   {
+    "palavra": "foto.",
+    "inicio": 3.46,
+    "fim": 3.72
+   }
+  ]
+ },
+ "2": {
+  "titulo": "Sequência 2 — A linha",
+  "arquivo": "seq-2.wav",
+  "duracao": 3.648,
+  "texto": "Ela morreu em março. Eu nunca tive coragem de cancelar a linha.",
+  "palavras": [
+   {
+    "palavra": "Ela",
+    "inicio": 0.0,
+    "fim": 0.26
+   },
+   {
+    "palavra": "morreu",
+    "inicio": 0.26,
+    "fim": 0.64
+   },
+   {
+    "palavra": "em",
+    "inicio": 0.64,
+    "fim": 0.76
+   },
+   {
+    "palavra": "março,",
+    "inicio": 0.76,
+    "fim": 1.22
+   },
+   {
+    "palavra": "eu",
+    "inicio": 1.38,
+    "fim": 1.5
+   },
+   {
+    "palavra": "nunca",
+    "inicio": 1.5,
+    "fim": 1.72
+   },
+   {
+    "palavra": "tive",
+    "inicio": 1.72,
+    "fim": 2.0
+   },
+   {
+    "palavra": "coragem",
+    "inicio": 2.0,
+    "fim": 2.5
+   },
+   {
+    "palavra": "de",
+    "inicio": 2.5,
+    "fim": 2.62
+   },
+   {
+    "palavra": "cancelar",
+    "inicio": 2.62,
+    "fim": 3.1
+   },
+   {
+    "palavra": "a",
+    "inicio": 3.1,
+    "fim": 3.16
+   },
+   {
+    "palavra": "linha.",
+    "inicio": 3.16,
+    "fim": 3.42
+   }
+  ]
+ }
+}

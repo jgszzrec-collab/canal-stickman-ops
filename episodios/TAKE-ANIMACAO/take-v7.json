@@ -1,0 +1,203 @@
+{
+ "episodio": "TAKE-ANIMACAO-v7",
+ "trilha": "sfx/batida.mp3",
+ "volumeTrilha": 0.4,
+ "cenas": [
+  {
+   "id": "take-v7-original",
+   "duracao": 10,
+   "cenario": "branco",
+   "atores": [
+    {
+     "id": "voce",
+     "x": -0.15,
+     "rosto": "r10-feliz",
+     "olhar": 1,
+     "escala": 2.5,
+     "estilo": "chains"
+    }
+   ],
+   "acoes": [
+    {
+     "t": 0.2,
+     "ator": "voce",
+     "tipo": "andar",
+     "ate": 0.5,
+     "dur": 1.3
+    },
+    {
+     "t": 1.55,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "abertos"
+    },
+    {
+     "t": 1.55,
+     "ator": "voce",
+     "tipo": "rosto",
+     "rosto": "r13-zoeiro"
+    },
+    {
+     "t": 2.05,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "cobrindo"
+    },
+    {
+     "t": 2.05,
+     "ator": "voce",
+     "tipo": "rosto",
+     "rosto": "r12-debochado"
+    },
+    {
+     "t": 2.75,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "apontando"
+    },
+    {
+     "t": 3.55,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "parado"
+    },
+    {
+     "t": 3.55,
+     "ator": "voce",
+     "tipo": "rosto",
+     "rosto": "r09-inexpressivo"
+    },
+    {
+     "t": 4.2,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "falando"
+    },
+    {
+     "t": 5.15,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "agachado"
+    },
+    {
+     "t": 5.15,
+     "ator": "voce",
+     "tipo": "rosto",
+     "rosto": "r06-malicioso"
+    },
+    {
+     "t": 6.0,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "acenando"
+    },
+    {
+     "t": 6.0,
+     "ator": "voce",
+     "tipo": "rosto",
+     "rosto": "r10-feliz"
+    },
+    {
+     "t": 7.0,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "encolhido"
+    },
+    {
+     "t": 7.0,
+     "ator": "voce",
+     "tipo": "rosto",
+     "rosto": "r13-zoeiro"
+    },
+    {
+     "t": 7.45,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "abertos"
+    },
+    {
+     "t": 7.75,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "encolhido"
+    },
+    {
+     "t": 8.05,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "abertos"
+    },
+    {
+     "t": 8.35,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "encolhido"
+    },
+    {
+     "t": 8.65,
+     "ator": "voce",
+     "tipo": "pose",
+     "pose": "abertos"
+    },
+    {
+     "t": 9.15,
+     "ator": "voce",
+     "tipo": "andar",
+     "ate": 1.18,
+     "dur": 0.85
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.5
+    },
+    {
+     "t": 0.01,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.49,
+     "zoom": 1.08,
+     "linear": true,
+     "transicao": 4.19
+    },
+    {
+     "t": 4.2,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.42,
+     "zoom": 1.45,
+     "corte": true
+    },
+    {
+     "t": 4.21,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.41,
+     "zoom": 1.55,
+     "linear": true,
+     "transicao": 1.78
+    },
+    {
+     "t": 6.0,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.5,
+     "corte": true
+    },
+    {
+     "t": 6.01,
+     "plano": "geral",
+     "x": 0.5,
+     "y": 0.49,
+     "zoom": 1.08,
+     "linear": true,
+     "transicao": 3.99
+    }
+   ],
+   "sons": []
+  }
+ ]
+}
