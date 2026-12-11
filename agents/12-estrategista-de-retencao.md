@@ -10,6 +10,9 @@
 - `estudos/retencao/mapa-<EPISODIO>.md` antes da produção: a curva de atenção planejada segundo a segundo (onde está o gancho, cada nova informação, cada pico, cada respiro);
 - `estudos/retencao/experimentos.md`: um teste por vez (gancho A/B, duração, ritmo de corte), com hipótese, métrica e resultado.
 
+## Base atual
+`estudos/retencao/shorts-terror-estudo.md` (formato Shorts, metas, gancho, loop, enquadramento vertical, voz, som).
+
 ## Como trabalha
 1. **Antes do roteiro:** estuda 5 vídeos de referência do nicho (terror narrado e animado, longos e Shorts): duração, segundo do gancho, intervalo médio entre cortes, intervalo entre novas informações, tipo de voz, uso de silêncio e de som. Registra números, não impressões.
 2. **No roteiro:** entrega ao Roteirista o mapa de retenção do episódio (picos em 25/50/75%, mini-arcos de 30 a 60 s nos longos, algo novo a cada 3 a 5 s nos Shorts).

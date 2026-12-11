@@ -10,6 +10,9 @@
 **Lê:** `roteiro.md` (linhas `Som:`), `audio/` e `timestamps.json` (Narrador), o render do Animador e `storyboard.json`.
 **Entrega em `episodios/EPxxx/render/`:** `final.mp4` (1920x1080, 30 fps), `short-1..3.mp4` (1080x1920), `legendas.srt`, e `creditos-audio.md` com a origem de cada efeito.
 
+## Regra fixa de corte
+**Regra fixa (joao, 11/12/2026): nenhum plano pode ficar no mesmo quadro por mais de 2 segundos. É estritamente proibido.** A cada 2 s no máximo tem que haver corte ou mudança clara de enquadramento (novo ângulo, novo assunto). Avanço lento não conta como mudança. O editor reprova qualquer render em que `scripts/checar-planos.py` encontre um plano acima de 2,0 s.
+
 ## O que o editor faz
 1. **Ritmo:** corta qualquer trecho de imagem sem narração e sem função (respiro máximo de 0,3 s entre cenas). Confere se o gancho entra no primeiro segundo.
 2. **Silêncio:** roda a checagem `silencedetect` (−40 dB, 0,2 s) no áudio final. Nenhum buraco acima de 0,20 s, a não ser o silêncio total proposital do fim (no máximo 1 s, só se o roteiro pedir).

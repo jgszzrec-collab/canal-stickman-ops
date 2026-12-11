@@ -1,7 +1,10 @@
 # Bíblia do canal
 
+## Formato (decisão do joao, 11/12/2026)
+- **Formato principal: Shorts 9:16 (1080x1920), 20 a 28 s, em loop.** Vídeos longos ficam para depois. Regras de retenção em `estudos/retencao/shorts-terror-estudo.md` e aprovação em `estudos/qualidade/checklist-shorts.md`.
+
 ## Identidade
-- Voz do narrador: "Sombra grave", gerada por código (Chatterbox, MIT), escolhida pelo joao em 11/12/2026. Sem ElevenLabs.
+- Voz do narrador: **ElevenLabs** (o joao vai vincular a conta e escolher a voz). A voz gerada por código ("Sombra grave") foi reprovada pelo joao em 11/12/2026 e fica só como voz provisória para medir tempo.
 - Idioma: pt-BR, narração em primeira pessoa, tom de quem conta um segredo à noite.
 - Público: jovem adulto (16+). Canal marcado como "não é para crianças".
 - Promessa: "histórias que você não deveria ouvir sozinho".
@@ -18,6 +21,7 @@
 - **Regra fixa (joao, 11/12/2026): sem música de fundo em nenhuma geração. Só efeitos sonoros que combinem com a tensão e o tema da cena** (passos, porta, vento, chuva, zumbido de lâmpada, respiração, batida, estática). Ambiente do lugar conta como efeito; melodia, trilha ou pad musical não.
 
 ## Câmera
+- **Regra fixa (joao, 11/12/2026): nenhum plano pode ficar no mesmo quadro por mais de 2 segundos. É estritamente proibido.** A cada 2 s no máximo tem que haver corte ou mudança clara de enquadramento (novo ângulo, novo assunto). Avanço lento não conta como mudança.
 - Sem zooms desnecessários (feedback do joao, 08/12/2026). Zoom ou mudança de plano só quando tiver função narrativa clara (revelação, reação). O padrão é câmera estável em plano conjunto, com cortes secos em vez de zoom.
 
 ## Narrativa

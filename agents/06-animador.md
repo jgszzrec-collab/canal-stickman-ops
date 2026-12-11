@@ -20,6 +20,9 @@
 ## Som
 Sem música de fundo. No `storyboard.json` não preencha `trilha`; só `sfx` pontuais ligados à ação ou à tensão da cena.
 
+## Câmera (regra fixa)
+**Regra fixa (joao, 11/12/2026): nenhum plano pode ficar no mesmo quadro por mais de 2 segundos. É estritamente proibido.** A cada 2 s no máximo tem que haver corte ou mudança clara de enquadramento (novo ângulo, novo assunto). Avanço lento não conta como mudança. Planeje a decupagem com planos de 0,8 a 2,0 s e confira com `scripts/checar-planos.py` antes de renderizar.
+
 ## Regras de animação
 1. **Cada frase da narração = 1 a 3 poses**, trocando no início da frase ou na palavra-chave (tempo do `timestamps.json`).
 2. **Pés no chão do cenário:** o `y` do personagem vem da linha `chaoY` do cenário 3D na profundidade em que ele está. Mais fundo na cena = menor (escala pela mesma perspectiva do cenário).

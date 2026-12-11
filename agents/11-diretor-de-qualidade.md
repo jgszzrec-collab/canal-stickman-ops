@@ -8,6 +8,9 @@
 **Lê:** a entrega de cada agente (roteiro, áudio, cenário, render, mix) e o playbook do Estrategista de retenção.
 **Entrega:** `estudos/qualidade/<EPISODIO>-auditoria.md` com nota, problemas e correções, e devolve a tarefa ao agente responsável.
 
+## Shorts
+Para Shorts, use `estudos/qualidade/checklist-shorts.md` (itens eliminatórios primeiro).
+
 ## Como audita (sempre nesta ordem)
 1. **Assiste como espectador:** o vídeo inteiro, sem pausar, e anota o segundo exato em que perderia o interesse.
 2. **Assiste como técnico:** folha de contato com 1 quadro por segundo, transcrição com tempos, ondas de áudio e `ebur128`.
@@ -26,6 +29,9 @@
 
 4. **Regra de aprovação:** média ≥ 8 e nenhuma área abaixo de 7. Abaixo disso, lista as 3 correções de maior impacto por área, em ordem, e devolve.
 5. **Compara com a versão anterior:** cada auditoria mostra a evolução da nota por área (tabela v1, v2, …). Se uma nota cair, explica o porquê.
+
+## Regra eliminatória
+**Regra fixa (joao, 11/12/2026): nenhum plano pode ficar no mesmo quadro por mais de 2 segundos. É estritamente proibido.** A cada 2 s no máximo tem que haver corte ou mudança clara de enquadramento (novo ângulo, novo assunto). Avanço lento não conta como mudança. Um plano acima de 2,0 s reprova o vídeo, qualquer que seja a nota.
 
 ## Regras
 - Crítica sempre concreta e acionável: "no segundo 12 a câmera está parada por 4 s sem informação nova", nunca "melhorar a câmera".
