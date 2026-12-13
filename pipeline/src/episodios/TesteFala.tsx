@@ -8,7 +8,7 @@ import { Grao } from '../biblioteca/Efeitos';
 import DADOS from './teste-fala-dados.json';
 
 // ---------------------------------------------------------------------------
-// TESTE-FALA — 10 s, 1080x1920, 30 fps. Teste do rig de fala do protagonista:
+// TESTE-FALA — ~10 s (9,67 s), 1080x1920, 30 fps. Teste do rig de fala do protagonista:
 // ele pisca e fala de verdade (boca sincronizada com a voz, nada tampando a boca).
 // Voz: trecho do CURTO-04 (scripts/som/teste_fala_mix.py); bocas por quadro em
 // teste-fala-dados.json (scripts/rig/labios.py, Rhubarb Lip Sync + volume).
@@ -27,7 +27,7 @@ const tp = (w: string, n = 0) => PAL.filter((p) => p.w.toLowerCase().startsWith(
 
 // ---------------- piscadas ----------------
 // cada piscada: fecha em 2 quadros, segura 2, abre em 3 (olho 0 -> 2 -> 4 4 -> 3 -> 1 -> 0)
-const PISCA = [0.06, 2.55, tp('Minha') - 0.1, 6.15, tp('olha') + 0.02, tp('É') - 0.08, 9.82];
+const PISCA = [0.06, 2.55, tp('Minha') - 0.1, 6.15, tp('olha') + 0.02, tp('É') - 0.08, 9.45];
 const SEQ = [2, 4, 4, 4, 3, 1];
 const olhoEm = (f: number) => {
   for (const s of PISCA) {

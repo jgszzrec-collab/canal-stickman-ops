@@ -7,17 +7,17 @@ src = os.path.join(RAIZ, "episodios", "CURTO-04", "audio", "narracao-elevenlabs.
 dec = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, dtype=np.float32).astype(float)
 voz = dec(src)
 # trechos mantidos (s, tempo original); silêncios entre eles somam 0,14 s
-TRECHOS = [(2.07, 5.58), (5.77, 10.73), (11.03, 12.17)]
-ABRE = 0.30   # respiro inicial: ele pisca antes de falar (boca fechada, sem fala; respiro do começo do vídeo)
+TRECHOS = [(2.15, 5.58), (5.77, 10.73), (11.03, 12.10)]
+ABRE = 0.13   # respiro inicial curto (regra: no máximo 0,20 s sem fala); ele pisca logo no começo
 fade = int(0.012 * SR)
 partes = [np.zeros(int(ABRE * SR))]
 for a, b in TRECHOS:
     s = voz[int(a * SR):int(b * SR)].copy()
     s[:fade] *= np.linspace(0, 1, fade); s[-fade:] *= np.linspace(1, 0, fade)
     partes.append(s)
-partes.append(np.zeros(int(0.18 * SR)))
+partes.append(np.zeros(int(0.08 * SR)))
 v = np.concatenate(partes)
-DUR = 10.0
+DUR = round((ABRE + sum(b - a for a, b in TRECHOS) + 0.08) * 30) / 30
 v = np.pad(v, (0, max(0, int(DUR * SR) - len(v))))[:int(DUR * SR)]
 out = os.path.join(RAIZ, "pipeline", "public", "episodios", "TESTE-FALA")
 sf.write(os.path.join(out, "voz.wav"), v.astype(np.float32), SR)

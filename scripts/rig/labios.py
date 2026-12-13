@@ -35,7 +35,7 @@ for f in range(1, N - 1):
     if boca[f - 1] == boca[f + 1] != boca[f]: boca[f] = boca[f - 1]
 # fala: trechos e palavras no tempo do vídeo (mesmos cortes de scripts/som/teste_fala_mix.py)
 pal = json.load(open(os.path.join(RAIZ, "episodios", "CURTO-04", "audio", "palavras.json")))
-TRECHOS = [(2.07, 5.58), (5.77, 10.73), (11.03, 12.17)]; ABRE = 0.30
+TRECHOS = [(2.15, 5.58), (5.77, 10.73), (11.03, 12.10)]; ABRE = 0.13
 palavras, acc = [], ABRE
 for a, b in TRECHOS:
     for w in pal:
