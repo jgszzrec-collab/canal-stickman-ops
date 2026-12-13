@@ -18,6 +18,7 @@ import { Teste3D } from './episodios/Teste3D';
 import { Curto01, CURTO01_FRAMES } from './episodios/Curto01';
 import { Curto01v2, CURTO01V2_FRAMES } from './episodios/Curto01v2';
 import { Curto04, CURTO04_FRAMES } from './episodios/Curto04';
+import { TesteFala, TESTE_FALA_FRAMES } from './episodios/TesteFala';
 import { CALIBRA } from './episodios/CALIBRA';
 import { EpisodioV2View, duracaoEpisodioV2 } from './biblioteca/Motor';
 
@@ -48,6 +49,7 @@ export const Root: React.FC = () => (
     <Composition id="TESTE3D" component={Teste3D} durationInFrames={300} fps={30} width={1920} height={1080} />
     <Composition id="CURTO01" component={Curto01} durationInFrames={CURTO01_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="CURTO04" component={Curto04} durationInFrames={CURTO04_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TESTE-FALA" component={TesteFala} durationInFrames={TESTE_FALA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CURTO01V2" component={Curto01v2} durationInFrames={CURTO01V2_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

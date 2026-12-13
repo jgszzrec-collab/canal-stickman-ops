@@ -142,7 +142,14 @@ type Props = {
   cabecaBaixa?: number; // 0..1 cabeça abaixada (útil de costas)
   costas?: boolean;     // visto de costas: nuca lisa, sem rosto
   semBraco?: 'bE' | 'bD'; // não desenha esse braço (o episódio desenha um braço próprio)
+  rig?: RigFala;        // rosto animado (piscar + boca sincronizada), no lugar do PNG estático
 };
+
+// Rig de fala do protagonista (public/rig-fala, gerado por scripts/rig/gerar_rig_trollface.py a partir de rostos/09.png):
+// base sem olhos/boca + olho-0..4 (0 aberto, 4 fechado) + boca-X/A..H (formas Preston Blair / Rhubarb).
+export type BocaRig = 'X' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+export type RigFala = { olho: number; boca: BocaRig };
+const RIG_ASPECTO = 393 / 498;
 
 // posição local (antes da escala, com os pés em y = 0) das mãos: para efeitos presos na mão
 export const maosChains = (a: Angulos) => {
@@ -157,7 +164,7 @@ export const maosChains = (a: Angulos) => {
   return { bE: m(a.bE), bD: m(a.bD), ombro: { x: ombro.x, y: ombro.y - chao }, cabeca: { x: topo.x, y: topo.y - chao - D / 2 } };
 };
 
-export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura, altura, angulos: a, rosto, olhar = 1, dy = 0, opacidade = 1, squash = 0, cor = '#000000', escova, cabecaBaixa = 0, costas, semBraco }) => {
+export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura, altura, angulos: a, rosto, olhar = 1, dy = 0, opacidade = 1, squash = 0, cor = '#000000', escova, cabecaBaixa = 0, costas, semBraco, rig }) => {
   const s = (altura / 1080) * escala;
 
   // pernas: do quadril (0,0) até o pé, alargando
@@ -218,7 +225,17 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
               <path d={`M${-R * 0.55} ${-R * 1.45} Q0 ${-R * 1.62} ${R * 0.55} ${-R * 1.45}`} stroke="#9a9890" strokeWidth={0.02 * D} fill="none" opacity={0.6} />
               <ellipse cx={-R * 0.25} cy={-R * 1.15} rx={R * 0.35} ry={R * 0.2} fill="#fff" opacity={0.35} />
             </g>
-          ) : rosto && ROSTOS[rosto] ? (() => {
+          ) : rig ? (() => {
+            const lw = D * 1.06, lh = lw * RIG_ASPECTO, y0 = -lh + 0.1 * D;
+            const olho = Math.max(0, Math.min(4, Math.round(rig.olho)));
+            return (
+              <g>
+                <image href={staticFile('rig-fala/base.png')} x={-lw / 2} y={y0} width={lw} height={lh} preserveAspectRatio="none" />
+                <image href={staticFile(`rig-fala/olho-${olho}.png`)} x={-lw / 2} y={y0} width={lw} height={lh} preserveAspectRatio="none" />
+                <image href={staticFile(`rig-fala/boca-${rig.boca}.png`)} x={-lw / 2} y={y0} width={lw} height={lh} preserveAspectRatio="none" />
+              </g>
+            );
+          })() : rosto && ROSTOS[rosto] ? (() => {
             const lw = D * 1.06, lh = lw * (ROSTOS[rosto].aspecto ?? 0.8);
             return <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={-lw / 2} y={-lh + 0.1 * D} width={lw} height={lh} preserveAspectRatio="none" />;
           })() : (
