@@ -98,69 +98,79 @@ const MaoVidro: React.FC<{ cam: Cam; x: number; y: number; z?: number; op?: numb
 };
 
 // ---------------- planos ----------------
-type Plano = { t: number; cena: 'banho' | 'banhoPOV' | 'chao' | 'sala'; de: number[]; para: number[]; focal?: number; nome: string };
+// Mistura de planos (pedido do joao): de costas só em alguns; o resto é de frente, reação,
+// primeira pessoa (com braços e o ambiente) e detalhes.
+type Plano = { t: number; cena: 'banho' | 'chao' | 'sala'; de: number[]; para: number[]; focal?: number; nome: string };
+const ZR = -95, XR = -12;          // onde ele está no banheiro (de frente para o espelho)
+const XREF = XR + 18;              // o reflexo fica um pouco deslocado: nunca some atrás da cabeça dele
+const OLHO = -158;                 // altura do olho dele
+const XS = 70, ZS = 0;             // onde ele senta no sofá
 // [x, y, z, yaw, pitch]
 const PL: Plano[] = [
-  { t: 0, cena: 'banho', nome: 'costas-largo', de: [62, -160, -292, 0, 0.03], para: [52, -158, -262, 0, 0.03], focal: 900 },
-  { t: L.parou - 0.25, cena: 'banho', nome: 'ombro-espelho', de: [48, -156, -215, -0.05, 0.02], para: [44, -156, -200, -0.05, 0.02], focal: 950 },
-  { t: L.avo, cena: 'banhoPOV', nome: 'pov-do-espelho', de: [8, -148, -6, Math.PI, 0.02], para: [6, -150, -14, Math.PI, 0.02], focal: 700 },
-  { t: L.olhos_dele, cena: 'banho', nome: 'rosto-reflexo', de: [46, -152, -150, -0.12, 0.0], para: [40, -151, -120, -0.12, 0.0], focal: 1000 },
-  { t: L.sai, cena: 'banho', nome: 'olhos-reflexo', de: [30, -150, -80, -0.1, 0.0], para: [26, -150, -62, -0.1, 0.0], focal: 1000 },
-  { t: L.baixei, cena: 'banho', nome: 'costas-medio', de: [58, -158, -250, 0, 0.03], para: [55, -157, -238, 0, 0.03], focal: 900 },
-  { t: L.pia, cena: 'banho', nome: 'pia-de-cima', de: [-6, -158, -100, 0, 0.95], para: [-6, -152, -96, 0, 0.98], focal: 900 },
-  { t: L.canto, cena: 'banho', nome: 'pia-canto-do-olho', de: [-6, -150, -96, 0, 0.62], para: [-6, -150, -96, 0, 0.58], focal: 900 },
-  { t: L.por_dentro, cena: 'banho', nome: 'costas-mao-no-vidro', de: [55, -158, -232, 0, 0.03], para: [53, -158, -226, 0, 0.03], focal: 900 },
-  { t: TOCS[0] - 0.08, cena: 'banho', nome: 'tocs', de: [-28, -146, -78, 0.04, -0.02], para: [-28, -146, -74, 0.04, -0.02], focal: 950 },
-  { t: L.entao, cena: 'banho', nome: 'costas-largo-2', de: [62, -160, -280, 0, 0.03], para: [56, -159, -262, 0, 0.03], focal: 900 },
-  { t: L.me_ajuda, cena: 'banho', nome: 'reflexo-pede', de: [36, -150, -130, -0.12, 0.0], para: [30, -150, -96, -0.12, 0.0], focal: 1000 },
+  { t: 0, cena: 'banho', nome: 'detalhe-celular', de: [-38, -128, -78, 0, 0.82], para: [-39, -124, -74, 0, 0.86], focal: 950 },
+  { t: 1.62, cena: 'banho', nome: 'costas-largo', de: [36, -168, -292, 0, 0.05], para: [32, -166, -270, 0, 0.05], focal: 880 },
+  { t: L.parou - 0.25, cena: 'banho', nome: 'pov-escova', de: [XR, OLHO, ZR + 10, 0, 0.06], para: [XR, OLHO, ZR + 14, 0, 0.06], focal: 820 },
+  { t: L.avo, cena: 'banho', nome: 'frente-pelo-espelho', de: [XR + 4, -148, -6, Math.PI, 0.02], para: [XR + 4, -150, -14, Math.PI, 0.02], focal: 700 },
+  { t: L.olhos_dele, cena: 'banho', nome: 'rosto-reflexo', de: [44, -152, -88, -0.1, 0.0], para: [38, -151, -80, -0.1, 0.0], focal: 1000 },
+  { t: L.sai, cena: 'banho', nome: 'olhos-reflexo', de: [36, -150, -70, -0.08, 0.0], para: [33, -150, -56, -0.08, 0.0], focal: 1000 },
+  { t: L.baixei, cena: 'banho', nome: 'costas-medio', de: [28, -170, -268, 0, 0.06], para: [27, -169, -258, 0, 0.06], focal: 860 },
+  { t: L.pia, cena: 'banho', nome: 'pov-pia', de: [XR, OLHO + 6, ZR + 10, 0, 0.98], para: [XR, OLHO + 8, ZR + 12, 0, 1.0], focal: 820 },
+  { t: L.canto, cena: 'banho', nome: 'pov-pia-canto', de: [XR, OLHO + 6, ZR + 12, 0, 0.66], para: [XR, OLHO + 6, ZR + 12, 0, 0.6], focal: 820 },
+  { t: L.por_dentro, cena: 'banho', nome: 'costas-mao-no-vidro', de: [30, -170, -262, 0, 0.06], para: [29, -170, -254, 0, 0.06], focal: 860 },
+  { t: TOCS[0] - 0.08, cena: 'banho', nome: 'detalhe-tocs', de: [-14, -146, -74, 0.04, -0.02], para: [-14, -146, -70, 0.04, -0.02], focal: 950 },
+  { t: L.entao, cena: 'banho', nome: 'reacao-frente', de: [XR + 2, -146, -8, Math.PI, -0.02], para: [XR + 2, -147, -16, Math.PI, -0.02], focal: 900 },
+  { t: L.me_ajuda, cena: 'banho', nome: 'reflexo-pede', de: [42, -150, -88, -0.1, 0.0], para: [36, -150, -80, -0.1, 0.0], focal: 1000 },
   { t: L.ontem, cena: 'chao', nome: 'flashback-chao', de: [-60, -26, -298, 0.12, -0.05], para: [-56, -26, -288, 0.12, -0.05], focal: 850 },
-  { t: L.acordei, cena: 'chao', nome: 'flashback-acorda', de: [-5, -185, -270, 0, 0.7], para: [-5, -180, -262, 0, 0.74], focal: 800 },
-  { t: L.olha, cena: 'banho', nome: 'olha-pra-mim', de: [52, -156, -205, -0.03, 0.02], para: [48, -156, -185, -0.03, 0.02], focal: 950 },
-  { t: L.fechei, cena: 'banho', nome: 'sai-de-costas', de: [75, -160, -296, -0.12, 0.03], para: [75, -160, -298, -0.12, 0.03], focal: 760 },
-  { t: L.sala, cena: 'sala', nome: 'lencol', de: [-120, -150, 40, -0.3, 0.02], para: [-126, -150, 62, -0.3, 0.02], focal: 950 },
-  { t: L.virei, cena: 'sala', nome: 'retrato', de: [115, -64, 212, 0, 0.05], para: [115, -63, 222, 0, 0.05], focal: 1000 },
-  { t: L.cortina, cena: 'sala', nome: 'cortina', de: [150, -150, 60, 0.18, 0.02], para: [156, -150, 80, 0.18, 0.02], focal: 950 },
-  { t: L.sentei, cena: 'sala', nome: 'sofa-largo', de: [-20, -168, -360, 0, 0.06], para: [-20, -166, -330, 0, 0.06], focal: 900 },
-  { t: L.frente, cena: 'sala', nome: 'empurra-tv', de: [-70, -150, -230, 0.07, 0.03], para: [-62, -146, -170, 0.07, 0.03], focal: 900 },
-  { t: L.tela, cena: 'sala', nome: 'tela-perto', de: [20, -120, 110, 0, 0.0], para: [20, -120, 140, 0, 0.0], focal: 1000 },
-  { t: L.de_pe, cena: 'sala', nome: 'ombro-tv', de: [-30, -138, -215, 0, 0.0], para: [-28, -138, -195, 0, 0.0], focal: 1900 },
-  { t: L.olhando, cena: 'sala', nome: 'olhos-tv', de: [40, -140, 170, 0, 0], para: [40, -140, 250, 0, 0], focal: 1400 },
+  { t: L.acordei, cena: 'chao', nome: 'flashback-acorda', de: [-30, -185, -270, 0, 0.7], para: [-30, -180, -262, 0, 0.74], focal: 800 },
+  { t: L.olha, cena: 'banho', nome: 'pov-olha', de: [XR, OLHO + 6, ZR + 12, 0, 0.55], para: [XR, OLHO + 6, ZR + 16, 0, 0.5], focal: 820 },
+  { t: L.fechei, cena: 'banho', nome: 'pov-olhos-fechando', de: [XR, OLHO, ZR + 10, 0, 0.08], para: [XR, OLHO, ZR + 8, 0, 0.08], focal: 820 },
+  { t: L.fechei + 0.95, cena: 'banho', nome: 'frente-sai', de: [XR + 6, -150, -6, Math.PI, 0.03], para: [XR + 6, -150, -6, Math.PI, 0.03], focal: 640 },
+  { t: L.sala, cena: 'sala', nome: 'pov-lencol', de: [-237, -160, 196, 0, -0.04], para: [-237, -160, 204, 0, -0.04], focal: 820 },
+  { t: L.virei, cena: 'sala', nome: 'pov-retrato', de: [115, -64, 212, 0, 0.05], para: [115, -63, 222, 0, 0.05], focal: 1000 },
+  { t: L.cortina, cena: 'sala', nome: 'pov-cortina', de: [232, -160, 196, 0, -0.02], para: [232, -160, 204, 0, -0.02], focal: 820 },
+  { t: L.sentei, cena: 'sala', nome: 'frente-sofa', de: [XS - 10, -132, 240, Math.PI, 0.04], para: [XS - 8, -130, 215, Math.PI, 0.04], focal: 900 },
+  { t: L.frente, cena: 'sala', nome: 'pov-joelhos', de: [XS, -126, ZS + 2, 0, 0.44], para: [XS, -126, ZS + 10, 0, 0.4], focal: 820 },
+  { t: L.tela, cena: 'sala', nome: 'tela-perto', de: [XS - 20, -120, 110, 0, 0.0], para: [XS - 20, -120, 140, 0, 0.0], focal: 1000 },
+  { t: L.de_pe, cena: 'sala', nome: 'reacao-sofa', de: [XS, -146, 92, Math.PI, 0.0], para: [XS, -146, 80, Math.PI, 0.0], focal: 1050 },
+  { t: L.de_pe + 0.9, cena: 'sala', nome: 'costas-tv', de: [-20, -160, -330, 0, 0.0], para: [-18, -158, -310, 0, 0.0], focal: 1000 },
+  { t: L.olhando, cena: 'sala', nome: 'olhos-tv', de: [XS, -140, 170, 0, 0], para: [XS, -140, 250, 0, 0], focal: 1400 },
 ];
 export const PLANOS_CURTO04 = PL.map((p) => ({ t: p.t, nome: p.nome }));
 const FIM = L.fim;
 const planoEm = (t: number) => { let i = 0; for (let k = 0; k < PL.length; k++) if (t >= PL[k].t) i = k; return { p: PL[i], fim: i + 1 < PL.length ? PL[i + 1].t : FIM }; };
 
 // ---------------- personagens no banheiro ----------------
-const ZR = -95, XR = -12;          // onde ele está (de frente para o espelho)
 const banhoAtores = (cam: Cam, t: number, plano: string) => {
   const atores: Ator3D[] = [], reflexo: Ator3D[] = [];
   let noVidro: React.ReactNode = null;
+  const pov = plano.startsWith('pov') || plano === 'detalhe-celular';
+  const deFrente = plano.startsWith('frente') || plano.startsWith('reacao');
   // --- ele (mundo real) ---
   const parouEle = L.avo + 1.2;     // ele também para de escovar, devagar, quando percebe
   let poseEle: Pz = t < parouEle ? escovando(t) : mistura(ESCOVA_PARADA, BASE, rampa(t, L.olhos_dele + 0.3, 0.6));
-  let zEle = ZR, cb = rampa(t, L.baixei + 0.15, 0.55);
+  let zEle = ZR, xEle = XR;
+  const cb = rampa(t, L.baixei + 0.15, 0.55);
   const medo = t > L.canto ? 1 : t > L.avo ? 0.4 : 0;
-  if (t >= L.fechei + 0.3) {                         // sai de costas tateando a parede
-    const u = clamp((t - L.fechei - 0.3) / (L.sala - L.fechei - 0.4));
-    zEle = ZR - 150 * sm(u);
-    poseEle = mistura(BASE, TATEANDO, rampa(t, L.fechei + 0.3, 0.4));
-    const passo = Math.sin(u * Math.PI * 7);
+  if (t >= L.fechei + 0.95) {                         // sai de costas tateando a parede
+    const u = clamp((t - L.fechei - 0.95) / (L.sala - L.fechei - 1.0));
+    zEle = ZR - 140 * sm(u); xEle = XR - 50 * sm(u);
+    poseEle = mistura(BASE, TATEANDO, rampa(t, L.fechei + 0.95, 0.3));
+    const passo = Math.sin(u * Math.PI * 6);
     poseEle = { ...poseEle, pE: [-5 + 10 * passo, 1 + 12 * Math.max(0, passo)], pD: [5 - 10 * passo, -1 - 12 * Math.max(0, -passo)] };
-  }
+  } else if (t > L.entao && t < L.ontem) poseEle = mistura(BASE, ENCOLHIDO, rampa(t, L.entao, 0.5));
   const angEle = viva(poseEle, t, medo);
-  if (plano.startsWith('pia')) { /* ponto de vista dele: ele não aparece */ }
-  else if (plano !== 'pov-do-espelho') atores.push(figura(cam, { id: 'ele', x: XR - (t >= L.fechei + 0.3 ? 38 * rampa(t, L.fechei + 0.3, 2) : 0), z: zEle, ang: angEle, costas: true, escova: t < L.olhos_dele + 0.6, cabecaBaixa: cb }));
-  else atores.push(figura(cam, { id: 'ele', x: XR, z: ZR, ang: angEle, rosto: t < L.avo + 1.6 ? 'r09-inexpressivo' : 'r07-tenso', escova: true }));
+  let rostoEle = t < L.avo + 1.6 ? 'r09-inexpressivo' : 'r07-tenso';
+  if (t > L.entao) rostoEle = 'r03-apavorado';
+  if (t > L.fechei) rostoEle = 'r07-tenso';
+  if (!pov) atores.push(figura(cam, { id: 'ele', x: xEle, z: zEle, ang: angEle, costas: !deFrente, rosto: rostoEle, escova: t < L.olhos_dele + 0.6, cabecaBaixa: deFrente ? 0 : cb }));
 
   // --- o reflexo (mundo espelhado, z positivo) ---
-  // até "parou de escovar" copia; depois para com a escova na boca e fica encarando
   let zRef = -ZR, rosto = 'r09-inexpressivo';
   let poseRef: Pz = t < L.parou + 0.15 ? escovando(t) : ESCOVA_PARADA;
   if (t > L.olhos_dele + 0.4) poseRef = mistura(ESCOVA_PARADA, BASE, rampa(t, L.olhos_dele + 0.4, 0.9));
   if (t > L.sai + 0.35) rosto = 'r11-sinistro';
   let semBraco: 'bE' | 'bD' | undefined, bracoAte: V3[] | undefined;
-  // mão no vidro por dentro: aproxima do vidro e encosta a mão esquerda
-  const palma = P(XR - 26, -150, 0.5);
+  const palma = P(XREF - 26, -150, 0.5);
   const aproxima = rampa(t, L.mao - 0.4, 1.0);
   if (t > L.mao - 0.4) {
     zRef = -ZR - (-ZR - 38) * aproxima;
@@ -171,20 +181,18 @@ const banhoAtores = (cam: Cam, t: number, plano: string) => {
     const marca = t > L.mao + 0.35 ? 1 : 0;
     noVidro = <MaoVidro cam={cam} x={palma.x} y={palma.y} op={marca * (t > TOCS[0] - 0.3 && t < TOCS[2] + 0.25 ? 0.35 + 0.65 * clamp(fase * 1.5) : 1)} embacado={0.6 + 0.4 * Math.sin(t * 2)} />;
   }
-  if (t > L.entao + 0.6) { rosto = 'r08-triste'; }
-  if (t > L.me_ajuda) {                                    // as duas mãos no vidro, implorando
-    bracoAte = [P(palma.x, palma.y, palma.z), P(XR + 2, -152, 0.5)];
-    semBraco = undefined;
-    noVidro = <>{noVidro}<MaoVidro cam={cam} x={XR + 2} y={-152} op={1} /></>;
+  if (t > L.entao + 0.6) rosto = 'r08-triste';
+  if (t > L.me_ajuda) {
+    bracoAte = [P(palma.x, palma.y, palma.z), P(XREF + 4, -152, 0.5)];
+    noVidro = <>{noVidro}<MaoVidro cam={cam} x={XREF + 4} y={-152} op={1} /></>;
   }
   if (t > L.eu_sou) rosto = 'r02-abatido';
   if (t > L.olha) { zRef = 38 - 18 * rampa(t, L.olha, 1.0); rosto = 'r08-triste'; }
-  // flash de 3 quadros: o rosto de verdade
-  if (t > L.so_uma + 0.38 && t < L.so_uma + 0.48) rosto = 'r04-sombrio';
-  if (t > L.fechei + 0.3) rosto = 'r09-inexpressivo';     // ele sai; o reflexo NÃO vai junto
-  const poseR = bracoAte && bracoAte.length === 2 ? { ...poseRef, bE: [-17, 6] as [number, number], bD: [17, -6] as [number, number], frente: undefined } : poseRef;
-  const angRef = viva(poseR, t + 0.35, 0);
-  reflexo.push(figura(cam, { id: 'ref', x: XR, z: zRef, ang: angRef, rosto, escova: t < L.olhos_dele + 1.3, semBraco: bracoAte && bracoAte.length === 2 ? undefined : semBraco, bracoAte }));
+  if (t > L.so_uma + 0.38 && t < L.so_uma + 0.48) rosto = 'r04-sombrio';   // flash de 3 quadros
+  if (t > L.fechei + 0.95) rosto = 'r09-inexpressivo';                    // ele sai; o reflexo fica
+  const duas = bracoAte && bracoAte.length === 2;
+  const poseR = duas ? { ...poseRef, bE: [-17, 6] as [number, number], bD: [17, -6] as [number, number], frente: undefined } : poseRef;
+  reflexo.push(figura(cam, { id: 'ref', x: XREF, z: zRef, ang: viva(poseR, t + 0.35, 0), rosto, escova: t < L.olhos_dele + 1.3, semBraco: duas ? undefined : semBraco, bracoAte }));
   return { atores, reflexo, noVidro };
 };
 
@@ -197,27 +205,89 @@ const chaoAtores = (cam: Cam, t: number) => {
 };
 
 // ---------------- sala ----------------
-const ZS = 0, XS = 40;   // ele sentado no sofá (centro)
 const salaAtores = (cam: Cam, t: number, plano: string) => {
   const atores: Ator3D[] = [], refl: Ator3D[] = [];
-  if (plano === 'lencol') {
-    const k = rampa(t, L.cobri + 0.1, 0.4) * (1 - rampa(t, L.cobri + 1.1, 0.4));
-    atores.push(figura(cam, { id: 'lencol', x: -190, z: 228, ang: viva(mistura(BASE, BRACOS_ALTO, k), t, 0.6), costas: true }));
-  } else if (plano === 'cortina') {
-    const k = rampa(t, L.cortina + 0.1, 0.3) * (1 - rampa(t, L.cortina + 1.0, 0.4));
-    atores.push(figura(cam, { id: 'cortina', x: 232, z: 240, ang: viva(mistura(BASE, BRACOS_ALTO, k * 0.8), t, 0.6), costas: true }));
-  } else if (plano !== 'retrato') {
-    // sentado: corpo afundado no sofá; o encosto esconde o resto
-    const desce = plano === 'sofa-largo' ? rampa(t, L.sentei + 0.05, 0.45) : 1;
+  const pov = plano.startsWith('pov');
+  const deFrente = plano.startsWith('frente') || plano.startsWith('reacao');
+  const desce = plano === 'frente-sofa' ? rampa(t, L.sentei + 0.1, 0.5) : 1;
+  const medo = t > L.de_pe ? 1 : 0.35;
+  if (!pov && plano !== 'pov-retrato') {
     const y0 = -54 + 74 * desce;
-    atores.push(figura(cam, { id: 'sentado', x: XS, z: ZS - 8, y0, ang: viva({ ...BASE, bE: [-28, 40], bD: [28, -40] }, t, t > L.de_pe ? 1 : 0.3), costas: true, corteY: -44 }));
-    // reflexo na tela preta: sentado igual... até ficar de pé
-    const levanta = rampa(t, L.de_pe + 0.35, 0.8);
-    const zr = 2 * 291.5 - (ZS + 40 * levanta);
-    const rosto = t > L.de_pe + 0.2 ? 'r04-sombrio' : 'r07-tenso';
-    refl.push(figura(cam, { id: 'tv', x: XS, z: zr, y0: 20 * (1 - levanta), ang: viva(BASE, t + 0.3, 0), rosto, corteY: levanta > 0.98 ? undefined : -44 + 44 * levanta }));
+    const rosto = t > L.de_pe ? 'r03-apavorado' : 'r07-tenso';
+    atores.push(figura(cam, { id: 'sentado', x: XS, z: ZS - 8, y0, ang: viva({ ...BASE, bE: [-28, 40], bD: [28, -40] }, t, medo), costas: !deFrente, rosto, corteY: -44 }));
+    if (deFrente && desce > 0.9) {   // coxas e canelas aparecendo na frente do assento
+      for (const dx of [-9, 9]) {
+        const a = proj(cam, P(XS + dx, -46, ZS - 4)), b = proj(cam, P(XS + dx * 1.3, -46, ZS + 40)), c = proj(cam, P(XS + dx * 1.3, -2, ZS + 46));
+        const w = 0.065 * 150 * (H / 1080) * ((175 * b.s) / (345 * (H / 1080)));
+        atores.push({ prof: b.prof - 2, el: <path d={`M${a.x} ${a.y} L${b.x} ${b.y} L${c.x} ${c.y} l${dx > 0 ? 14 : -14} 0`} stroke="#000" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" /> });
+      }
+    }
   }
+  // reflexo na tela preta: sentado igual... até ficar de pé
+  const levanta = rampa(t, L.de_pe + 0.35, 0.8);
+  const zr = 2 * 291.5 - (ZS + 40 * levanta);
+  const rostoR = t > L.de_pe + 0.2 ? 'r04-sombrio' : 'r07-tenso';
+  refl.push(figura(cam, { id: 'tv', x: XS, z: zr, y0: 20 * (1 - levanta), ang: viva(BASE, t + 0.3, 0), rosto: rostoR, corteY: levanta > 0.98 ? undefined : -44 + 44 * levanta }));
   return { atores, refl };
+};
+
+// ---------------- primeira pessoa: braços dele entrando no quadro ----------------
+type Pt2 = [number, number];
+const BracoPOV: React.FC<{ de: Pt2; cot?: Pt2; ate: Pt2; w?: number }> = ({ de, cot, ate, w = 70 }) => (
+  <g>
+    <path d={`M${de[0]} ${de[1]} ${cot ? `L${cot[0]} ${cot[1]}` : ''} L${ate[0]} ${ate[1]}`} stroke="#000" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <circle cx={ate[0]} cy={ate[1]} r={w * 0.62} fill="#000" />
+  </g>
+);
+const tela = (cam: Cam, p: V3): Pt2 => { const q = proj(cam, p); return [q.x, q.y]; };
+
+const povOverlay = (cam: Cam, t: number, plano: string): React.ReactNode => {
+  const tr = (k: number) => Math.sin(t * 47 + k) * 4 * (t > L.canto ? 1 : 0.3);
+  switch (plano) {
+    case 'pov-escova': {   // escovando: o antebraço sobe pelo canto de baixo
+      const o = Math.sin(t * 26) * 24, para = t > L.parou + 0.6 ? 0 : 1;
+      const mao: Pt2 = [W * 0.6 + o * para, H * 0.95];
+      return <g><BracoPOV de={[W * 1.05, H * 1.12]} ate={mao} w={88} />
+        <path d={`M${mao[0]} ${mao[1]} L${mao[0] - 150} ${mao[1] + 40}`} stroke="#d8e6f2" strokeWidth={26} strokeLinecap="round" />
+        <rect x={mao[0] - 178} y={mao[1] + 22} width={40} height={24} fill="#4aa3d8" transform={`rotate(14 ${mao[0] - 158} ${mao[1] + 34})`} /></g>;
+    }
+    case 'pov-pia': case 'pov-pia-canto': case 'pov-olha': {   // as duas mãos agarrando a borda do tampo
+      const e = tela(cam, P(XR - 26, -86, -57)), d = tela(cam, P(XR + 26, -86, -57));
+      return <g><BracoPOV de={[-60, H * 1.08]} cot={[W * 0.12, H * 0.92]} ate={[e[0] + tr(1), e[1] + tr(2)]} w={78} /><BracoPOV de={[W + 60, H * 1.08]} cot={[W * 0.88, H * 0.92]} ate={[d[0] + tr(3), d[1] + tr(4)]} w={78} /></g>;
+    }
+    case 'pov-olhos-fechando': {   // pálpebras fechando
+      const k = rampa(t, L.fechei + 0.15, 0.55);
+      return <g style={{ filter: 'blur(14px)' }}><rect x={-50} y={-50} width={W + 100} height={50 + (H / 2 + 40) * k} fill="#000" /><rect x={-50} y={H - (H / 2 + 40) * k} width={W + 100} height={H} fill="#000" /></g>;
+    }
+    case 'pov-lencol': {   // segura o lençol pelas pontas de cima e solta
+      const k = rampa(t, L.cobri + 0.05, 0.3) * (1 - rampa(t, L.cobri + 1.2, 0.4));
+      const e = tela(cam, P(-301, -209, 290)), d = tela(cam, P(-171, -209, 290));
+      const baixo = (1 - k) * 600;
+      return k > 0.01 ? <g><BracoPOV de={[-40, H * 1.1]} cot={[W * 0.08, H * 0.6 + baixo]} ate={[e[0], e[1] + baixo]} w={74} /><BracoPOV de={[W + 40, H * 1.1]} cot={[W * 0.92, H * 0.6 + baixo]} ate={[d[0], d[1] + baixo]} w={74} /></g> : null;
+    }
+    case 'pov-retrato': {   // a mão dele vira o porta-retrato
+      const k = rampa(t, L.virei + 0.05, 0.3) * (1 - rampa(t, L.virei + 0.75, 0.35));
+      const alvo = tela(cam, P(115, -48 - 24 * Math.cos(rampa(t, L.virei + 0.35, 0.22) * Math.PI / 2), 270));
+      return k > 0.01 ? <BracoPOV de={[W * 1.1, H * 1.05]} cot={[W * 0.85, H * 0.75 + (1 - k) * 500]} ate={[alvo[0] + 30, alvo[1] + (1 - k) * 700]} w={90} /> : null;
+    }
+    case 'pov-cortina': {   // puxa as duas cortinas para o meio
+      const c = rampa(t, L.cortina + 0.35, 0.7), larg = 32 + 34 * c;
+      const k = rampa(t, L.cortina + 0.1, 0.25) * (1 - rampa(t, L.cortina + 1.25, 0.35));
+      const e = tela(cam, P(165 - 14 + larg, -160, 296.7)), d = tela(cam, P(295 + 14 - larg, -160, 296.7));
+      const b = (1 - k) * 700;
+      return k > 0.01 ? <g><BracoPOV de={[-40, H * 1.1]} cot={[W * 0.15, H * 0.72 + b]} ate={[e[0] - 10, e[1] + b]} w={74} /><BracoPOV de={[W + 40, H * 1.1]} cot={[W * 0.85, H * 0.72 + b]} ate={[d[0] + 10, d[1] + b]} w={74} /></g> : null;
+    }
+    case 'pov-joelhos': {   // sentado: joelhos e mãos em cima deles
+      const e = tela(cam, P(XS - 13, -50, ZS + 42)), d = tela(cam, P(XS + 13, -50, ZS + 42));
+      const r = Math.sin(t * 2.4) * 6;
+      return <g>
+        <path d={`M${-80} ${H + 60} L${e[0]} ${e[1] + r}`} stroke="#000" strokeWidth={120} strokeLinecap="round" />
+        <path d={`M${W + 80} ${H + 60} L${d[0]} ${d[1] + r}`} stroke="#000" strokeWidth={120} strokeLinecap="round" />
+        <BracoPOV de={[-60, H * 0.86]} ate={[e[0] + 10, e[1] + 40 + r]} w={64} /><BracoPOV de={[W + 60, H * 0.86]} ate={[d[0] - 10, d[1] + 40 + r]} w={64} />
+      </g>;
+    }
+  }
+  return null;
 };
 
 const FotoDele: React.FC<{ cam: Cam }> = ({ cam }) => {
@@ -247,11 +317,11 @@ export const Curto04: React.FC = () => {
 
   let cena: React.ReactNode;
   let filtro = '';
-  if (p.cena === 'banho' || p.cena === 'banhoPOV') {
+  if (p.cena === 'banho') {
     const { atores, reflexo, noVidro } = banhoAtores(cam, t, p.nome);
     const luz = 1 - 0.45 * pulsos(t, TOCS, 0.12) - (t > L.olha && t < L.fechei ? 0.15 : 0);
     cena = <Banheiro cam={cam} t={t} luz={luz} atores={atores} reflexo={reflexo} noVidro={noVidro} tremorVidro={pulsos(t, TOCS, 0.3)} vidroBranco={pulsos(t, TOCS, 0.18)} />;
-    if (p.cena === 'banhoPOV') filtro = 'saturate(0.7) hue-rotate(-8deg)';
+    if (p.nome.startsWith('frente') || p.nome.startsWith('reacao')) filtro = 'saturate(0.75) hue-rotate(-8deg)';
   } else if (p.cena === 'chao') {
     const { atores, reflexo } = chaoAtores(cam, t);
     const pisca = Math.sin(t * 17) > 0.75 ? 0.55 : 1;
@@ -274,6 +344,7 @@ export const Curto04: React.FC = () => {
       {!preto && (
         <AbsoluteFill style={{ opacity: abre, filter: `${filtro}${aberracao > 0.05 ? ` drop-shadow(${6 * aberracao}px 0 0 rgba(255,30,40,0.55)) drop-shadow(${-6 * aberracao}px 0 0 rgba(40,220,255,0.45))` : ''}` || undefined }}>
           {cena}
+          <svg width={W} height={H} style={{ position: 'absolute' }}>{povOverlay(cam, t, p.nome)}</svg>
           <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 40%, rgba(2,3,6,0.8) 100%)' }} />
           <Grao />
           {flash > 0 && <AbsoluteFill style={{ background: '#fff', opacity: 0.7 * flash }} />}

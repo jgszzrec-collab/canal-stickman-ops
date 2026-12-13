@@ -156,6 +156,9 @@ por(drone(L["olhando"] - L["frente"], 38, 55), L["frente"], -14)
 por(riser(1.5), L["impacto"] - 1.55, -17, 0.0)
 imp, pre = impacto(); por(imp, L["impacto"] - pre, -2, 0.0)
 
+# efeitos um pouco mais baixos em relação à voz (pedido do joao após a v1)
+mix *= 10 ** (-3.5 / 20)
+
 # voz no centro, com o respiro dos tocs aberto; falas do espelho ganham reverberação de vidro
 v = np.concatenate([voz[: int(CORTE * SR)], np.zeros(int(G * SR)), voz[int(CORTE * SR):]])
 v = v / (np.abs(v).max() + 1e-9)

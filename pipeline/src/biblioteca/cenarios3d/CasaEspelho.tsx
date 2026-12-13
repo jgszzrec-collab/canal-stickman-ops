@@ -49,6 +49,19 @@ const Render: React.FC<{ cam: Cam; m: Mundo; atores: Ator3D[]; prefixo: string }
   return <g>{m.fundo.map((q, i) => pg(q.pts, q.fill, q.extra, `${prefixo}f${i}`))}{itens.map((o, i) => <g key={`${prefixo}o${i}`}>{o.el}</g>)}</g>;
 };
 
+// disco num plano vertical z = zc (relógio de parede, etc.)
+const discoV = (cx: number, cy: number, zc: number, r: number, n = 24): V3[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return P(cx + Math.cos(a) * r, cy + Math.sin(a) * r, zc); });
+const ponteiro = (cx: number, cy: number, zc: number, ang: number, len: number, w: number): V3[] => {
+  const dx = Math.sin(ang), dy = -Math.cos(ang), nx = -dy * w, ny = dx * w;
+  return [P(cx + nx, cy + ny, zc), P(cx + dx * len + nx, cy + dy * len + ny, zc), P(cx + dx * len - nx, cy + dy * len - ny, zc), P(cx - nx, cy - ny, zc)];
+};
+// rótulo de texto preso num ponto do mundo
+export const Texto3D: React.FC<{ cam: Cam; p: V3; tam: number; cor: string; texto: string; op?: number; peso?: number }> = ({ cam, p, tam, cor, texto, op = 1, peso = 700 }) => {
+  const q = proj(cam, p);
+  if (q.prof < 6) return null;
+  return <text x={q.x} y={q.y} fontSize={tam * q.s} fill={cor} opacity={op} fontFamily="Inter, Arial, sans-serif" fontWeight={peso} textAnchor="middle" dominantBaseline="middle">{texto}</text>;
+};
+
 const azulejos = (x0: number, x1: number, y0: number, y1: number, z: number | null, xFixo: number | null, passo: number, cor: string, op: number, zz?: [number, number]): Quad[] => {
   const q: Quad[] = [];
   if (z !== null) {
@@ -102,6 +115,22 @@ const mundoBanheiro = (luz: number, fundoLiso = false): Mundo => {
     { min: P(-54, -192, -2.5), max: P(-48, -98, 0), cor: [36 * k, 34 * k, 32 * k], sombra: false },
     { min: P(48, -192, -2.5), max: P(54, -98, 0), cor: [36 * k, 34 * k, 32 * k], sombra: false },
     { min: P(-42, -214, -9), max: P(42, -206, 0), cor: [210, 220, 196], sombra: false },              // luminária
+    // vaso sanitário à direita da pia
+    { min: P(86, -82, -20), max: P(124, -40, 0), cor: [168 * k, 170 * k, 164 * k] },                  // caixa acoplada
+    { min: P(84, -84, -22), max: P(126, -80, 0), cor: [182 * k, 184 * k, 178 * k], sombra: false },
+    { min: P(90, -38, -62), max: P(120, 0, -20), cor: [160 * k, 162 * k, 156 * k] },                  // bacia
+    { min: P(88, -42, -66), max: P(122, -38, -18), cor: [176 * k, 178 * k, 172 * k], sombra: false },  // tampa
+    // prateleira com frascos acima do vaso
+    { min: P(80, -168, -14), max: P(132, -165, 0), cor: [60 * k, 48 * k, 40 * k], sombra: false },
+    { min: P(84, -186, -10), max: P(92, -168, -3), cor: [60 * k, 120 * k, 110 * k], sombra: false },
+    { min: P(96, -180, -10), max: P(103, -168, -4), cor: [190 * k, 170 * k, 120 * k], sombra: false },
+    { min: P(108, -190, -9), max: P(114, -168, -4), cor: [150 * k, 60 * k, 70 * k], sombra: false },
+    { min: P(118, -176, -10), max: P(128, -168, -2), cor: [200 * k, 200 * k, 205 * k], sombra: false },
+    // saboneteira e frasco no tampo
+    { min: P(-62, -100, -16), max: P(-52, -86, -6), cor: [220 * k, 210 * k, 190 * k], sombra: false },
+    { min: P(-60, -106, -14), max: P(-54, -100, -8), cor: [60 * k, 60 * k, 64 * k], sombra: false },
+    // varão da cortina do box (esquerda)
+    { min: P(-140, -212, -146), max: P(-78, -209, -143), cor: [150, 150, 150], sombra: false },
   ];
   const detalhes: Quad[] = [
     // cuba (elipse escura no tampo) e ralo
@@ -114,10 +143,43 @@ const mundoBanheiro = (luz: number, fundoLiso = false): Mundo => {
     { pts: [P(8, -50, -54.4), P(12, -50, -54.4), P(12, -34, -54.4), P(8, -34, -54.4)], fill: '#a59a84' },
     // escovas no copo
     { pts: [P(45, -116, -25), P(46.5, -116, -25), P(46.5, -100, -25), P(45, -100, -25)], fill: '#d84a4a' },
+    // tapete na frente da pia
+    { pts: [P(-50, -0.4, -120), P(40, -0.4, -120), P(40, -0.4, -66), P(-50, -0.4, -66)], fill: c(52, 70, 86) },
+    { pts: [P(-46, -0.5, -116), P(36, -0.5, -116), P(36, -0.5, -112), P(-46, -0.5, -112)], fill: c(80, 100, 118) },
     // toalha no aro (parede direita)
     { pts: [P(xD - 1, -150, -150), P(xD - 1, -150, -110), P(xD - 6, -70, -108), P(xD - 6, -70, -152)], fill: c(110, 40, 44) },
   ];
+  // cortina do box: pregas alternando claro/escuro, um pouco aberta na frente
+  for (let i = 0; i < 14; i++) {
+    const z0 = -146 + i * 10, z1 = z0 + 10, x0 = -80 + (i % 2 ? 4 : -4), x1 = -80 + (i % 2 ? -4 : 4);
+    const tom = i % 2 ? 0.72 : 0.92;
+    detalhes.push({ pts: [P(x0, -208, z0), P(x1, -208, z1), P(x1, -14, z1), P(x0, -14, z0)], fill: rgb([150 * k * tom, 168 * k * tom, 160 * k * tom]) });
+  }
+  // piso de ladrilho, saída de ar no teto, interruptor ao lado da porta, mofo no canto
+  for (let x = xE; x <= xD; x += 30) fundo.push({ pts: [P(x, -0.1, zFrente), P(x + 0.8, -0.1, zFrente), P(x + 0.8, -0.1, zFundo), P(x, -0.1, zFundo)], fill: '#000', extra: { opacity: 0.35 } });
+  for (let z = zFrente; z <= zFundo; z += 30) fundo.push({ pts: [P(xE, -0.1, z), P(xD, -0.1, z), P(xD, -0.1, z + 0.8), P(xE, -0.1, z + 0.8)], fill: '#000', extra: { opacity: 0.35 } });
+  fundo.push({ pts: [P(-25, teto + 0.3, -170), P(25, teto + 0.3, -170), P(25, teto + 0.3, -140), P(-25, teto + 0.3, -140)], fill: '#0c0e0e' });
+  for (let i = 0; i < 5; i++) fundo.push({ pts: [P(-22, teto + 0.4, -167 + i * 6), P(22, teto + 0.4, -167 + i * 6), P(22, teto + 0.4, -165 + i * 6), P(-22, teto + 0.4, -165 + i * 6)], fill: '#2a302f' });
+  fundo.push({ pts: [P(16, -128, zFrente + 0.5), P(8, -128, zFrente + 0.5), P(8, -116, zFrente + 0.5), P(16, -116, zFrente + 0.5)], fill: c(150, 150, 140) });
+  fundo.push({ pts: [P(xD - 0.4, teto, -40), P(xD - 0.4, teto, 0), P(xD - 0.4, teto + 70, 0), P(xD - 0.4, teto + 30, -20)], fill: '#0b0f0c', extra: { opacity: 0.5 } });
+  fundo.push({ pts: [P(-60, -98.4, -0.4), P(60, -98.4, -0.4), P(54, -88, -0.4), P(-54, -88, -0.4)], fill: '#1d2422', extra: { opacity: 0.4 } });
   return { fundo, caixas, detalhes };
+};
+
+// celular aceso no tampo da pia, marcando a hora
+export const Celular: React.FC<{ cam: Cam; t: number; hora?: string }> = ({ cam, t, hora = '00:05' }) => {
+  const y = -86.6, x0 = -50, x1 = -38, z0 = -44, z1 = -22;
+  const pts = (a: number, b: number, c: number, d: number) => poli(cam, [P(a, y, c), P(b, y, c), P(b, y, d), P(a, y, d)]);
+  const corpo = pts(x0, x1, z0, z1), tela = pts(x0 + 0.8, x1 - 0.8, z0 + 1.2, z1 - 1.2);
+  const brilho = 0.85 + 0.15 * Math.sin(t * 3);
+  return (
+    <g>
+      {corpo && <polygon points={corpo} fill="#0b0b0d" />}
+      {tela && <polygon points={tela} fill="#3d5f8f" opacity={brilho} />}
+      {tela && <polygon points={tela} fill="url(#bTelaCel)" opacity={0.8} />}
+      <Texto3D cam={cam} p={P((x0 + x1) / 2, y - 0.1, (z0 + z1) / 2 + 3)} tam={3.6} cor="#f4f7ff" texto={hora} op={brilho} peso={300} />
+    </g>
+  );
 };
 
 export type BanheiroProps = {
@@ -128,9 +190,10 @@ export type BanheiroProps = {
   tremorVidro?: number;
   vidroBranco?: number;        // flash do vidro nas batidas
   semEspelho?: boolean;
+  celular?: boolean;
 };
 
-export const Banheiro: React.FC<BanheiroProps> = ({ cam, t, luz = 1, atores = [], reflexo = [], noVidro, tremorVidro = 0, vidroBranco = 0 }) => {
+export const Banheiro: React.FC<BanheiroProps> = ({ cam, t, luz = 1, atores = [], reflexo = [], noVidro, tremorVidro = 0, vidroBranco = 0, celular = true }) => {
   const falha = (Math.sin(t * 1.3) > 0.992 ? 0.55 : 1) * (0.96 + 0.04 * Math.sin(t * 50));
   const k = luz * falha;
   const m = mundoBanheiro(k);
@@ -150,6 +213,7 @@ export const Banheiro: React.FC<BanheiroProps> = ({ cam, t, luz = 1, atores = []
         <radialGradient id="bPoca" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#e9f5d6" stopOpacity={0.16 * k} /><stop offset="1" stopColor="#e9f5d6" stopOpacity="0" /></radialGradient>
         <linearGradient id="bOcl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity="0.6" /><stop offset="1" stopColor="#000" stopOpacity="0" /></linearGradient>
         <linearGradient id="bVidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#bfe0d8" stopOpacity="0.10" /><stop offset="0.42" stopColor="#bfe0d8" stopOpacity="0.02" /><stop offset="0.47" stopColor="#e8fff8" stopOpacity="0.09" /><stop offset="0.53" stopColor="#bfe0d8" stopOpacity="0.01" /><stop offset="1" stopColor="#0a1412" stopOpacity="0.25" /></linearGradient>
+        <radialGradient id="bTelaCel" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stopColor="#9cc3ff" stopOpacity="0.6" /><stop offset="1" stopColor="#1b2a44" stopOpacity="0" /></radialGradient>
         <radialGradient id="bLum" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#efffe0" stopOpacity="0.5" /><stop offset="1" stopColor="#efffe0" stopOpacity="0" /></radialGradient>
         {dv && <clipPath id="bClipEsp"><polygon points={dv} /></clipPath>}
         <filter id="bRebo" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" /><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 -0.35" /></filter>
@@ -168,7 +232,7 @@ export const Banheiro: React.FC<BanheiroProps> = ({ cam, t, luz = 1, atores = []
           {vidroBranco > 0 && <polygon points={dv} fill="#dff5ee" opacity={0.18 * vidroBranco} />}
         </g>
       )}
-      <Render cam={cam} m={{ ...m, fundo: [] }} atores={atores} prefixo="br" />
+      <Render cam={cam} m={{ ...m, fundo: [] }} atores={celular ? [...atores, { prof: proj(cam, P(-44, -86, -58)).prof - 0.5, el: <Celular cam={cam} t={t} /> }] : atores} prefixo="br" />
       {lum.prof > 10 && <ellipse cx={lum.x} cy={lum.y} rx={70 * lum.s} ry={30 * lum.s} fill="url(#bLum)" opacity={k} />}
       <rect width={cam.W} height={cam.H} filter="url(#bRebo)" opacity={0.06} style={{ mixBlendMode: 'overlay' }} />
     </svg>
@@ -240,6 +304,45 @@ const mundoSala = (k: number, cortina: number, lencol: number, retrato: number):
   } else {
     caixas.push({ min: P(103, -51, 262), max: P(127, -48, 288), cor: [42, 33, 27], sombra: false });
   }
+  // mesa de centro com caneca e controle
+  caixas.push({ min: P(-60, -40, 110), max: P(60, -36, 175), cor: [58 * k, 44 * k, 36 * k] });
+  for (const [x, z] of [[-55, 115], [55, 115], [-55, 170], [55, 170]]) caixas.push({ min: P(x - 2, -36, z - 2), max: P(x + 2, 0, z + 2), cor: [40 * k, 30 * k, 26 * k] });
+  caixas.push({ min: P(-30, -50, 130), max: P(-20, -40, 140), cor: [150 * k, 60 * k, 52 * k], sombra: false });
+  caixas.push({ min: P(10, -42, 140), max: P(34, -40, 147), cor: [20, 20, 22], sombra: false });
+  // almofadas no sofá
+  caixas.push({ min: P(-112, -78, -44), max: P(-72, -44, -34), cor: [90 * k, 70 * k, 60 * k], sombra: false });
+  caixas.push({ min: P(78, -76, -44), max: P(114, -44, -34), cor: [60 * k, 70 * k, 84 * k], sombra: false });
+  // estante na parede esquerda com livros
+  caixas.push({ min: P(-330, -200, -60), max: P(-298, 0, 60), cor: [52 * k, 40 * k, 32 * k] });
+  for (let prat = 0; prat < 4; prat++) for (let i = 0; i < 7; i++) {
+    const zz = -52 + i * 15 + (prat % 2) * 5, hh = 26 + 8 * semente(prat * 11 + i);
+    const cores: RGB[] = [[120, 40, 40], [40, 70, 100], [150, 130, 80], [60, 90, 60], [90, 70, 110]];
+    const cc = cores[(prat * 3 + i) % 5];
+    caixas.push({ min: P(-297.5, -(prat * 48 + 8) - hh, zz), max: P(-292, -(prat * 48 + 8), zz + 11), cor: [cc[0] * k, cc[1] * k, cc[2] * k], sombra: false });
+  }
+  // planta no canto direito
+  caixas.push({ min: P(292, -40, 250), max: P(318, 0, 276), cor: [96 * k, 60 * k, 44 * k] });
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2, r = 22 + 10 * semente(i);
+    det.push({ pts: [P(305, -40, 263), P(305 + Math.cos(a) * r, -95 - 30 * semente(i + 5), 263 + Math.sin(a) * r * 0.5), P(305 + Math.cos(a + 0.3) * r * 0.8, -70 - 20 * semente(i + 9), 263 + Math.sin(a + 0.3) * r * 0.4)], fill: rgb([34 * k, 70 * k, 40 * k]) });
+  }
+  // relógio de parede acima da TV marcando meia-noite e pouco
+  fundo.push({ pts: discoV(0, -222, zF - 0.4, 15), fill: '#1b1a1c' });
+  fundo.push({ pts: discoV(0, -222, zF - 0.5, 13), fill: c(186, 180, 166) });
+  fundo.push({ pts: ponteiro(0, -222, zF - 0.6, 0.02, 9, 0.9), fill: '#111' });
+  fundo.push({ pts: ponteiro(0, -222, zF - 0.6, (5 / 60) * Math.PI * 2, 12, 0.6), fill: '#111' });
+  // quadros nas paredes
+  fundo.push({ pts: [P(-150, -205, zF - 0.4), P(-110, -205, zF - 0.4), P(-110, -150, zF - 0.4), P(-150, -150, zF - 0.4)], fill: '#16110e' });
+  fundo.push({ pts: [P(-146, -201, zF - 0.5), P(-114, -201, zF - 0.5), P(-114, -154, zF - 0.5), P(-146, -154, zF - 0.5)], fill: c(70, 84, 96) });
+  fundo.push({ pts: [P(-146, -175, zF - 0.6), P(-114, -168, zF - 0.6), P(-114, -154, zF - 0.6), P(-146, -154, zF - 0.6)], fill: c(44, 60, 50) });
+  fundo.push({ pts: [P(xE + 0.4, -215, 120), P(xE + 0.4, -215, 200), P(xE + 0.4, -160, 200), P(xE + 0.4, -160, 120)], fill: '#16110e' });
+  fundo.push({ pts: [P(xE + 0.5, -211, 124), P(xE + 0.5, -211, 196), P(xE + 0.5, -164, 196), P(xE + 0.5, -164, 124)], fill: c(120, 96, 70) });
+  // porta do corredor e interruptor na parede da frente; luminária do teto apagada; rodapés
+  fundo.push({ pts: [P(220, -215, zFrente + 0.4), P(130, -215, zFrente + 0.4), P(130, 0, zFrente + 0.4), P(220, 0, zFrente + 0.4)], fill: c(56, 44, 38) });
+  fundo.push({ pts: [P(142, -108, zFrente + 0.6), P(134, -108, zFrente + 0.6), P(134, -102, zFrente + 0.6), P(142, -102, zFrente + 0.6)], fill: '#a58e64' });
+  fundo.push({ pts: [P(112, -130, zFrente + 0.5), P(104, -130, zFrente + 0.5), P(104, -118, zFrente + 0.5), P(112, -118, zFrente + 0.5)], fill: c(150, 146, 136) });
+  fundo.push({ pts: discoChao({} as Cam, 0, -40, 26, 26, teto + 0.5), fill: '#1a1a1e' });
+  fundo.push({ pts: [P(xE, -10, zFundo - 0.2), P(xD, -10, zFundo - 0.2), P(xD, 0, zFundo - 0.2), P(xE, 0, zFundo - 0.2)], fill: '#120f0e' });
   return { fundo, caixas, detalhes: det };
 };
 
@@ -279,8 +382,7 @@ export const Sala: React.FC<SalaProps> = ({ cam, t, cortina = 0, lencol = 0, ret
       <rect width={cam.W} height={cam.H} fill="#040405" />
       <Render cam={cam} m={{ ...m, caixas: [], detalhes: [] }} atores={[]} prefixo="sf" />
       {lamp.prof > 10 && <circle cx={lamp.x} cy={lamp.y} r={160 * lamp.s} fill="url(#sLamp)" />}
-      <Render cam={cam} m={{ ...m, fundo: [] }} atores={atores} prefixo="sr" />
-      {dv && (
+      <Render cam={cam} m={{ ...m, fundo: [] }} atores={dv ? [...atores, { prof: proj(cam, P(0, -120, telaZ)).prof - 1, el: (
         <g clipPath="url(#sClipTela)">
           <rect width={cam.W} height={cam.H} fill="#030304" />
           <g filter="url(#sReflexoTV)" opacity={brilhoTela}>
@@ -289,7 +391,7 @@ export const Sala: React.FC<SalaProps> = ({ cam, t, cortina = 0, lencol = 0, ret
           </g>
           <polygon points={dv} fill="url(#sTelaBrilho)" />
         </g>
-      )}
+      ) }] : atores} prefixo="sr" />
       {led.prof > 10 && <g><circle cx={led.x} cy={led.y} r={0.9 * led.s} fill="#ff2a3a" /><circle cx={led.x} cy={led.y} r={4 * led.s} fill="#ff2a3a" opacity={0.15} /></g>}
       {retrato < 0.5 && fotoRetrato}
       {lamp.prof > 10 && (() => { const a = proj(cam, P(-310, -172, 200)), b = proj(cam, P(-274, -172, 200)), c2 = proj(cam, P(-282, -146, 200)), d = proj(cam, P(-302, -146, 200)); return <polygon points={`${a.x},${a.y} ${b.x},${b.y} ${c2.x},${c2.y} ${d.x},${d.y}`} fill="#d9a35e" opacity={0.9} />; })()}
