@@ -12,8 +12,9 @@ import { Cam, V3, poli, proj, caixa, rgb, discoChao, semente } from './motor3d';
 const P = (x: number, y: number, z: number): V3 => ({ x, y, z });
 type RGB = [number, number, number];
 export type Ator3D = { prof: number; el: React.ReactNode };
-type Quad = { pts: V3[]; fill: string; extra?: Record<string, unknown> };
-type Caixa = { min: V3; max: V3; cor: RGB; sombra?: boolean };
+// sobre: id da caixa onde o objeto está apoiado; ele é desenhado logo depois dela (ordem = desempate)
+type Quad = { pts: V3[]; fill: string; extra?: Record<string, unknown>; sobre?: string; ordem?: number };
+type Caixa = { min: V3; max: V3; cor: RGB; sombra?: boolean; id?: string; sobre?: string; ordem?: number };
 type Mundo = { fundo: Quad[]; caixas: Caixa[]; detalhes: Quad[] };
 
 const norm = (v: V3) => { const n = Math.hypot(v.x, v.y, v.z) || 1; return { x: v.x / n, y: v.y / n, z: v.z / n }; };
@@ -32,16 +33,20 @@ const centro = (pts: V3[]) => P(pts.reduce((s, p) => s + p.x, 0) / pts.length, p
 const Render: React.FC<{ cam: Cam; m: Mundo; atores: Ator3D[]; prefixo: string }> = ({ cam, m, atores, prefixo }) => {
   const pg = (pts: V3[], fill: string, extra: Record<string, unknown> = {}, key: string) => { const d = poli(cam, pts); return d ? <polygon key={key} points={d} fill={fill} {...extra} /> : null; };
   const itens: Ator3D[] = [];
+  const base: Record<string, number> = {};
+  const profCaixa = (c: Caixa) => proj(cam, P((c.min.x + c.max.x) / 2, c.max.y, c.min.z)).prof;
+  m.caixas.forEach((c) => { if (c.id) base[c.id] = profCaixa(c); });
+  const apoio = (sobre: string | undefined, ordem = 1, normal: number) => (sobre && base[sobre] !== undefined ? base[sobre] - 0.05 * ordem : normal);
   m.caixas.forEach((c, i) => {
     const fs = caixa(cam, c.min, c.max, c.cor, LUZ_TETO);
-    const pc = proj(cam, P((c.min.x + c.max.x) / 2, c.max.y, c.min.z)).prof;
+    const pc = apoio(c.sobre, c.ordem, profCaixa(c));
     itens.push({ prof: pc, el: <g key={`${prefixo}c${i}`}>
       {c.sombra !== false && c.max.y === 0 && pg([P(c.min.x - 5, 0, c.min.z - 6), P(c.max.x + 5, 0, c.min.z - 6), P(c.max.x + 5, 0, c.max.z + 3), P(c.min.x - 5, 0, c.max.z + 3)], '#000', { opacity: 0.4 }, `${prefixo}cs${i}`)}
       {fs.sort((a, b) => b.prof - a.prof).map((f, j) => pg(f.pts, rgb(f.cor), { stroke: '#08090b', strokeWidth: 1.4, strokeLinejoin: 'round' }, `${prefixo}c${i}_${j}`))}
     </g> });
   });
   m.detalhes.forEach((q, i) => {
-    const pc = proj(cam, centro(q.pts)).prof - 0.5;
+    const pc = apoio(q.sobre, q.ordem, proj(cam, centro(q.pts)).prof - 0.5);
     itens.push({ prof: pc, el: pg(q.pts, q.fill, q.extra, `${prefixo}d${i}`) });
   });
   itens.push(...atores.filter((a) => a.prof > 6));
@@ -106,10 +111,10 @@ const mundoBanheiro = (luz: number, fundoLiso = false): Mundo => {
   }
   const caixas: Caixa[] = [
     { min: P(-66, -82, -54), max: P(66, 0, 0), cor: [62 * k, 58 * k, 52 * k] },            // gabinete da pia
-    { min: P(-70, -86, -58), max: P(70, -82, 0), cor: [170 * k, 170 * k, 162 * k], sombra: false }, // tampo
-    { min: P(-4, -104, -12), max: P(4, -86, -4), cor: [150 * k, 152 * k, 156 * k], sombra: false }, // torneira
-    { min: P(-3, -104, -24), max: P(3, -100, -12), cor: [150 * k, 152 * k, 156 * k], sombra: false }, // bica
-    { min: P(42, -100, -30), max: P(52, -86, -20), cor: [70 * k, 110 * k, 120 * k], sombra: false },  // copo das escovas
+    { min: P(-70, -86, -58), max: P(70, -82, 0), cor: [170 * k, 170 * k, 162 * k], sombra: false, id: 'tampo' }, // tampo
+    { min: P(-4, -104, -12), max: P(4, -86, -4), cor: [150 * k, 152 * k, 156 * k], sombra: false, sobre: 'tampo', ordem: 5 }, // torneira
+    { min: P(-3, -104, -24), max: P(3, -100, -12), cor: [150 * k, 152 * k, 156 * k], sombra: false, sobre: 'tampo', ordem: 6 }, // bica
+    { min: P(42, -100, -30), max: P(52, -86, -20), cor: [70 * k, 110 * k, 120 * k], sombra: false, sobre: 'tampo', ordem: 5 },  // copo das escovas
     { min: P(-54, -197, -2.5), max: P(54, -192, 0), cor: [36 * k, 34 * k, 32 * k], sombra: false },  // moldura do espelho
     { min: P(-54, -98, -2.5), max: P(54, -93, 0), cor: [36 * k, 34 * k, 32 * k], sombra: false },
     { min: P(-54, -192, -2.5), max: P(-48, -98, 0), cor: [36 * k, 34 * k, 32 * k], sombra: false },
@@ -127,22 +132,22 @@ const mundoBanheiro = (luz: number, fundoLiso = false): Mundo => {
     { min: P(108, -190, -9), max: P(114, -168, -4), cor: [150 * k, 60 * k, 70 * k], sombra: false },
     { min: P(118, -176, -10), max: P(128, -168, -2), cor: [200 * k, 200 * k, 205 * k], sombra: false },
     // saboneteira e frasco no tampo
-    { min: P(-62, -100, -16), max: P(-52, -86, -6), cor: [220 * k, 210 * k, 190 * k], sombra: false },
-    { min: P(-60, -106, -14), max: P(-54, -100, -8), cor: [60 * k, 60 * k, 64 * k], sombra: false },
+    { min: P(-62, -100, -16), max: P(-52, -86, -6), cor: [220 * k, 210 * k, 190 * k], sombra: false, sobre: 'tampo', ordem: 5 },
+    { min: P(-60, -106, -14), max: P(-54, -100, -8), cor: [60 * k, 60 * k, 64 * k], sombra: false, sobre: 'tampo', ordem: 6 },
     // varão da cortina do box (esquerda)
     { min: P(-140, -212, -146), max: P(-78, -209, -143), cor: [150, 150, 150], sombra: false },
   ];
   const detalhes: Quad[] = [
     // cuba (elipse escura no tampo) e ralo
-    { pts: discoChao({} as Cam, 0, -30, 40, 20, -86.3), fill: c(118, 120, 116) },
-    { pts: discoChao({} as Cam, 0, -30, 34, 16, -86.4), fill: c(80, 84, 82) },
-    { pts: discoChao({} as Cam, 0, -28, 5, 3, -86.5), fill: '#0b0b0c' },
+    { pts: discoChao({} as Cam, 0, -30, 40, 20, -86.3), fill: c(118, 120, 116), sobre: 'tampo', ordem: 1 },
+    { pts: discoChao({} as Cam, 0, -30, 34, 16, -86.4), fill: c(80, 84, 82), sobre: 'tampo', ordem: 2 },
+    { pts: discoChao({} as Cam, 0, -28, 5, 3, -86.5), fill: '#0b0b0c', sobre: 'tampo', ordem: 3 },
     // portas do gabinete
     { pts: [P(-1, -78, -54.3), P(1, -78, -54.3), P(1, -4, -54.3), P(-1, -4, -54.3)], fill: '#0d0c0b' },
     { pts: [P(-12, -50, -54.4), P(-8, -50, -54.4), P(-8, -34, -54.4), P(-12, -34, -54.4)], fill: '#a59a84' },
     { pts: [P(8, -50, -54.4), P(12, -50, -54.4), P(12, -34, -54.4), P(8, -34, -54.4)], fill: '#a59a84' },
     // escovas no copo
-    { pts: [P(45, -116, -25), P(46.5, -116, -25), P(46.5, -100, -25), P(45, -100, -25)], fill: '#d84a4a' },
+    { pts: [P(45, -116, -25), P(46.5, -116, -25), P(46.5, -100, -25), P(45, -100, -25)], fill: '#d84a4a', sobre: 'tampo', ordem: 7 },
     // tapete na frente da pia
     { pts: [P(-50, -0.4, -120), P(40, -0.4, -120), P(40, -0.4, -66), P(-50, -0.4, -66)], fill: c(52, 70, 86) },
     { pts: [P(-46, -0.5, -116), P(36, -0.5, -116), P(36, -0.5, -112), P(-46, -0.5, -112)], fill: c(80, 100, 118) },
