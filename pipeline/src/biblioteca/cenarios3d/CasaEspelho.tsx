@@ -13,9 +13,9 @@ const P = (x: number, y: number, z: number): V3 => ({ x, y, z });
 type RGB = [number, number, number];
 export type Ator3D = { prof: number; el: React.ReactNode };
 // sobre: id da caixa onde o objeto está apoiado; ele é desenhado logo depois dela (ordem = desempate)
-type Quad = { pts: V3[]; fill: string; extra?: Record<string, unknown>; sobre?: string; ordem?: number };
-type Caixa = { min: V3; max: V3; cor: RGB; sombra?: boolean; id?: string; sobre?: string; ordem?: number };
-type Mundo = { fundo: Quad[]; caixas: Caixa[]; detalhes: Quad[] };
+export type Quad = { pts: V3[]; fill: string; extra?: Record<string, unknown>; sobre?: string; ordem?: number };
+export type Caixa = { min: V3; max: V3; cor: RGB; sombra?: boolean; id?: string; sobre?: string; ordem?: number };
+export type Mundo = { fundo: Quad[]; caixas: Caixa[]; detalhes: Quad[] };
 
 const norm = (v: V3) => { const n = Math.hypot(v.x, v.y, v.z) || 1; return { x: v.x / n, y: v.y / n, z: v.z / n }; };
 const LUZ_TETO = norm({ x: 0.15, y: 1, z: 0.45 });
@@ -30,7 +30,7 @@ const espelharMundo = (m: Mundo, zp: number, filtro: (q: Quad) => boolean = () =
 const centro = (pts: V3[]) => P(pts.reduce((s, p) => s + p.x, 0) / pts.length, pts.reduce((s, p) => s + p.y, 0) / pts.length, pts.reduce((s, p) => s + p.z, 0) / pts.length);
 
 // desenha o mundo: fundo na ordem dada; caixas, detalhes e atores ordenados por profundidade
-const Render: React.FC<{ cam: Cam; m: Mundo; atores: Ator3D[]; prefixo: string }> = ({ cam, m, atores, prefixo }) => {
+export const Render: React.FC<{ cam: Cam; m: Mundo; atores: Ator3D[]; prefixo: string }> = ({ cam, m, atores, prefixo }) => {
   const pg = (pts: V3[], fill: string, extra: Record<string, unknown> = {}, key: string) => { const d = poli(cam, pts); return d ? <polygon key={key} points={d} fill={fill} {...extra} /> : null; };
   const itens: Ator3D[] = [];
   const base: Record<string, number> = {};
@@ -55,7 +55,7 @@ const Render: React.FC<{ cam: Cam; m: Mundo; atores: Ator3D[]; prefixo: string }
 };
 
 // disco num plano vertical z = zc (relógio de parede, etc.)
-const discoV = (cx: number, cy: number, zc: number, r: number, n = 24): V3[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return P(cx + Math.cos(a) * r, cy + Math.sin(a) * r, zc); });
+export const discoV = (cx: number, cy: number, zc: number, r: number, n = 24): V3[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return P(cx + Math.cos(a) * r, cy + Math.sin(a) * r, zc); });
 const ponteiro = (cx: number, cy: number, zc: number, ang: number, len: number, w: number): V3[] => {
   const dx = Math.sin(ang), dy = -Math.cos(ang), nx = -dy * w, ny = dx * w;
   return [P(cx + nx, cy + ny, zc), P(cx + dx * len + nx, cy + dy * len + ny, zc), P(cx + dx * len - nx, cy + dy * len - ny, zc), P(cx - nx, cy - ny, zc)];

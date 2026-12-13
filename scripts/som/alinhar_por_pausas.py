@@ -4,7 +4,7 @@ import re, subprocess, json, sys
 TEXTO = open(sys.argv[2]).read()
 out = subprocess.run(['ffmpeg','-hide_banner','-i',sys.argv[1],'-af','silencedetect=noise=-38dB:d=0.2','-f','null','-'],capture_output=True,text=True).stderr
 ev = re.findall(r'silence_(start|end): ([0-9.]+)', out)
-dur = 57.08
+dur = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",sys.argv[1]],capture_output=True,text=True).stdout)
 segs=[]; cur=0.0
 for k,v in ev:
     v=float(v)

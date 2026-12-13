@@ -52,6 +52,7 @@ export const caixa = (c: Cam, min: V3, max: V3, cor: [number, number, number], l
     [[{ x: x0, y: y0, z: z1 }, { x: x0, y: y0, z: z0 }, { x: x0, y: y1, z: z0 }, { x: x0, y: y1, z: z1 }], { x: -1, y: 0, z: 0 }], // esquerda
     [[{ x: x0, y: y0, z: z1 }, { x: x1, y: y0, z: z1 }, { x: x1, y: y0, z: z0 }, { x: x0, y: y0, z: z0 }], { x: 0, y: -1, z: 0 }], // topo
     [[{ x: x1, y: y0, z: z1 }, { x: x0, y: y0, z: z1 }, { x: x0, y: y1, z: z1 }, { x: x1, y: y1, z: z1 }], { x: 0, y: 0, z: 1 }], // fundo (visto de trás)
+    [[{ x: x0, y: y1, z: z0 }, { x: x1, y: y1, z: z0 }, { x: x1, y: y1, z: z1 }, { x: x0, y: y1, z: z1 }], { x: 0, y: 1, z: 0 }], // base (vista de baixo: ex. estrado da cama visto do chão)
   ];
   return F.filter(([pts, n]) => {
     const p = pts[0];
