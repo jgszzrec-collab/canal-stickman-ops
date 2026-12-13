@@ -71,12 +71,29 @@ const figura = (cam: Cam, f: Fig): Ator3D => {
     return <path key={i} d={`M${ombro.x} ${ombro.y} L${cot.x} ${cot.y} L${q.x} ${q.y}`} stroke="#000" strokeWidth={0.065 * 150 * s} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
   });
   const sombra = <ellipse cx={pe.x} cy={pe.y + 1} rx={26 * pe.s} ry={6 * pe.s} fill="#000" opacity={0.4} />;
+  if (f.deitado) {
+    // deitado no chão de verdade: o corpo vai dos pés (x) até a cabeça (x + altura) ao longo do eixo x do mundo,
+    // então a perspectiva do chão vale e nada do cenário fica "dentro" dele
+    const alt = f.alt ?? 175, ergue = 1 - f.deitado;
+    const cab = proj(cam, P(f.x + alt * (1 - ergue * 0.5), -alt * ergue * 0.8, f.z));
+    const vx = cab.x - pe.x, vy = cab.y - pe.y, len = Math.hypot(vx, vy);
+    const esc = len / (345 * (H / 1080));
+    const ang = (Math.atan2(vx, -vy) * 180) / Math.PI;
+    const meio = proj(cam, P(f.x + alt / 2, 0, f.z));
+    const deitadoEl = (
+      <g>
+        <ellipse cx={(pe.x + cab.x) / 2} cy={(pe.y + cab.y) / 2 + 4} rx={len * 0.55} ry={Math.max(6, 18 * meio.s)} fill="#000" opacity={0.35} transform={`rotate(${ang - 90} ${(pe.x + cab.x) / 2} ${(pe.y + cab.y) / 2})`} />
+        <g transform={`rotate(${ang} ${pe.x} ${pe.y})`}>
+          <StickChains x={pe.x / W} y={pe.y / H} escala={esc} largura={W} altura={H} angulos={f.ang} rosto={f.rosto} opacidade={f.opac ?? 1} />
+        </g>
+      </g>
+    );
+    return { prof: meio.prof, el: deitadoEl };
+  }
   const el = (
     <g clipPath={clip ? `url(#${clip})` : undefined}>
       {corte}
-      {f.deitado ? (
-        <g transform={`rotate(${90 * f.deitado} ${pe.x} ${pe.y})`}>{corpo}</g>
-      ) : (<>{f.y0 === undefined && sombra}{bracos}{corpo}</>)}
+      {f.y0 === undefined && sombra}{bracos}{corpo}
     </g>
   );
   return { prof: pe.prof, el };
@@ -120,8 +137,8 @@ const PL: Plano[] = [
   { t: TOCS[0] - 0.08, cena: 'banho', nome: 'detalhe-tocs', de: [-14, -146, -74, 0.04, -0.02], para: [-14, -146, -70, 0.04, -0.02], focal: 950 },
   { t: L.entao, cena: 'banho', nome: 'reacao-frente', de: [XR + 2, -146, -8, Math.PI, -0.02], para: [XR + 2, -147, -16, Math.PI, -0.02], focal: 900 },
   { t: L.me_ajuda, cena: 'banho', nome: 'reflexo-pede', de: [42, -150, -88, -0.1, 0.0], para: [36, -150, -80, -0.1, 0.0], focal: 1000 },
-  { t: L.ontem, cena: 'chao', nome: 'flashback-chao', de: [-60, -26, -298, 0.12, -0.05], para: [-56, -26, -288, 0.12, -0.05], focal: 850 },
-  { t: L.acordei, cena: 'chao', nome: 'flashback-acorda', de: [-30, -185, -270, 0, 0.7], para: [-30, -180, -262, 0, 0.74], focal: 800 },
+  { t: L.ontem, cena: 'chao', nome: 'flashback-chao', de: [22, -30, -300, 0, -0.06], para: [26, -30, -292, 0, -0.06], focal: 820 },
+  { t: L.acordei, cena: 'chao', nome: 'flashback-acorda', de: [24, -185, -275, 0, 0.7], para: [24, -180, -268, 0, 0.74], focal: 780 },
   { t: L.olha, cena: 'banho', nome: 'pov-olha', de: [XR, OLHO + 6, ZR + 12, 0, 0.55], para: [XR, OLHO + 6, ZR + 16, 0, 0.5], focal: 820 },
   { t: L.fechei, cena: 'banho', nome: 'pov-olhos-fechando', de: [XR, OLHO, ZR + 10, 0, 0.08], para: [XR, OLHO, ZR + 8, 0, 0.08], focal: 820 },
   { t: L.fechei + 0.95, cena: 'banho', nome: 'frente-sai', de: [XR + 6, -150, -6, Math.PI, 0.03], para: [XR + 6, -150, -6, Math.PI, 0.03], focal: 640 },
@@ -199,7 +216,7 @@ const banhoAtores = (cam: Cam, t: number, plano: string) => {
 // flashback: ele caído no chão do banheiro; no espelho, alguém de pé
 const chaoAtores = (cam: Cam, t: number) => {
   const acorda = rampa(t, L.acordei + 0.2, 0.5);
-  const ele = figura(cam, { id: 'caido', x: -105, z: -85, ang: viva(mistura(BASE, ENCOLHIDO, acorda * 0.5), t, acorda), rosto: acorda > 0.3 ? 'r01-chocado' : 'r09-inexpressivo', deitado: 1 - 0.12 * acorda });
+  const ele = figura(cam, { id: 'caido', x: -60, z: -125, ang: viva(mistura(BASE, ENCOLHIDO, acorda * 0.5), t, acorda), rosto: acorda > 0.3 ? 'r01-chocado' : 'r09-inexpressivo', deitado: 1 - 0.12 * acorda });
   const dePe = figura(cam, { id: 'quem', x: -10, z: 70, ang: viva(BASE, t), rosto: 'r09-inexpressivo' });
   return { atores: [ele], reflexo: [dePe] };
 };

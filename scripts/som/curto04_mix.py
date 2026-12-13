@@ -14,8 +14,30 @@ rng = np.random.default_rng(11)
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(EP, "audio", "narracao-elevenlabs.mp3"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
 voz = np.frombuffer(raw, dtype=np.float32).astype(float)
 DUR_VOZ = len(voz) / SR
-CORTE, G = 19.75, 1.6             # silêncio entre "Por dentro." (acaba 19,60) e "Então" (começa 19,96)
-nt = lambda t: t if t < CORTE else t + G   # tempo original -> tempo do vídeo
+# Regra do joao: nunca mais de 0,20 s sem fala. Toda pausa da narração maior que isso é encurtada para 0,20 s
+# (0,10 s de cada lado da fala). O único respiro maior é o das três batidas no vidro, preenchido pelo som delas.
+_sil = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.path.join(EP, "audio", "narracao-elevenlabs.mp3"), "-af", "silencedetect=noise=-38dB:d=0.2", "-f", "null", "-"], capture_output=True, text=True).stderr
+_ev = [(k, float(v)) for k, v in re.findall(r"silence_(start|end): ([0-9.]+)", _sil)]
+SILENCIOS, _ini = [], None
+for k, v in _ev:
+    if k == "start": _ini = v
+    elif _ini is not None: SILENCIOS.append((_ini, v)); _ini = None
+if _ini is not None: SILENCIOS.append((_ini, DUR_VOZ))
+CORTES = []                       # trechos removidos da voz original
+for a, b in SILENCIOS:
+    if b - a <= 0.2: continue
+    if a <= 0.01: CORTES.append((0.0, b - 0.05))            # começo: entra a fala já em 0,05 s
+    elif b >= DUR_VOZ - 0.01: CORTES.append((a + 0.1, DUR_VOZ))
+    else: CORTES.append((a + 0.1, b - 0.1))
+CORTE = next(a for a, b in CORTES if a <= 19.75 <= b)   # pausa depois de "Por dentro." (fala acaba em ~19,6): entram as batidas
+G = 1.05                          # batidas em +0,08, +0,43 e +0,78 s; a cauda da última cobre até a voz voltar
+def comp(t):
+    r = 0.0
+    for a, b in CORTES:
+        if t >= b: r += b - a
+        elif t > a: r += t - a
+    return t - r
+nt = lambda t: comp(t) + (G if t >= CORTE else 0.0)   # tempo original -> tempo do vídeo
 PALAVRAS = json.load(open(os.path.join(EP, "audio", "palavras.json")))
 for p in PALAVRAS: p["t"], p["ate"] = round(nt(p["t"]), 3), round(nt(p["ate"]), 3)
 
@@ -30,7 +52,7 @@ L = {
     "parou": frase("parou de escovar"), "avo": frase("Minha avó"), "olhos_dele": frase("não olha nos"), "sai": frase("É assim"),
     "baixei": frase("Baixei a"), "pia": frase("Fiquei encarando"), "canto": frase("No canto"), "mao": frase("a mão dele"),
     "vidro": frase("no vidro."), "por_dentro": frase("Por dentro."),
-    "tocs": [round(CORTE + 0.12 + i * 0.5, 3) for i in range(3)],
+    "tocs": [round(comp(CORTE) + 0.08 + i * 0.35, 3) for i in range(3)],
     "entao": frase("Então, do"), "voz_chorou": frase("a minha própria"), "me_ajuda": frase("\"Me ajuda."), "trocou": frase("Ele me trocou"),
     "eu_sou": frase("Eu sou você"), "ontem": frase("Ontem, nesse"), "acordei": frase("Acordei no"), "olha": frase("\"Olha pra"),
     "so_uma": frase("Só uma"), "fechei": frase("Fechei os"), "sala": frase("Na sala,"), "cobri": frase("cobri o"),
@@ -40,7 +62,7 @@ L = {
 }
 L["fim_voz"] = round(nt(DUR_VOZ), 3)
 L["impacto"] = round(PALAVRAS[-1]["ate"] + 0.05, 3)
-L["fim"] = round(L["impacto"] + 1.1, 2)
+L["fim"] = round(L["impacto"] + 0.85, 2)
 N = int(SR * (L["fim"] + 0.05))
 mix = np.zeros((N, 2))
 
@@ -160,8 +182,14 @@ imp, pre = impacto(); por(imp, L["impacto"] - pre, -2, 0.0)
 mix *= 10 ** (-3.5 / 20)
 
 # voz no centro, com o respiro dos tocs aberto; falas do espelho ganham reverberação de vidro
-v = np.concatenate([voz[: int(CORTE * SR)], np.zeros(int(G * SR)), voz[int(CORTE * SR):]])
+pedacos, cur = [], 0.0
+for a, b in CORTES + [(DUR_VOZ, DUR_VOZ)]:
+    if cur < CORTE <= a:
+        pedacos += [voz[int(cur * SR):int(CORTE * SR)], np.zeros(int(G * SR))]; cur = CORTE
+    pedacos.append(voz[int(cur * SR):int(a * SR)]); cur = b
+v = np.concatenate(pedacos)
 v = v / (np.abs(v).max() + 1e-9)
+sf.write(os.path.join(EP, "audio", "voz-editada.wav"), v, SR)   # voz já com as pausas cortadas (conferência)
 eco = sala(hp(v, 500), 1.1, 1.0, 5000, 9)[: len(v)] - hp(v, 500)
 masc = np.zeros(len(v))
 for a, b in [(L["me_ajuda"] - 0.1, L["ontem"] - 0.25), (L["olha"] - 0.1, L["fechei"] - 0.2)]:

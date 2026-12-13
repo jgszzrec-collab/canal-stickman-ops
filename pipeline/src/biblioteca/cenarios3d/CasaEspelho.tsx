@@ -343,6 +343,47 @@ const mundoSala = (k: number, cortina: number, lencol: number, retrato: number):
   fundo.push({ pts: [P(112, -130, zFrente + 0.5), P(104, -130, zFrente + 0.5), P(104, -118, zFrente + 0.5), P(112, -118, zFrente + 0.5)], fill: c(150, 146, 136) });
   fundo.push({ pts: discoChao({} as Cam, 0, -40, 26, 26, teto + 0.5), fill: '#1a1a1e' });
   fundo.push({ pts: [P(xE, -10, zFundo - 0.2), P(xD, -10, zFundo - 0.2), P(xD, 0, zFundo - 0.2), P(xE, 0, zFundo - 0.2)], fill: '#120f0e' });
+  // papel de parede listrado nas 3 paredes, faixa de lambri e sanca
+  const zFr = zFrente + 0.25;
+  for (let x = xE + 12; x < xD; x += 24) {
+    fundo.push({ pts: [P(x, teto + 12, zF - 0.05), P(x + 6, teto + 12, zF - 0.05), P(x + 6, -95, zF - 0.05), P(x, -95, zF - 0.05)], fill: '#000', extra: { opacity: 0.1 } });
+    fundo.push({ pts: [P(x + 6, teto + 12, zFr), P(x, teto + 12, zFr), P(x, -95, zFr), P(x + 6, -95, zFr)], fill: '#000', extra: { opacity: 0.1 } });
+  }
+  for (let z = zFrente + 12; z < zFundo; z += 24) {
+    fundo.push({ pts: [P(xE + 0.05, teto + 12, z), P(xE + 0.05, teto + 12, z + 6), P(xE + 0.05, -95, z + 6), P(xE + 0.05, -95, z)], fill: '#000', extra: { opacity: 0.1 } });
+    fundo.push({ pts: [P(xD - 0.05, teto + 12, z + 6), P(xD - 0.05, teto + 12, z), P(xD - 0.05, -95, z), P(xD - 0.05, -95, z + 6)], fill: '#000', extra: { opacity: 0.1 } });
+  }
+  fundo.push({ pts: [P(xE, -97, zF - 0.1), P(xD, -97, zF - 0.1), P(xD, -92, zF - 0.1), P(xE, -92, zF - 0.1)], fill: c(64, 50, 42) });
+  fundo.push({ pts: [P(xD, -97, zFr), P(xE, -97, zFr), P(xE, -92, zFr), P(xD, -92, zFr)], fill: c(64, 50, 42) });
+  fundo.push({ pts: [P(xE + 0.1, -97, zFrente), P(xE + 0.1, -97, zFundo), P(xE + 0.1, -92, zFundo), P(xE + 0.1, -92, zFrente)], fill: c(56, 44, 37) });
+  fundo.push({ pts: [P(xD - 0.1, -97, zFundo), P(xD - 0.1, -97, zFrente), P(xD - 0.1, -92, zFrente), P(xD - 0.1, -92, zFundo)], fill: c(56, 44, 37) });
+  fundo.push({ pts: [P(xE, teto, zF - 0.1), P(xD, teto, zF - 0.1), P(xD, teto + 10, zF - 0.1), P(xE, teto + 10, zF - 0.1)], fill: c(60, 58, 64) });
+  fundo.push({ pts: [P(xD, teto, zFr), P(xE, teto, zFr), P(xE, teto + 10, zFr), P(xD, teto + 10, zFr)], fill: c(60, 58, 64) });
+  fundo.push({ pts: [P(xD, -10, zFr), P(xE, -10, zFr), P(xE, 0, zFr), P(xD, 0, zFr)], fill: '#120f0e' });
+  // parede da frente: cabideiro com casaco, sapatos, pôster, tomada
+  caixas.push({ min: P(-20, -185, zFrente), max: P(60, -180, zFrente + 8), cor: [70 * k, 54 * k, 44 * k], sombra: false });
+  det.push({ pts: [P(-8, -182, zFrente + 9), P(22, -182, zFrente + 9), P(28, -95, zFrente + 14), P(-12, -95, zFrente + 14)], fill: c(48, 54, 70) });
+  det.push({ pts: [P(4, -182, zFrente + 9.5), P(10, -182, zFrente + 9.5), P(10, -120, zFrente + 13), P(4, -120, zFrente + 13)], fill: '#000', extra: { opacity: 0.3 } });
+  det.push({ pts: [P(32, -182, zFrente + 9), P(50, -182, zFrente + 9), P(54, -140, zFrente + 11), P(30, -140, zFrente + 11)], fill: c(110, 96, 60) });
+  caixas.push({ min: P(-4, -9, zFrente + 4), max: P(22, 0, zFrente + 34), cor: [30, 26, 24] });
+  caixas.push({ min: P(28, -9, zFrente + 6), max: P(54, 0, zFrente + 36), cor: [30, 26, 24] });
+  fundo.push({ pts: [P(-90, -200, zFr + 0.1), P(-170, -200, zFr + 0.1), P(-170, -95, zFr + 0.1), P(-90, -95, zFr + 0.1)], fill: '#15110f' });
+  fundo.push({ pts: [P(-94, -196, zFr + 0.2), P(-166, -196, zFr + 0.2), P(-166, -99, zFr + 0.2), P(-94, -99, zFr + 0.2)], fill: c(150, 120, 80) });
+  fundo.push({ pts: discoV(-130, -150, zFr + 0.3, 20), fill: c(120, 40, 36) });
+  fundo.push({ pts: [P(-246, -40, zFr + 0.1), P(-254, -40, zFr + 0.1), P(-254, -30, zFr + 0.1), P(-246, -30, zFr + 0.1)], fill: c(150, 146, 136) });
+  // mesinha lateral ao lado do sofá com abajur apagado e livro; manta jogada no sofá; livros na mesa de centro
+  caixas.push({ min: P(-185, -55, -40), max: P(-145, 0, 0), cor: [58 * k, 44 * k, 36 * k] });
+  caixas.push({ min: P(-172, -62, -26), max: P(-158, -55, -12), cor: [40, 40, 44], sombra: false });
+  caixas.push({ min: P(-167, -95, -21), max: P(-163, -62, -17), cor: [40, 40, 44], sombra: false });
+  caixas.push({ min: P(-180, -118, -32), max: P(-150, -95, -6), cor: [150 * k, 140 * k, 120 * k], sombra: false });
+  caixas.push({ min: P(-182, -58, -36), max: P(-170, -55, -28), cor: [110 * k, 40 * k, 40 * k], sombra: false });
+  caixas.push({ min: P(-120, -47, -30), max: P(-50, -44, 30), cor: [80 * k, 60 * k, 54 * k], sombra: false });
+  caixas.push({ min: P(20, -38.5, 120), max: P(48, -36, 140), cor: [50 * k, 70 * k, 90 * k], sombra: false });
+  caixas.push({ min: P(22, -41, 121), max: P(46, -38.5, 138), cor: [150 * k, 130 * k, 90 * k], sombra: false });
+  // padrão do tapete
+  for (let i = 0; i < 6; i++) fundo.push({ pts: [P(-140, -0.4, 70 + i * 27), P(140, -0.4, 70 + i * 27), P(140, -0.4, 74 + i * 27), P(-140, -0.4, 74 + i * 27)], fill: c(80, 44, 46) });
+  fundo.push({ pts: [P(-150, -0.35, 60), P(-142, -0.35, 60), P(-142, -0.35, 230), P(-150, -0.35, 230)], fill: c(90, 70, 50) });
+  fundo.push({ pts: [P(142, -0.35, 60), P(150, -0.35, 60), P(150, -0.35, 230), P(142, -0.35, 230)], fill: c(90, 70, 50) });
   return { fundo, caixas, detalhes: det };
 };
 

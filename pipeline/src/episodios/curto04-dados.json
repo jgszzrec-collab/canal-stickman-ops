@@ -1,354 +1,354 @@
 {
  "linha": {
-  "parou": 4.567,
-  "avo": 5.84,
-  "olhos_dele": 9.118,
-  "sai": 11.102,
-  "baixei": 12.513,
-  "pia": 13.88,
-  "canto": 16.017,
-  "mao": 17.13,
-  "vidro": 18.119,
-  "por_dentro": 18.965,
+  "parou": 4.002,
+  "avo": 5.146,
+  "olhos_dele": 8.424,
+  "sai": 10.167,
+  "baixei": 11.31,
+  "pia": 12.474,
+  "canto": 14.276,
+  "mao": 15.333,
+  "vidro": 16.322,
+  "por_dentro": 16.946,
   "tocs": [
-   19.87,
-   20.37,
-   20.87
+   17.73,
+   18.08,
+   18.43
   ],
-  "entao": 21.546,
-  "voz_chorou": 23.324,
-  "me_ajuda": 25.164,
-  "trocou": 26.198,
-  "eu_sou": 27.768,
-  "ontem": 29.689,
-  "acordei": 33.047,
-  "olha": 35.472,
-  "so_uma": 36.483,
-  "fechei": 37.793,
-  "sala": 40.992,
-  "cobri": 41.766,
-  "virei": 43.431,
-  "cortina": 44.725,
-  "sentei": 46.654,
-  "frente": 49.736,
-  "tv": 50.776,
-  "tela": 52.314,
-  "sentado": 53.356,
-  "de_pe": 55.132,
-  "olhando": 57.009,
-  "fim_voz": 58.678,
-  "impacto": 58.523,
-  "fim": 59.62
+  "entao": 18.801,
+  "voz_chorou": 20.387,
+  "me_ajuda": 22.051,
+  "trocou": 22.924,
+  "eu_sou": 24.359,
+  "ontem": 26.119,
+  "acordei": 29.035,
+  "olha": 31.207,
+  "so_uma": 32.032,
+  "fechei": 33.159,
+  "sala": 36.301,
+  "cobri": 37.036,
+  "virei": 38.68,
+  "cortina": 39.974,
+  "sentei": 41.792,
+  "frente": 44.7,
+  "tv": 45.711,
+  "tela": 47.031,
+  "sentado": 48.028,
+  "de_pe": 49.661,
+  "olhando": 51.434,
+  "fim_voz": 52.998,
+  "impacto": 52.948,
+  "fim": 53.8
  },
  "legendas": [
   {
-   "t": 0.222,
-   "ate": 1.614,
+   "t": 0.05,
+   "ate": 1.442,
    "texto": "Meia-noite e cinco."
   },
   {
-   "t": 2.207,
-   "ate": 3.151,
+   "t": 1.642,
+   "ate": 2.586,
    "texto": "Eu escovava os"
   },
   {
-   "t": 3.151,
-   "ate": 3.938,
+   "t": 2.586,
+   "ate": 3.373,
    "texto": "dentes quando o"
   },
   {
-   "t": 3.938,
-   "ate": 4.882,
+   "t": 3.373,
+   "ate": 4.317,
    "texto": "meu reflexo parou"
   },
   {
-   "t": 4.882,
-   "ate": 5.511,
+   "t": 4.317,
+   "ate": 4.946,
    "texto": "de escovar."
   },
   {
-   "t": 5.84,
-   "ate": 6.997,
+   "t": 5.146,
+   "ate": 6.303,
    "texto": "Minha avó dizia:"
   },
   {
-   "t": 6.997,
-   "ate": 7.961,
+   "t": 6.303,
+   "ate": 7.267,
    "texto": "se o reflexo"
   },
   {
-   "t": 7.961,
-   "ate": 8.732,
+   "t": 7.267,
+   "ate": 8.038,
    "texto": "parar de te"
   },
   {
-   "t": 8.732,
-   "ate": 9.118,
+   "t": 8.038,
+   "ate": 8.424,
    "texto": "copiar,"
   },
   {
-   "t": 9.118,
-   "ate": 9.889,
+   "t": 8.424,
+   "ate": 9.195,
    "texto": "não olha nos"
   },
   {
-   "t": 9.889,
-   "ate": 10.661,
+   "t": 9.195,
+   "ate": 9.967,
    "texto": "olhos dele."
   },
   {
-   "t": 11.102,
-   "ate": 11.641,
+   "t": 10.167,
+   "ate": 10.706,
    "texto": "É assim que"
   },
   {
-   "t": 11.641,
-   "ate": 12.046,
+   "t": 10.706,
+   "ate": 11.111,
    "texto": "ele sai."
   },
   {
-   "t": 12.513,
-   "ate": 13.476,
+   "t": 11.31,
+   "ate": 12.273,
    "texto": "Baixei a cabeça."
   },
   {
-   "t": 13.88,
-   "ate": 15.459,
+   "t": 12.474,
+   "ate": 13.901,
    "texto": "Fiquei encarando a"
   },
   {
-   "t": 15.459,
-   "ate": 15.635,
+   "t": 13.901,
+   "ate": 14.077,
    "texto": "pia."
   },
   {
-   "t": 16.017,
-   "ate": 16.588,
+   "t": 14.276,
+   "ate": 14.847,
    "texto": "No canto do"
   },
   {
-   "t": 16.588,
-   "ate": 16.874,
+   "t": 14.847,
+   "ate": 15.133,
    "texto": "olho,"
   },
   {
-   "t": 17.13,
-   "ate": 17.695,
+   "t": 15.333,
+   "ate": 15.898,
    "texto": "a mão dele"
   },
   {
-   "t": 17.695,
-   "ate": 18.543,
+   "t": 15.898,
+   "ate": 16.746,
    "texto": "encostou no vidro."
   },
   {
-   "t": 18.965,
-   "ate": 19.57,
+   "t": 16.946,
+   "ate": 17.551,
    "texto": "Por dentro."
   },
   {
-   "t": 19.87,
-   "ate": 20.32,
+   "t": 17.73,
+   "ate": 18.18,
    "texto": "TOC."
   },
   {
-   "t": 20.37,
-   "ate": 20.82,
+   "t": 18.08,
+   "ate": 18.529999999999998,
    "texto": "TOC."
   },
   {
-   "t": 20.87,
-   "ate": 21.32,
+   "t": 18.43,
+   "ate": 18.88,
    "texto": "TOC."
   },
   {
-   "t": 21.546,
-   "ate": 22.023,
+   "t": 18.801,
+   "ate": 19.278,
    "texto": "Então,"
   },
   {
-   "t": 22.339,
-   "ate": 23.048,
+   "t": 19.478,
+   "ate": 20.187,
    "texto": "do espelho,"
   },
   {
-   "t": 23.324,
-   "ate": 24.239,
+   "t": 20.387,
+   "ate": 21.302,
    "texto": "a minha própria"
   },
   {
-   "t": 24.239,
-   "ate": 24.788,
+   "t": 21.302,
+   "ate": 21.851,
    "texto": "voz chorou:"
   },
   {
-   "t": 25.164,
-   "ate": 25.837,
+   "t": 22.051,
+   "ate": 22.724,
    "texto": "Me ajuda."
   },
   {
-   "t": 26.198,
-   "ate": 27.08,
+   "t": 22.924,
+   "ate": 23.806,
    "texto": "Ele me trocou"
   },
   {
-   "t": 27.08,
-   "ate": 27.433,
+   "t": 23.806,
+   "ate": 24.159,
    "texto": "ontem."
   },
   {
-   "t": 27.768,
-   "ate": 28.548,
+   "t": 24.359,
+   "ate": 25.139,
    "texto": "Eu sou você"
   },
   {
-   "t": 28.548,
-   "ate": 29.328,
+   "t": 25.139,
+   "ate": 25.919,
    "texto": "de verdade."
   },
   {
-   "t": 29.689,
-   "ate": 30.753,
+   "t": 26.119,
+   "ate": 26.988,
    "texto": "Ontem,"
   },
   {
-   "t": 30.996,
-   "ate": 31.82,
+   "t": 27.188,
+   "ate": 28.012,
    "texto": "nesse banheiro,"
   },
   {
-   "t": 32.089,
-   "ate": 32.712,
+   "t": 28.212,
+   "ate": 28.835,
    "texto": "eu apaguei."
   },
   {
-   "t": 33.047,
-   "ate": 33.943,
+   "t": 29.035,
+   "ate": 29.931,
    "texto": "Acordei no chão"
   },
   {
-   "t": 33.943,
-   "ate": 34.661,
+   "t": 29.931,
+   "ate": 30.649,
    "texto": "sem lembrar de"
   },
   {
-   "t": 34.661,
-   "ate": 35.019,
+   "t": 30.649,
+   "ate": 31.007,
    "texto": "nada."
   },
   {
-   "t": 35.472,
-   "ate": 36.097,
+   "t": 31.207,
+   "ate": 31.832,
    "texto": "Olha pra mim."
   },
   {
-   "t": 36.483,
-   "ate": 37.41,
+   "t": 32.032,
+   "ate": 32.959,
    "texto": "Só uma vez."
   },
   {
-   "t": 37.793,
-   "ate": 38.659,
+   "t": 33.159,
+   "ate": 34.025,
    "texto": "Fechei os olhos"
   },
   {
-   "t": 38.659,
-   "ate": 39.178,
+   "t": 34.025,
+   "ate": 34.544,
    "texto": "e saí de"
   },
   {
-   "t": 39.178,
-   "ate": 39.524,
+   "t": 34.544,
+   "ate": 34.89,
    "texto": "costas,"
   },
   {
-   "t": 39.524,
-   "ate": 40.736,
+   "t": 34.89,
+   "ate": 36.102,
    "texto": "tateando a parede."
   },
   {
-   "t": 40.992,
-   "ate": 41.527,
+   "t": 36.301,
+   "ate": 36.836,
    "texto": "Na sala,"
   },
   {
-   "t": 41.766,
-   "ate": 42.633,
+   "t": 37.036,
+   "ate": 37.903,
    "texto": "cobri o espelho"
   },
   {
-   "t": 42.633,
-   "ate": 43.211,
+   "t": 37.903,
+   "ate": 38.481,
    "texto": "com o lençol."
   },
   {
-   "t": 43.431,
-   "ate": 44.725,
+   "t": 38.68,
+   "ate": 39.974,
    "texto": "Virei o porta-retrato."
   },
   {
-   "t": 44.725,
-   "ate": 45.696,
+   "t": 39.974,
+   "ate": 40.945,
    "texto": "Fechei a cortina"
   },
   {
-   "t": 45.696,
-   "ate": 46.343,
+   "t": 40.945,
+   "ate": 41.592,
    "texto": "da janela."
   },
   {
-   "t": 46.654,
-   "ate": 48.341,
+   "t": 41.792,
+   "ate": 43.386,
    "texto": "Sentei no sofá"
   },
   {
-   "t": 48.341,
-   "ate": 49.455,
+   "t": 43.386,
+   "ate": 44.5,
    "texto": "e respirei."
   },
   {
-   "t": 49.736,
-   "ate": 50.546,
+   "t": 44.7,
+   "ate": 45.51,
    "texto": "Na minha frente,"
   },
   {
-   "t": 50.776,
-   "ate": 51.896,
+   "t": 45.711,
+   "ate": 46.831,
    "texto": "a TV desligada."
   },
   {
-   "t": 52.314,
-   "ate": 53.112,
+   "t": 47.031,
+   "ate": 47.829,
    "texto": "Na tela preta,"
   },
   {
-   "t": 53.356,
-   "ate": 54.359,
+   "t": 48.028,
+   "ate": 49.031,
    "texto": "eu estava sentado"
   },
   {
-   "t": 54.359,
-   "ate": 54.788,
+   "t": 49.031,
+   "ate": 49.46,
    "texto": "no sofá."
   },
   {
-   "t": 55.132,
-   "ate": 55.918,
+   "t": 49.661,
+   "ate": 50.447,
    "texto": "O meu reflexo"
   },
   {
-   "t": 55.918,
-   "ate": 56.705,
+   "t": 50.447,
+   "ate": 51.234,
    "texto": "estava de pé."
   },
   {
-   "t": 57.009,
-   "ate": 58.055,
+   "t": 51.434,
+   "ate": 52.48,
    "texto": "Olhando nos meus"
   },
   {
-   "t": 58.055,
-   "ate": 58.473,
+   "t": 52.48,
+   "ate": 52.898,
    "texto": "olhos."
   }
  ]
