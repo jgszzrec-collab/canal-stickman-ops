@@ -128,12 +128,36 @@ const Capsula: React.FC<{ a: Pt; b: Pt; wa: number; wb: number; cor: string }> =
   );
 };
 
+const Escova: React.FC<{ mao: Pt }> = ({ mao }) => (
+  <g>
+    <Capsula a={{ x: mao.x + 0.02 * D, y: mao.y + 0.04 * D }} b={{ x: mao.x - 0.3 * D, y: mao.y - 0.02 * D }} wa={0.045 * D} wb={0.04 * D} cor="#d8e6f2" />
+    <rect x={mao.x - 0.34 * D} y={mao.y - 0.06 * D} width={0.09 * D} height={0.05 * D} fill="#4aa3d8" />
+  </g>
+);
+
 type Props = {
   x: number; y?: number; escala?: number; largura: number; altura: number;
   angulos: Angulos; rosto?: string; olhar?: 1 | -1; dy?: number; opacidade?: number; squash?: number; cor?: string;
+  escova?: boolean;     // escova de dentes na mão bD
+  cabecaBaixa?: number; // 0..1 cabeça abaixada (útil de costas)
+  costas?: boolean;     // visto de costas: nuca lisa, sem rosto
+  semBraco?: 'bE' | 'bD'; // não desenha esse braço (o episódio desenha um braço próprio)
 };
 
-export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura, altura, angulos: a, rosto, olhar = 1, dy = 0, opacidade = 1, squash = 0, cor = '#000000' }) => {
+// posição local (antes da escala, com os pés em y = 0) das mãos: para efeitos presos na mão
+export const maosChains = (a: Angulos) => {
+  const vecL = (ang: number, len: number) => ({ x: Math.sin((ang * Math.PI) / 180) * len, y: Math.cos((ang * Math.PI) / 180) * len });
+  const pe = (sup: number, inf: number) => vecL(sup, P.coxa).y + vecL(sup + inf, P.canela).y;
+  const chao = Math.max(pe(a.pE[0], a.pE[1]), pe(a.pD[0], a.pD[1])) + P.pe / 2;
+  const topo = vecL(180 + a.tronco, P.tronco);
+  const ux = topo.x / P.tronco, uy = topo.y / P.tronco;
+  const ombro = { x: topo.x - ux * P.ombroDesce, y: topo.y - uy * P.ombroDesce };
+  const ext = a as Angulos & { lb?: number; la?: number };
+  const m = ([sup, inf]: [number, number]) => { const c = vecL(sup, P.braco * (ext.lb ?? 1)), d = vecL(sup + inf, P.antebraco * (ext.la ?? 1)); return { x: ombro.x + c.x + d.x, y: ombro.y + c.y + d.y - chao }; };
+  return { bE: m(a.bE), bD: m(a.bD), ombro: { x: ombro.x, y: ombro.y - chao }, cabeca: { x: topo.x, y: topo.y - chao - D / 2 } };
+};
+
+export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura, altura, angulos: a, rosto, olhar = 1, dy = 0, opacidade = 1, squash = 0, cor = '#000000', escova, cabecaBaixa = 0, costas, semBraco }) => {
   const s = (altura / 1080) * escala;
 
   // pernas: do quadril (0,0) até o pé, alargando
@@ -158,7 +182,7 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
     const o = { x: ombro.x + lado * P.ombroX, y: ombro.y };
     const cot = { x: o.x + c.x, y: o.y + c.y };
     const mao = { x: cot.x + m.x, y: cot.y + m.y };
-    return { o, cot, mao, levantado: frenteDe === nome, frente: mao.y < ombro.y + 0.08 * D && Math.abs(mao.x) < 0.25 * D };
+    return { o, cot, mao, nome, levantado: frenteDe === nome, frente: mao.y < ombro.y + 0.08 * D && Math.abs(mao.x) < 0.25 * D };
   };
   const bE = braco(a.bE, 'bE'), bD = braco(a.bD, 'bD');
 
@@ -166,7 +190,7 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
   const R = D / 2;
 
   const w = P.bracoGrossura;
-  const desenhaBraco = (b: { o: Pt; cot: Pt; mao: Pt }, i: number) => (
+  const desenhaBraco = (b: { o: Pt; cot: Pt; mao: Pt; nome?: string }, i: number) => b.nome === semBraco ? null : (
     <g key={i}>
       <Capsula a={b.o} b={b.cot} wa={w} wb={w} cor={cor} />
       <Capsula a={b.cot} b={b.mao} wa={w} wb={w} cor={cor} />
@@ -186,8 +210,15 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
         {/* demais braços: atrás da cabeça (a cabeça cobre pescoço e ombro) */}
         {[bE, bD].filter((b) => !b.levantado).map(desenhaBraco)}
         {/* cabeça presa no topo do tronco: gira em volta do pescoço e o queixo entra um pouco no tronco */}
-        <g transform={`rotate(${a.cabeca} ${topo.x} ${topo.y}) translate(${topo.x} ${topo.y}) rotate(${-a.tronco})`}>
-          {rosto && ROSTOS[rosto] ? (() => {
+        {escova && !bD.levantado && <Escova mao={bD.mao} />}
+        <g transform={`rotate(${a.cabeca} ${topo.x} ${topo.y}) translate(${topo.x} ${topo.y + cabecaBaixa * 0.2 * D}) rotate(${-a.tronco}) scale(1 ${1 - 0.08 * cabecaBaixa})`}>
+          {costas ? (
+            <g>
+              <ellipse cx={0} cy={-R * 0.9 + 0.03 * D} rx={R * 0.98} ry={R * 0.86} fill="#ecebe6" stroke={cor} strokeWidth={0.035 * D} />
+              <path d={`M${-R * 0.55} ${-R * 1.45} Q0 ${-R * 1.62} ${R * 0.55} ${-R * 1.45}`} stroke="#9a9890" strokeWidth={0.02 * D} fill="none" opacity={0.6} />
+              <ellipse cx={-R * 0.25} cy={-R * 1.15} rx={R * 0.35} ry={R * 0.2} fill="#fff" opacity={0.35} />
+            </g>
+          ) : rosto && ROSTOS[rosto] ? (() => {
             const lw = D * 1.06, lh = lw * (ROSTOS[rosto].aspecto ?? 0.8);
             return <image href={staticFile(`rostos/${ROSTOS[rosto].arquivo}`)} x={-lw / 2} y={-lh + 0.1 * D} width={lw} height={lh} preserveAspectRatio="none" />;
           })() : (
@@ -196,6 +227,7 @@ export const StickChains: React.FC<Props> = ({ x, y = 0.86, escala = 1, largura,
         </g>
         {/* braço que acena ou aponta: na frente do rosto */}
         {[bE, bD].filter((b) => b.levantado).map(desenhaBraco)}
+        {escova && bD.levantado && <Escova mao={bD.mao} />}
       </g>
     </g>
   );

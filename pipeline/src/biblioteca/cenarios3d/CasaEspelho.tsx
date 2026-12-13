@@ -1,0 +1,301 @@
+import React from 'react';
+import { Cam, V3, poli, proj, caixa, rgb, discoChao, semente } from './motor3d';
+
+// ---------------------------------------------------------------------------
+// Cenários 3D do CURTO-04 "O espelho": banheiro (espelho sobre a pia) e sala (TV desligada).
+// Superfícies que refletem (espelho, tela da TV) desenham o MUNDO ESPELHADO pelo plano z do vidro,
+// recortado no formato do vidro. Assim o reflexo do personagem e do cômodo sai da própria geometria,
+// e o episódio pode fazer o reflexo desobedecer.
+// 1 unidade = 1 cm, y para baixo (chão em y = 0). Câmera olha para +z.
+// ---------------------------------------------------------------------------
+
+const P = (x: number, y: number, z: number): V3 => ({ x, y, z });
+type RGB = [number, number, number];
+export type Ator3D = { prof: number; el: React.ReactNode };
+type Quad = { pts: V3[]; fill: string; extra?: Record<string, unknown> };
+type Caixa = { min: V3; max: V3; cor: RGB; sombra?: boolean };
+type Mundo = { fundo: Quad[]; caixas: Caixa[]; detalhes: Quad[] };
+
+const norm = (v: V3) => { const n = Math.hypot(v.x, v.y, v.z) || 1; return { x: v.x / n, y: v.y / n, z: v.z / n }; };
+const LUZ_TETO = norm({ x: 0.15, y: 1, z: 0.45 });
+
+// espelha o mundo pelo plano z = zp
+const espQuad = (q: Quad, zp: number): Quad => ({ ...q, pts: q.pts.map((p) => P(p.x, p.y, 2 * zp - p.z)) });
+const espCaixa = (c: Caixa, zp: number): Caixa => ({ ...c, min: P(c.min.x, c.min.y, 2 * zp - c.max.z), max: P(c.max.x, c.max.y, 2 * zp - c.min.z) });
+const espelharMundo = (m: Mundo, zp: number, filtro: (q: Quad) => boolean = () => true): Mundo => ({
+  fundo: m.fundo.filter(filtro).map((q) => espQuad(q, zp)), caixas: m.caixas.filter((c) => c.max.z <= zp + 0.01 && c.min.z < zp - 3).map((c) => espCaixa(c, zp)), detalhes: m.detalhes.map((q) => espQuad(q, zp)),
+});
+
+const centro = (pts: V3[]) => P(pts.reduce((s, p) => s + p.x, 0) / pts.length, pts.reduce((s, p) => s + p.y, 0) / pts.length, pts.reduce((s, p) => s + p.z, 0) / pts.length);
+
+// desenha o mundo: fundo na ordem dada; caixas, detalhes e atores ordenados por profundidade
+const Render: React.FC<{ cam: Cam; m: Mundo; atores: Ator3D[]; prefixo: string }> = ({ cam, m, atores, prefixo }) => {
+  const pg = (pts: V3[], fill: string, extra: Record<string, unknown> = {}, key: string) => { const d = poli(cam, pts); return d ? <polygon key={key} points={d} fill={fill} {...extra} /> : null; };
+  const itens: Ator3D[] = [];
+  m.caixas.forEach((c, i) => {
+    const fs = caixa(cam, c.min, c.max, c.cor, LUZ_TETO);
+    const pc = proj(cam, P((c.min.x + c.max.x) / 2, c.max.y, c.min.z)).prof;
+    itens.push({ prof: pc, el: <g key={`${prefixo}c${i}`}>
+      {c.sombra !== false && c.max.y === 0 && pg([P(c.min.x - 5, 0, c.min.z - 6), P(c.max.x + 5, 0, c.min.z - 6), P(c.max.x + 5, 0, c.max.z + 3), P(c.min.x - 5, 0, c.max.z + 3)], '#000', { opacity: 0.4 }, `${prefixo}cs${i}`)}
+      {fs.sort((a, b) => b.prof - a.prof).map((f, j) => pg(f.pts, rgb(f.cor), { stroke: '#08090b', strokeWidth: 1.4, strokeLinejoin: 'round' }, `${prefixo}c${i}_${j}`))}
+    </g> });
+  });
+  m.detalhes.forEach((q, i) => {
+    const pc = proj(cam, centro(q.pts)).prof - 0.5;
+    itens.push({ prof: pc, el: pg(q.pts, q.fill, q.extra, `${prefixo}d${i}`) });
+  });
+  itens.push(...atores.filter((a) => a.prof > 6));
+  itens.sort((a, b) => b.prof - a.prof);
+  return <g>{m.fundo.map((q, i) => pg(q.pts, q.fill, q.extra, `${prefixo}f${i}`))}{itens.map((o, i) => <g key={`${prefixo}o${i}`}>{o.el}</g>)}</g>;
+};
+
+const azulejos = (x0: number, x1: number, y0: number, y1: number, z: number | null, xFixo: number | null, passo: number, cor: string, op: number, zz?: [number, number]): Quad[] => {
+  const q: Quad[] = [];
+  if (z !== null) {
+    for (let x = x0; x <= x1; x += passo) q.push({ pts: [P(x, y0, z), P(x + 0.8, y0, z), P(x + 0.8, y1, z), P(x, y1, z)], fill: cor, extra: { opacity: op } });
+    for (let y = y1; y >= y0; y -= passo) q.push({ pts: [P(x0, y, z), P(x1, y, z), P(x1, y - 0.8, z), P(x0, y - 0.8, z)], fill: cor, extra: { opacity: op } });
+  } else if (xFixo !== null && zz) {
+    for (let zq = zz[0]; zq <= zz[1]; zq += passo) q.push({ pts: [P(xFixo, y0, zq), P(xFixo, y0, zq + 0.8), P(xFixo, y1, zq + 0.8), P(xFixo, y1, zq)], fill: cor, extra: { opacity: op } });
+    for (let y = y1; y >= y0; y -= passo) q.push({ pts: [P(xFixo, y, zz[0]), P(xFixo, y, zz[1]), P(xFixo, y - 0.8, zz[1]), P(xFixo, y - 0.8, zz[0])], fill: cor, extra: { opacity: op } });
+  }
+  return q;
+};
+
+// =========================== BANHEIRO ===========================
+export const BANHO = { xE: -140, xD: 140, zFundo: 0, zFrente: -300, teto: -250, esp: { x0: -48, x1: 48, y0: -192, y1: -98 } };
+
+const mundoBanheiro = (luz: number, fundoLiso = false): Mundo => {
+  const { xE, xD, zFundo, zFrente, teto } = BANHO;
+  const k = luz;
+  const c = (r: number, g: number, b: number) => rgb([r * k, g * k, b * k]);
+  const fundo: Quad[] = [
+    { pts: [P(xE, teto, zFundo), P(xD, teto, zFundo), P(xD, 0, zFundo), P(xE, 0, zFundo)], fill: 'url(#bParedeF)' },
+    { pts: [P(xE, teto, zFrente), P(xE, teto, zFundo), P(xE, 0, zFundo), P(xE, 0, zFrente)], fill: 'url(#bParedeE)' },
+    { pts: [P(xD, teto, zFundo), P(xD, teto, zFrente), P(xD, 0, zFrente), P(xD, 0, zFundo)], fill: 'url(#bParedeD)' },
+    { pts: [P(xD, teto, zFrente), P(xE, teto, zFrente), P(xE, 0, zFrente), P(xD, 0, zFrente)], fill: c(44, 52, 50) },
+    { pts: [P(xE, teto, zFrente), P(xD, teto, zFrente), P(xD, teto, zFundo), P(xE, teto, zFundo)], fill: c(20, 23, 24) },
+    { pts: [P(xE, 0, zFrente), P(xD, 0, zFrente), P(xD, 0, zFundo), P(xE, 0, zFundo)], fill: 'url(#bPiso)' },
+    // porta do banheiro (parede da frente, só aparece no espelho e no ponto de vista do espelho): fresta escura
+    { pts: [P(110, -212, zFrente + 0.3), P(28, -212, zFrente + 0.3), P(28, 0, zFrente + 0.3), P(110, 0, zFrente + 0.3)], fill: c(58, 46, 40) },
+    { pts: [P(104, -206, zFrente + 0.5), P(34, -206, zFrente + 0.5), P(34, 0, zFrente + 0.5), P(104, 0, zFrente + 0.5)], fill: c(70, 56, 47) },
+    { pts: [P(104, -206, zFrente + 0.6), P(98, -206, zFrente + 0.6), P(98, 0, zFrente + 0.6), P(104, 0, zFrente + 0.6)], fill: '#020203' },
+    { pts: [P(46, -104, zFrente + 0.8), P(40, -104, zFrente + 0.8), P(40, -98, zFrente + 0.8), P(46, -98, zFrente + 0.8)], fill: '#9c8a64' },
+  ];
+  if (!fundoLiso) {
+    fundo.push(...azulejos(xE, xD, -125, 0, zFundo - 0.2, null, 25, '#0d1110', 0.55));
+    fundo.push(...azulejos(0, 0, -125, 0, null, xE + 0.2, 25, '#0d1110', 0.5, [zFrente, zFundo]));
+    fundo.push(...azulejos(0, 0, -125, 0, null, xD - 0.2, 25, '#0d1110', 0.5, [zFrente, zFundo]));
+    fundo.push({ pts: [P(xE, -127, zFundo - 0.3), P(xD, -127, zFundo - 0.3), P(xD, -124, zFundo - 0.3), P(xE, -124, zFundo - 0.3)], fill: '#0a0d0c', extra: { opacity: 0.8 } });
+    // oclusão nos cantos do chão
+    fundo.push({ pts: [P(xE, 0, zFundo - 40), P(xD, 0, zFundo - 40), P(xD, 0, zFundo), P(xE, 0, zFundo)], fill: 'url(#bOcl)' });
+    // poça de luz da luminária sobre o espelho
+    fundo.push({ pts: discoChao({} as Cam, 0, -70, 120, 110), fill: 'url(#bPoca)' });
+  }
+  const caixas: Caixa[] = [
+    { min: P(-66, -82, -54), max: P(66, 0, 0), cor: [62 * k, 58 * k, 52 * k] },            // gabinete da pia
+    { min: P(-70, -86, -58), max: P(70, -82, 0), cor: [170 * k, 170 * k, 162 * k], sombra: false }, // tampo
+    { min: P(-4, -104, -12), max: P(4, -86, -4), cor: [150 * k, 152 * k, 156 * k], sombra: false }, // torneira
+    { min: P(-3, -104, -24), max: P(3, -100, -12), cor: [150 * k, 152 * k, 156 * k], sombra: false }, // bica
+    { min: P(42, -100, -30), max: P(52, -86, -20), cor: [70 * k, 110 * k, 120 * k], sombra: false },  // copo das escovas
+    { min: P(-54, -197, -2.5), max: P(54, -192, 0), cor: [36 * k, 34 * k, 32 * k], sombra: false },  // moldura do espelho
+    { min: P(-54, -98, -2.5), max: P(54, -93, 0), cor: [36 * k, 34 * k, 32 * k], sombra: false },
+    { min: P(-54, -192, -2.5), max: P(-48, -98, 0), cor: [36 * k, 34 * k, 32 * k], sombra: false },
+    { min: P(48, -192, -2.5), max: P(54, -98, 0), cor: [36 * k, 34 * k, 32 * k], sombra: false },
+    { min: P(-42, -214, -9), max: P(42, -206, 0), cor: [210, 220, 196], sombra: false },              // luminária
+  ];
+  const detalhes: Quad[] = [
+    // cuba (elipse escura no tampo) e ralo
+    { pts: discoChao({} as Cam, 0, -30, 40, 20, -86.3), fill: c(118, 120, 116) },
+    { pts: discoChao({} as Cam, 0, -30, 34, 16, -86.4), fill: c(80, 84, 82) },
+    { pts: discoChao({} as Cam, 0, -28, 5, 3, -86.5), fill: '#0b0b0c' },
+    // portas do gabinete
+    { pts: [P(-1, -78, -54.3), P(1, -78, -54.3), P(1, -4, -54.3), P(-1, -4, -54.3)], fill: '#0d0c0b' },
+    { pts: [P(-12, -50, -54.4), P(-8, -50, -54.4), P(-8, -34, -54.4), P(-12, -34, -54.4)], fill: '#a59a84' },
+    { pts: [P(8, -50, -54.4), P(12, -50, -54.4), P(12, -34, -54.4), P(8, -34, -54.4)], fill: '#a59a84' },
+    // escovas no copo
+    { pts: [P(45, -116, -25), P(46.5, -116, -25), P(46.5, -100, -25), P(45, -100, -25)], fill: '#d84a4a' },
+    // toalha no aro (parede direita)
+    { pts: [P(xD - 1, -150, -150), P(xD - 1, -150, -110), P(xD - 6, -70, -108), P(xD - 6, -70, -152)], fill: c(110, 40, 44) },
+  ];
+  return { fundo, caixas, detalhes };
+};
+
+export type BanheiroProps = {
+  cam: Cam; t: number; luz?: number;
+  atores?: Ator3D[];           // mundo real
+  reflexo?: Ator3D[];          // dentro do espelho (já em coordenadas espelhadas)
+  noVidro?: React.ReactNode;   // marcas presas no vidro (mão, embaçado)
+  tremorVidro?: number;
+  vidroBranco?: number;        // flash do vidro nas batidas
+  semEspelho?: boolean;
+};
+
+export const Banheiro: React.FC<BanheiroProps> = ({ cam, t, luz = 1, atores = [], reflexo = [], noVidro, tremorVidro = 0, vidroBranco = 0 }) => {
+  const falha = (Math.sin(t * 1.3) > 0.992 ? 0.55 : 1) * (0.96 + 0.04 * Math.sin(t * 50));
+  const k = luz * falha;
+  const m = mundoBanheiro(k);
+  const { esp } = BANHO;
+  const vidro = [P(esp.x0, esp.y0, -0.3), P(esp.x1, esp.y0, -0.3), P(esp.x1, esp.y1, -0.3), P(esp.x0, esp.y1, -0.3)];
+  const dv = poli(cam, vidro);
+  const mEsp = espelharMundo(m, 0, (q) => !(q.pts.every((p) => Math.abs(p.z) < 1)));
+  const tv = tremorVidro * Math.sin(t * 120) * 3;
+  const lum = proj(cam, P(0, -206, -10));
+  return (
+    <svg width={cam.W} height={cam.H} style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="bParedeF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={rgb([58 * k, 66 * k, 62 * k])} /><stop offset="0.5" stopColor={rgb([74 * k, 86 * k, 80 * k])} /><stop offset="1" stopColor={rgb([50 * k, 58 * k, 55 * k])} /></linearGradient>
+        <linearGradient id="bParedeE" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={rgb([22 * k, 26 * k, 25 * k])} /><stop offset="1" stopColor={rgb([52 * k, 60 * k, 57 * k])} /></linearGradient>
+        <linearGradient id="bParedeD" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor={rgb([24 * k, 28 * k, 27 * k])} /><stop offset="1" stopColor={rgb([56 * k, 64 * k, 60 * k])} /></linearGradient>
+        <linearGradient id="bPiso" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor={rgb([30 * k, 32 * k, 33 * k])} /><stop offset="1" stopColor={rgb([62 * k, 66 * k, 64 * k])} /></linearGradient>
+        <radialGradient id="bPoca" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#e9f5d6" stopOpacity={0.16 * k} /><stop offset="1" stopColor="#e9f5d6" stopOpacity="0" /></radialGradient>
+        <linearGradient id="bOcl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity="0.6" /><stop offset="1" stopColor="#000" stopOpacity="0" /></linearGradient>
+        <linearGradient id="bVidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#bfe0d8" stopOpacity="0.10" /><stop offset="0.42" stopColor="#bfe0d8" stopOpacity="0.02" /><stop offset="0.47" stopColor="#e8fff8" stopOpacity="0.09" /><stop offset="0.53" stopColor="#bfe0d8" stopOpacity="0.01" /><stop offset="1" stopColor="#0a1412" stopOpacity="0.25" /></linearGradient>
+        <radialGradient id="bLum" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#efffe0" stopOpacity="0.5" /><stop offset="1" stopColor="#efffe0" stopOpacity="0" /></radialGradient>
+        {dv && <clipPath id="bClipEsp"><polygon points={dv} /></clipPath>}
+        <filter id="bRebo" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" /><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 -0.35" /></filter>
+      </defs>
+      <rect width={cam.W} height={cam.H} fill="#050606" />
+      <Render cam={cam} m={{ ...m, caixas: [], detalhes: [] }} atores={[]} prefixo="bf" />
+      {dv && (
+        <g clipPath="url(#bClipEsp)">
+          <g transform={`translate(${tv} 0)`}>
+            <rect width={cam.W} height={cam.H} fill="#060807" />
+            <Render cam={cam} m={mEsp} atores={reflexo} prefixo="be" />
+            <polygon points={dv} fill="#0c1513" opacity={0.18} />
+          </g>
+          <polygon points={dv} fill="url(#bVidro)" />
+          {noVidro}
+          {vidroBranco > 0 && <polygon points={dv} fill="#dff5ee" opacity={0.18 * vidroBranco} />}
+        </g>
+      )}
+      <Render cam={cam} m={{ ...m, fundo: [] }} atores={atores} prefixo="br" />
+      {lum.prof > 10 && <ellipse cx={lum.x} cy={lum.y} rx={70 * lum.s} ry={30 * lum.s} fill="url(#bLum)" opacity={k} />}
+      <rect width={cam.W} height={cam.H} filter="url(#bRebo)" opacity={0.06} style={{ mixBlendMode: 'overlay' }} />
+    </svg>
+  );
+};
+
+// =========================== SALA ===========================
+export const SALA = { xE: -330, xD: 330, zFundo: 300, zFrente: -420, teto: -260, telaZ: 291.5, tela: { x0: -95, x1: 95, y0: -168, y1: -72 } };
+
+const mundoSala = (k: number, cortina: number, lencol: number, retrato: number): Mundo => {
+  const { xE, xD, zFundo, zFrente, teto } = SALA;
+  const c = (r: number, g: number, b: number) => rgb([r * k, g * k, b * k]);
+  const zF = zFundo - 0.3;
+  const fundo: Quad[] = [
+    { pts: [P(xE, teto, zFundo), P(xD, teto, zFundo), P(xD, 0, zFundo), P(xE, 0, zFundo)], fill: 'url(#sParedeF)' },
+    { pts: [P(xE, teto, zFrente), P(xE, teto, zFundo), P(xE, 0, zFundo), P(xE, 0, zFrente)], fill: 'url(#sParedeE)' },
+    { pts: [P(xD, teto, zFundo), P(xD, teto, zFrente), P(xD, 0, zFrente), P(xD, 0, zFundo)], fill: 'url(#sParedeD)' },
+    { pts: [P(xD, teto, zFrente), P(xE, teto, zFrente), P(xE, 0, zFrente), P(xD, 0, zFrente)], fill: c(30, 30, 38) },
+    { pts: [P(xE, teto, zFrente), P(xD, teto, zFrente), P(xD, teto, zFundo), P(xE, teto, zFundo)], fill: c(12, 12, 16) },
+    { pts: [P(xE, 0, zFrente), P(xD, 0, zFrente), P(xD, 0, zFundo), P(xE, 0, zFundo)], fill: 'url(#sPiso)' },
+  ];
+  // tábuas do piso
+  for (let x = xE; x < xD; x += 22) fundo.push({ pts: [P(x, -0.1, zFrente), P(x + 0.9, -0.1, zFrente), P(x + 0.9, -0.1, zFundo), P(x, -0.1, zFundo)], fill: '#000', extra: { opacity: 0.35 } });
+  // tapete
+  fundo.push({ pts: [P(-150, -0.3, 60), P(150, -0.3, 60), P(150, -0.3, 230), P(-150, -0.3, 230)], fill: c(48, 26, 30) });
+  // janela (direita) com luar
+  const J = { x0: 165, x1: 295, y0: -212, y1: -92 };
+  fundo.push({ pts: [P(J.x0 - 6, J.y0 - 6, zF), P(J.x1 + 6, J.y0 - 6, zF), P(J.x1 + 6, J.y1 + 6, zF), P(J.x0 - 6, J.y1 + 6, zF)], fill: '#0b0b0e' });
+  fundo.push({ pts: [P(J.x0, J.y0, zF - 0.1), P(J.x1, J.y0, zF - 0.1), P(J.x1, J.y1, zF - 0.1), P(J.x0, J.y1, zF - 0.1)], fill: '#5a6f9c' });
+  fundo.push({ pts: [P(229, J.y0, zF - 0.2), P(232, J.y0, zF - 0.2), P(232, J.y1, zF - 0.2), P(229, J.y1, zF - 0.2)], fill: '#0b0b0e' });
+  // cortinas: abertas nas laterais, fecham no meio
+  const larg = 32 + (66 - 32) * cortina;
+  for (const lado of [0, 1]) {
+    const xa = lado === 0 ? J.x0 - 14 : J.x1 + 14 - larg, xb = xa + larg;
+    fundo.push({ pts: [P(xa, J.y0 - 16, zF - 3), P(xb, J.y0 - 16, zF - 3), P(xb + (lado ? 0 : 4), J.y1 + 30, zF - 3), P(xa - (lado ? 4 : 0), J.y1 + 30, zF - 3)], fill: c(70, 34, 40) });
+    for (let i = 1; i < 5; i++) { const xx = xa + (larg * i) / 5; fundo.push({ pts: [P(xx, J.y0 - 16, zF - 3.2), P(xx + 2.5, J.y0 - 16, zF - 3.2), P(xx + 2.5, J.y1 + 30, zF - 3.2), P(xx, J.y1 + 30, zF - 3.2)], fill: '#000', extra: { opacity: 0.35 } }); }
+  }
+  fundo.push({ pts: [P(J.x0 - 20, J.y0 - 20, zF - 3.5), P(J.x1 + 20, J.y0 - 20, zF - 3.5), P(J.x1 + 20, J.y0 - 16, zF - 3.5), P(J.x0 - 20, J.y0 - 16, zF - 3.5)], fill: '#15151a' });
+  // espelho da sala (esquerda) e o lençol caindo sobre ele
+  const E = { x0: -290, x1: -185, y0: -200, y1: -85 };
+  fundo.push({ pts: [P(E.x0 - 5, E.y0 - 5, zF), P(E.x1 + 5, E.y0 - 5, zF), P(E.x1 + 5, E.y1 + 5, zF), P(E.x0 - 5, E.y1 + 5, zF)], fill: '#1a1512' });
+  fundo.push({ pts: [P(E.x0, E.y0, zF - 0.1), P(E.x1, E.y0, zF - 0.1), P(E.x1, E.y1, zF - 0.1), P(E.x0, E.y1, zF - 0.1)], fill: 'url(#sEspelho)' });
+  if (lencol > 0) {
+    const yb = E.y0 - 8 + (E.y1 + 35 - (E.y0 - 8)) * lencol;
+    const pts: V3[] = [P(E.x0 - 14, E.y0 - 9, zF - 1.5), P(E.x1 + 14, E.y0 - 9, zF - 1.5)];
+    for (let i = 0; i <= 8; i++) { const u = 1 - i / 8; pts.push(P(E.x0 - 14 + (E.x1 - E.x0 + 28) * u + (u > 0 && u < 1 ? 0 : 0), yb + 6 * Math.sin(i * 1.9) * lencol, zF - 1.5)); }
+    fundo.push({ pts, fill: c(196, 194, 186) });
+    for (let i = 1; i < 6; i++) { const xx = E.x0 - 14 + ((E.x1 - E.x0 + 28) * i) / 6; fundo.push({ pts: [P(xx, E.y0 - 6, zF - 1.7), P(xx + 2, E.y0 - 6, zF - 1.7), P(xx + 5 * Math.sin(i), yb - 4, zF - 1.7), P(xx + 3 + 5 * Math.sin(i), yb - 4, zF - 1.7)], fill: '#000', extra: { opacity: 0.18 } }); }
+  }
+  // luminária de chão (canto esquerdo): única luz quente
+  const caixas: Caixa[] = [
+    { min: P(-135, -48, 255), max: P(135, 0, 300), cor: [44 * k, 36 * k, 34 * k] },                 // rack
+    { min: P(-100, -173, 292), max: P(100, -67, 299), cor: [16, 16, 18], sombra: false },          // TV
+    { min: P(-10, -67, 285), max: P(10, -48, 296), cor: [20, 20, 22], sombra: false },           // pé da TV
+    { min: P(-125, -44, -48), max: P(125, 0, 38), cor: [50 * k, 44 * k, 56 * k] },                // assento do sofá
+    { min: P(-125, -100, -66), max: P(125, 0, -44), cor: [46 * k, 40 * k, 52 * k] },              // encosto
+    { min: P(-140, -64, -66), max: P(-125, 0, 38), cor: [42 * k, 36 * k, 48 * k] },               // braço esq
+    { min: P(125, -64, -66), max: P(140, 0, 38), cor: [42 * k, 36 * k, 48 * k] },                 // braço dir
+    { min: P(-302, -4, 190), max: P(-282, 0, 210), cor: [30, 30, 32] },                           // base luminária
+    { min: P(-293.5, -150, 198.5), max: P(-290.5, -4, 201.5), cor: [30, 30, 32], sombra: false },  // haste
+  ];
+  // porta-retrato no rack: em pé (foto dele) ou virado para baixo
+  const det: Quad[] = [];
+  if (retrato < 1) {
+    const a = retrato * Math.PI / 2, h = 24;
+    const topo = P(115, -48 - h * Math.cos(a), 270 + h * Math.sin(a));
+    det.push({ pts: [P(103, -48, 270), P(127, -48, 270), P(127, topo.y, topo.z), P(103, topo.y, topo.z)], fill: '#2a211b' });
+    det.push({ pts: [P(105.5, -50.5, 269.8), P(124.5, -50.5, 269.8), P(124.5, topo.y + 2.5 * Math.cos(a), topo.z - 0.2 - 2.5 * Math.sin(a)), P(105.5, topo.y + 2.5 * Math.cos(a), topo.z - 0.2 - 2.5 * Math.sin(a))], fill: '#b8b2a2' });
+  } else {
+    caixas.push({ min: P(103, -51, 262), max: P(127, -48, 288), cor: [42, 33, 27], sombra: false });
+  }
+  return { fundo, caixas, detalhes: det };
+};
+
+export type SalaProps = {
+  cam: Cam; t: number;
+  cortina?: number; lencol?: number; retrato?: number; // 0..1
+  atores?: Ator3D[]; reflexoTV?: Ator3D[];
+  fotoRetrato?: React.ReactNode;    // conteúdo desenhado na foto (em pé)
+  brilhoTela?: number;
+};
+
+export const Sala: React.FC<SalaProps> = ({ cam, t, cortina = 0, lencol = 0, retrato = 0, atores = [], reflexoTV = [], fotoRetrato, brilhoTela = 1 }) => {
+  const luar = 1 - 0.75 * cortina;
+  const k = 0.75 + 0.25 * luar;
+  const m = mundoSala(k, cortina, lencol, retrato);
+  const { tela, telaZ } = SALA;
+  const vidro = [P(tela.x0, tela.y0, telaZ), P(tela.x1, tela.y0, telaZ), P(tela.x1, tela.y1, telaZ), P(tela.x0, tela.y1, telaZ)];
+  const dv = poli(cam, vidro);
+  const mEsp = espelharMundo(m, telaZ, (q) => !(q.pts.every((p) => p.z > SALA.zFundo - 5)));
+  const lamp = proj(cam, P(-292, -158, 200));
+  const lampE = proj(cam, P(-292, -158, 2 * telaZ - 200));
+  const led = proj(cam, P(92, -69, 291));
+  return (
+    <svg width={cam.W} height={cam.H} style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="sParedeF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={rgb([46 * k, 38 * k, 34 * k])} /><stop offset="0.6" stopColor={rgb([30 * k, 30 * k, 38 * k])} /><stop offset="1" stopColor={rgb([30 * k + 14 * luar, 34 * k + 16 * luar, 46 * k + 24 * luar])} /></linearGradient>
+        <linearGradient id="sParedeE" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={rgb([18 * k, 15 * k, 14 * k])} /><stop offset="1" stopColor={rgb([40 * k, 33 * k, 30 * k])} /></linearGradient>
+        <linearGradient id="sParedeD" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor={rgb([14 * k, 15 * k, 20 * k])} /><stop offset="1" stopColor={rgb([30 * k, 32 * k, 42 * k])} /></linearGradient>
+        <linearGradient id="sPiso" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor={rgb([26 * k, 20 * k, 19 * k])} /><stop offset="1" stopColor={rgb([50 * k, 40 * k, 36 * k])} /></linearGradient>
+        <linearGradient id="sEspelho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3b4650" /><stop offset="0.5" stopColor="#1b2128" /><stop offset="1" stopColor="#0d1014" /></linearGradient>
+        <radialGradient id="sLamp" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffcf8a" stopOpacity="0.55" /><stop offset="0.3" stopColor="#ff9d4a" stopOpacity="0.18" /><stop offset="1" stopColor="#ff9d4a" stopOpacity="0" /></radialGradient>
+        <linearGradient id="sTelaBrilho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#9fb2c8" stopOpacity="0.10" /><stop offset="0.35" stopColor="#9fb2c8" stopOpacity="0.02" /><stop offset="0.4" stopColor="#c8d8ea" stopOpacity="0.07" /><stop offset="0.48" stopColor="#9fb2c8" stopOpacity="0.0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
+        <filter id="sReflexoTV"><feColorMatrix values="0.6 0 0 0 0.01  0 0.62 0 0 0.012  0 0 0.7 0 0.018  0 0 0 1 0" /></filter>
+        {dv && <clipPath id="sClipTela"><polygon points={dv} /></clipPath>}
+        <filter id="sRebo" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" /><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 -0.35" /></filter>
+      </defs>
+      <rect width={cam.W} height={cam.H} fill="#040405" />
+      <Render cam={cam} m={{ ...m, caixas: [], detalhes: [] }} atores={[]} prefixo="sf" />
+      {lamp.prof > 10 && <circle cx={lamp.x} cy={lamp.y} r={160 * lamp.s} fill="url(#sLamp)" />}
+      <Render cam={cam} m={{ ...m, fundo: [] }} atores={atores} prefixo="sr" />
+      {dv && (
+        <g clipPath="url(#sClipTela)">
+          <rect width={cam.W} height={cam.H} fill="#030304" />
+          <g filter="url(#sReflexoTV)" opacity={brilhoTela}>
+            <Render cam={cam} m={mEsp} atores={reflexoTV} prefixo="st" />
+            {lampE.prof > 10 && <circle cx={lampE.x} cy={lampE.y} r={140 * lampE.s} fill="url(#sLamp)" />}
+          </g>
+          <polygon points={dv} fill="url(#sTelaBrilho)" />
+        </g>
+      )}
+      {led.prof > 10 && <g><circle cx={led.x} cy={led.y} r={0.9 * led.s} fill="#ff2a3a" /><circle cx={led.x} cy={led.y} r={4 * led.s} fill="#ff2a3a" opacity={0.15} /></g>}
+      {retrato < 0.5 && fotoRetrato}
+      {lamp.prof > 10 && (() => { const a = proj(cam, P(-310, -172, 200)), b = proj(cam, P(-274, -172, 200)), c2 = proj(cam, P(-282, -146, 200)), d = proj(cam, P(-302, -146, 200)); return <polygon points={`${a.x},${a.y} ${b.x},${b.y} ${c2.x},${c2.y} ${d.x},${d.y}`} fill="#d9a35e" opacity={0.9} />; })()}
+      <rect width={cam.W} height={cam.H} filter="url(#sRebo)" opacity={0.06} style={{ mixBlendMode: 'overlay' }} />
+    </svg>
+  );
+};
+
+export const _semente = semente;

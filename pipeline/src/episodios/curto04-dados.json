@@ -1,0 +1,355 @@
+{
+ "linha": {
+  "parou": 4.567,
+  "avo": 5.84,
+  "olhos_dele": 9.118,
+  "sai": 11.102,
+  "baixei": 12.513,
+  "pia": 13.88,
+  "canto": 16.017,
+  "mao": 17.13,
+  "vidro": 18.119,
+  "por_dentro": 18.965,
+  "tocs": [
+   19.87,
+   20.37,
+   20.87
+  ],
+  "entao": 21.546,
+  "voz_chorou": 23.324,
+  "me_ajuda": 25.164,
+  "trocou": 26.198,
+  "eu_sou": 27.768,
+  "ontem": 29.689,
+  "acordei": 33.047,
+  "olha": 35.472,
+  "so_uma": 36.483,
+  "fechei": 37.793,
+  "sala": 40.992,
+  "cobri": 41.766,
+  "virei": 43.431,
+  "cortina": 44.725,
+  "sentei": 46.654,
+  "frente": 49.736,
+  "tv": 50.776,
+  "tela": 52.314,
+  "sentado": 53.356,
+  "de_pe": 55.132,
+  "olhando": 57.009,
+  "fim_voz": 58.678,
+  "impacto": 58.523,
+  "fim": 59.62
+ },
+ "legendas": [
+  {
+   "t": 0.222,
+   "ate": 1.614,
+   "texto": "Meia-noite e cinco."
+  },
+  {
+   "t": 2.207,
+   "ate": 3.151,
+   "texto": "Eu escovava os"
+  },
+  {
+   "t": 3.151,
+   "ate": 3.938,
+   "texto": "dentes quando o"
+  },
+  {
+   "t": 3.938,
+   "ate": 4.882,
+   "texto": "meu reflexo parou"
+  },
+  {
+   "t": 4.882,
+   "ate": 5.511,
+   "texto": "de escovar."
+  },
+  {
+   "t": 5.84,
+   "ate": 6.997,
+   "texto": "Minha avó dizia:"
+  },
+  {
+   "t": 6.997,
+   "ate": 7.961,
+   "texto": "se o reflexo"
+  },
+  {
+   "t": 7.961,
+   "ate": 8.732,
+   "texto": "parar de te"
+  },
+  {
+   "t": 8.732,
+   "ate": 9.118,
+   "texto": "copiar,"
+  },
+  {
+   "t": 9.118,
+   "ate": 9.889,
+   "texto": "não olha nos"
+  },
+  {
+   "t": 9.889,
+   "ate": 10.661,
+   "texto": "olhos dele."
+  },
+  {
+   "t": 11.102,
+   "ate": 11.641,
+   "texto": "É assim que"
+  },
+  {
+   "t": 11.641,
+   "ate": 12.046,
+   "texto": "ele sai."
+  },
+  {
+   "t": 12.513,
+   "ate": 13.476,
+   "texto": "Baixei a cabeça."
+  },
+  {
+   "t": 13.88,
+   "ate": 15.459,
+   "texto": "Fiquei encarando a"
+  },
+  {
+   "t": 15.459,
+   "ate": 15.635,
+   "texto": "pia."
+  },
+  {
+   "t": 16.017,
+   "ate": 16.588,
+   "texto": "No canto do"
+  },
+  {
+   "t": 16.588,
+   "ate": 16.874,
+   "texto": "olho,"
+  },
+  {
+   "t": 17.13,
+   "ate": 17.695,
+   "texto": "a mão dele"
+  },
+  {
+   "t": 17.695,
+   "ate": 18.543,
+   "texto": "encostou no vidro."
+  },
+  {
+   "t": 18.965,
+   "ate": 19.57,
+   "texto": "Por dentro."
+  },
+  {
+   "t": 19.87,
+   "ate": 20.32,
+   "texto": "TOC."
+  },
+  {
+   "t": 20.37,
+   "ate": 20.82,
+   "texto": "TOC."
+  },
+  {
+   "t": 20.87,
+   "ate": 21.32,
+   "texto": "TOC."
+  },
+  {
+   "t": 21.546,
+   "ate": 22.023,
+   "texto": "Então,"
+  },
+  {
+   "t": 22.339,
+   "ate": 23.048,
+   "texto": "do espelho,"
+  },
+  {
+   "t": 23.324,
+   "ate": 24.239,
+   "texto": "a minha própria"
+  },
+  {
+   "t": 24.239,
+   "ate": 24.788,
+   "texto": "voz chorou:"
+  },
+  {
+   "t": 25.164,
+   "ate": 25.837,
+   "texto": "Me ajuda."
+  },
+  {
+   "t": 26.198,
+   "ate": 27.08,
+   "texto": "Ele me trocou"
+  },
+  {
+   "t": 27.08,
+   "ate": 27.433,
+   "texto": "ontem."
+  },
+  {
+   "t": 27.768,
+   "ate": 28.548,
+   "texto": "Eu sou você"
+  },
+  {
+   "t": 28.548,
+   "ate": 29.328,
+   "texto": "de verdade."
+  },
+  {
+   "t": 29.689,
+   "ate": 30.753,
+   "texto": "Ontem,"
+  },
+  {
+   "t": 30.996,
+   "ate": 31.82,
+   "texto": "nesse banheiro,"
+  },
+  {
+   "t": 32.089,
+   "ate": 32.712,
+   "texto": "eu apaguei."
+  },
+  {
+   "t": 33.047,
+   "ate": 33.943,
+   "texto": "Acordei no chão"
+  },
+  {
+   "t": 33.943,
+   "ate": 34.661,
+   "texto": "sem lembrar de"
+  },
+  {
+   "t": 34.661,
+   "ate": 35.019,
+   "texto": "nada."
+  },
+  {
+   "t": 35.472,
+   "ate": 36.097,
+   "texto": "Olha pra mim."
+  },
+  {
+   "t": 36.483,
+   "ate": 37.41,
+   "texto": "Só uma vez."
+  },
+  {
+   "t": 37.793,
+   "ate": 38.659,
+   "texto": "Fechei os olhos"
+  },
+  {
+   "t": 38.659,
+   "ate": 39.178,
+   "texto": "e saí de"
+  },
+  {
+   "t": 39.178,
+   "ate": 39.524,
+   "texto": "costas,"
+  },
+  {
+   "t": 39.524,
+   "ate": 40.736,
+   "texto": "tateando a parede."
+  },
+  {
+   "t": 40.992,
+   "ate": 41.527,
+   "texto": "Na sala,"
+  },
+  {
+   "t": 41.766,
+   "ate": 42.633,
+   "texto": "cobri o espelho"
+  },
+  {
+   "t": 42.633,
+   "ate": 43.211,
+   "texto": "com o lençol."
+  },
+  {
+   "t": 43.431,
+   "ate": 44.725,
+   "texto": "Virei o porta-retrato."
+  },
+  {
+   "t": 44.725,
+   "ate": 45.696,
+   "texto": "Fechei a cortina"
+  },
+  {
+   "t": 45.696,
+   "ate": 46.343,
+   "texto": "da janela."
+  },
+  {
+   "t": 46.654,
+   "ate": 48.341,
+   "texto": "Sentei no sofá"
+  },
+  {
+   "t": 48.341,
+   "ate": 49.455,
+   "texto": "e respirei."
+  },
+  {
+   "t": 49.736,
+   "ate": 50.546,
+   "texto": "Na minha frente,"
+  },
+  {
+   "t": 50.776,
+   "ate": 51.896,
+   "texto": "a TV desligada."
+  },
+  {
+   "t": 52.314,
+   "ate": 53.112,
+   "texto": "Na tela preta,"
+  },
+  {
+   "t": 53.356,
+   "ate": 54.359,
+   "texto": "eu estava sentado"
+  },
+  {
+   "t": 54.359,
+   "ate": 54.788,
+   "texto": "no sofá."
+  },
+  {
+   "t": 55.132,
+   "ate": 55.918,
+   "texto": "O meu reflexo"
+  },
+  {
+   "t": 55.918,
+   "ate": 56.705,
+   "texto": "estava de pé."
+  },
+  {
+   "t": 57.009,
+   "ate": 58.055,
+   "texto": "Olhando nos meus"
+  },
+  {
+   "t": 58.055,
+   "ate": 58.473,
+   "texto": "olhos."
+  }
+ ]
+}
