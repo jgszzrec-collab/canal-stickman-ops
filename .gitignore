@@ -3,3 +3,5 @@ node_modules/
 *.local
 pipeline/out/
 episodios/*/render/*.mp4
+pipeline/public/episodios/*/mix-bruto.wav
+episodios/*/audio/voz-editada.wav
