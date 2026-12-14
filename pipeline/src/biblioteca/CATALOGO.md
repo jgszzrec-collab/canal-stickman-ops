@@ -24,3 +24,9 @@ Próximos do sprint 0: cenários `estrada`, `quarto-escuro`, `floresta`, `corred
 - Uso no storyboard: `"rosto": "r03-apavorado"` no personagem, ou `"closeUp": { "rosto": "r04-sombrio" }`
 - Escalada padrão do incidente: feliz → debochado → inexpressivo → triste → abatido → malicioso → sinistro → chocado → tenso → apavorado → zoeiro → insano → sombrio
 - Agentes 04 e 06: consultem o banco (db_query na coleção `rostos`) para escolher o rosto de cada cena pela emoção/situação
+
+## Cenários 3D: sólidos e ordem espacial (v2 de qualidade, 14/12)
+- `cenarios3d/solidos.tsx`: malhas geradas em código — `bloco` (caixa com cantos arredondados), `almofada`, `esfera`, `torno` (perfil girado: pés de cama, abajur, maçaneta), `prisma` (cortina pregueada), `girarY` (porta na dobradiça), `deformar` (dobras). Desenho com cel shading em 3 faixas, brilho por material (madeira, tecido, metal, plástico, cerâmica, papel), contorno só na silhueta, quinas vivas e sombra de contato (`apoio`). Use no `Mundo.solidos` em vez de `caixas` para objetos novos.
+- `cenarios3d/ordem.ts`: ordenação pela ÁREA DE OCUPAÇÃO (caixa envolvente). Todo ator deve passar `vol` (`Ator3D.vol`); sem ele, entra só pela profundidade. Itens inteiramente atrás da câmera ou fora do quadro não entram.
+- Interações: `Tubo` (membro contínuo ombro→cotovelo→punho), `MaoAgarra` (palma atrás + dedos na frente do que é agarrado), `pontoPorta(abre, u, y)` (ponto preso na folha da porta).
+- Inspeção: `node pipeline/inspecionar.mjs <saida> <composição> <escala> t1 t2 ...` renderiza quadros soltos para revisão.

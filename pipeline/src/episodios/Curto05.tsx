@@ -2,10 +2,10 @@ import React from 'react';
 import { AbsoluteFill, useCurrentFrame, Audio, staticFile, Easing } from 'remotion';
 import { StickChains, type BocaRig } from '../biblioteca/StickChains';
 import type { Angulos } from '../biblioteca/Stickman';
-import { Quarto, QUARTO, bordaPorta, type EstadoQuarto } from '../biblioteca/cenarios3d/Quarto';
+import { Quarto, QUARTO, bordaPorta, pontoPorta, type EstadoQuarto } from '../biblioteca/cenarios3d/Quarto';
 import type { Ator3D } from '../biblioteca/cenarios3d/CasaEspelho';
 import { Cam, proj, V3 } from '../biblioteca/cenarios3d/motor3d';
-import { Intruso, IntrusoDeitado, MaoPalida, MaoPOV, DedosBorda, type PoseIntruso } from '../biblioteca/Personagens05';
+import { Intruso, IntrusoDeitado, MaoPalida, MaoPOV, DedosBorda, Tubo, MaoAgarra, type PoseIntruso } from '../biblioteca/Personagens05';
 import { Grao } from '../biblioteca/Efeitos';
 import DADOS from './curto05-dados.json';
 
@@ -35,13 +35,17 @@ const mira = (pos: V3, alvo: V3, focal: number): Cam => {
 
 // ---------------- onde está cada um ----------------
 const KX = -150, KZ = 167, KALT = 118;           // protagonista sentado na cama
-const KX2 = -115, KZ2 = 130;                      // depois que põe o pé no chão: na beirada
-const kidPos = (t: number) => (t >= L.pe && t < L.manha ? { x: KX2, z: KZ2 } : { x: KX, z: KZ });
-const CABECA_KID = (t: number) => { const k = kidPos(t); return P(k.x, C.topo - 0.62 * KALT, k.z); };
+const KX2 = -115, KZ2 = 119;                      // depois que põe o pé no chão: sentado na beirada (frente do colchão)
+const Y_SENTADO = C.topo - 5, Y_BEIRADA = -50;    // altura do quadril: em cima do cobertor / na quina do colchão
+const naBeirada = (t: number) => t >= L.pe && t < L.manha;
+const kidPos = (t: number) => (naBeirada(t) ? { x: KX2, z: KZ2, yq: Y_BEIRADA } : { x: KX, z: KZ, yq: Y_SENTADO });
+const CABECA_KID = (t: number) => { const k = kidPos(t); return P(k.x, k.yq - 0.62 * KALT, k.z); };
 const PORTA_ABRE = (t: number) => (t < L.agora ? rampa(t, L.rangeu + 0.05, 1.3) * 0.16 * (1 - rampa(t, L.bateu + 0.3, 0.18)) : 0);
 const MAO_PORTA = (t: number) => { const b = bordaPorta(0.16); return P(lerp(206, b.x - 4, rampa(t, L.entrou + 0.1, 0.9)), -96, b.z + 1); };
 const ALVO_DEDOS = P(-64, 0, 90);
-const TORNOZELO = P(-118, -7, 107);
+// pernas na beirada da cama: quadril -> joelho -> pé (cm). A perna 1 desce até o chão; a 2 fica pendurada.
+const PERNA1_PE = P(KX2 - 6, -1.5, 108), PERNA1_JOELHO = P(KX2 - 5, -27, 107.5);
+const TORNOZELO = P(KX2 - 6, -6.5, 108.6);
 
 type Homem = { modo: 'pe'; x: number; z: number; y0: number; pose: PoseIntruso } | { modo: 'deitado'; cab: V3; maoD?: V3; boca: string; luz: number } | { modo: 'fora' };
 const homemEm = (t: number, f: number): Homem => {
@@ -64,7 +68,7 @@ const homemEm = (t: number, f: number): Homem => {
   if (t < L.cravou) {
     const k = rampa(t, L.enfiou + 0.15, 1.0);
     const fala = t >= DADOS.falas.eles[0] - 0.05 && t <= DADOS.falas.eles[1] + 0.1;
-    const segura = t > L.agarrou + 0.45;
+    const segura = t > L.agarrou + 0.05;   // o braço começa a sair de baixo da cama antes do contato (0,45 s)
     return { modo: 'deitado', cab: lerpV(P(-55, -13, 92), P(-100, -13, 150), k), maoD: segura ? TORNOZELO : undefined, boca: fala ? (DADOS.boca.homem[f] ?? 'X') : 'X', luz: t > L.acendeu ? 0.8 : 0 };
   }
   if (t < L.bateu) {
@@ -74,7 +78,7 @@ const homemEm = (t: number, f: number): Homem => {
   if (t < L.manha) {
     const k = rampa(t, L.bateu, 0.35);
     const empurrao = pulsos(t, [L.segurou + 0.6, L.segurou + 1.05, L.segurou + 1.55, L.segurou + 2.0], 0.3);
-    return { modo: 'pe', x: lerp(-52, 186 - 4 * empurrao, k), z: lerp(98, 6, k), y0: 0, pose: { ag: 0.12 + 0.1 * empurrao, faca: 'E', mE: { x: -72, y: 36 }, facaAng: -20, mD: { x: 72, y: 36 }, tronco: 3 * empurrao, cab: -6 + 4 * empurrao } };
+    return { modo: 'pe', x: lerp(-52, 178 - 4 * empurrao, k), z: lerp(98, 6, k), y0: 0, pose: { ag: 0.12 + 0.1 * empurrao, faca: 'E', mE: { x: -72, y: 36 }, facaAng: -20, mD: { x: 72, y: 36 }, tronco: 3 * empurrao, cab: -6 + 4 * empurrao } };
   }
   return { modo: 'fora' };
 };
@@ -107,17 +111,22 @@ const kidPose = (t: number): Angulos => {
 };
 const kidAtor = (cam: Cam, t: number, f: number, costas: boolean): Ator3D | null => {
   const k = kidPos(t);
-  const y0 = C.topo + 0.365 * KALT;               // pés "dentro" do colchão: o quadril fica na altura da coberta
+  const y0 = k.yq + 0.365 * KALT;                 // pés "dentro" do colchão: o quadril fica na altura pedida
   const pe = proj(cam, P(k.x, y0, k.z));
   if (pe.prof < 8) return null;
   const escala = (KALT * pe.s) / (345 * (H / 1080));
-  const corte = proj(cam, P(k.x, C.topo - 1.5, k.z));
+  // corte na linha do quadril: as pernas dele ou estão embaixo do cobertor (volume das pernas no Quarto)
+  // ou são desenhadas em 3D por pernaAtores (beirada da cama)
+  const corte = proj(cam, P(k.x, k.yq + 1, k.z));
   const fala = t >= DADOS.falas.mostra[0] - 0.05 && t <= DADOS.falas.mostra[1] + 0.1;
   const boca = (fala ? DADOS.boca.protagonista[f] ?? 'X' : 'X') as BocaRig;
   const id = `ck${f}${costas ? 'c' : ''}`;
-  const base = proj(cam, P((C.x0 + C.x1) / 2, -42, C.z0)).prof;   // desenhado logo depois da cama (está sentado nela)
+  // área de ocupação: do quadril para cima, em cima do cobertor (sentado) ou na frente do colchão (beirada)
+  const vol = naBeirada(t)
+    ? { min: P(k.x - 14, k.yq - 0.66 * KALT, k.z - 8), max: P(k.x + 14, k.yq, C.z0 - 0.5) }
+    : { min: P(k.x - 14, k.yq - 0.66 * KALT, k.z - 10), max: P(k.x + 14, k.yq, k.z + 10) };
   return {
-    prof: base - 0.3,
+    prof: pe.prof, vol,
     el: (
       <g>
         <defs><clipPath id={id}><rect x={-W} y={-H} width={3 * W} height={H + corte.y} /></clipPath></defs>
@@ -128,30 +137,77 @@ const kidAtor = (cam: Cam, t: number, f: number, costas: boolean): Ator3D | null
     ),
   };
 };
-// perna que desce da cama até o chão (a partir de "Pus o pé no chão") e a mão do homem no tornozelo
+// Pernas na beirada da cama (a partir de "Pus o pé no chão") e a mão do homem agarrando o tornozelo.
+// A pegada é uma interação em etapas: o braço sai de baixo da cama (ombro -> cotovelo -> punho em 3D),
+// a mão chega por trás do tornozelo com ultrapassagem, os dedos se fecham pela FRENTE da perna e o
+// polegar/palma ficam ATRÁS (camadas: braço+palma -> perna -> dedos); a perna dá um tranco e treme.
 const pernaAtores = (cam: Cam, t: number, h: Homem, semBraco = false): Ator3D[] => {
-  if (t < L.pe + 0.05 || t >= L.manha) return [];
-  const desce = rampa(t, L.pe + 0.1, 0.7);
-  const quadril = P(KX2 + 2, C.topo + 2, KZ2 - 6);
-  const joelho = P(-117, lerp(-52, -40, desce), lerp(118, 116, desce));
-  const peP = lerpV(P(-116, -46, 112), P(-118, -1.5, 107), desce);
-  const a = proj(cam, quadril), b = proj(cam, joelho), c = proj(cam, peP);
-  if (Math.min(a.prof, b.prof, c.prof) < 8) return [];
-  const w = 0.065 * 150 * (KALT * b.s) / 345;
-  const out: Ator3D[] = [{ prof: proj(cam, C.z0 > 0 ? P(-117, -20, 112) : quadril).prof, el: <path d={`M${a.x} ${a.y} L${b.x} ${b.y} L${c.x} ${c.y} l${-14 * c.s * 0.35} 0`} stroke="#000" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" /> }];
-  if (h.modo === 'deitado' && h.maoD && !semBraco) {
-    const tremor = t > L.tremia - 0.1 ? Math.sin(t * 61) * 1.2 : 0;
-    const ombro = proj(cam, P(h.cab.x + 4, -9, h.cab.z - 12)), m = proj(cam, P(TORNOZELO.x + tremor, TORNOZELO.y, TORNOZELO.z));
-    const agarra = rampa(t, L.agarrou + 0.45, 0.12);
-    const mx = lerp(ombro.x, m.x, agarra), my = lerp(ombro.y, m.y, agarra);
-    out.push({ prof: c.prof - 0.5, el: (
-      <g>
-        <line x1={ombro.x} y1={ombro.y} x2={mx} y2={my} stroke="#262a33" strokeWidth={6 * m.s} strokeLinecap="round" />
-        <circle cx={mx} cy={my} r={3.8 * m.s} fill="#34343a" />
-        {agarra > 0.9 && [0, 1, 2, 3].map((i) => <path key={i} d={`M ${mx - 3 * m.s} ${my - (3 - i * 2) * m.s} q ${-5 * m.s} ${-1 * m.s} ${-4 * m.s} ${3 * m.s}`} stroke="#34343a" strokeWidth={2.2 * m.s} fill="none" strokeLinecap="round" />)}
-      </g>
-    ) });
+  if (!naBeirada(t)) return [];
+  const desce = rampa(t, L.pe + 0.1, 0.75);
+  const agarra = h.modo === 'deitado' && h.maoD && !semBraco ? 1 : 0;
+  const tAg = L.agarrou + 0.45;
+  const chega = agarra ? clamp((t - (tAg - 0.32)) / 0.32) : 0;                 // braço viajando até o tornozelo
+  const fecha = agarra ? Easing.out(Easing.back(2.2))(clamp((t - tAg) / 0.14)) : 0; // dedos fechando
+  const tranco = agarra ? pulsos(t, [tAg], 0.45) : 0;                           // a perna é puxada
+  const tremor = t > L.tremia - 0.1 && t < L.mostra ? Math.sin(t * 61) * 0.9 : 0;
+  const o = P(tranco * 0 + tremor * 0.3, -tranco * 1.2, tranco * 3.5);           // deslocamento do pé (puxão)
+  // perna 1: antecipação (o pé vai à frente) e depois pousa no chão
+  const arco = Math.sin(Math.PI * desce) * 6;
+  const pe1 = lerpV(P(KX2 - 6, -24, 113), PERNA1_PE, desce);
+  const pe1b = P(pe1.x + o.x, pe1.y + o.y, pe1.z - arco + o.z);
+  const joe1 = lerpV(P(KX2 - 5, -42, 106), PERNA1_JOELHO, desce);
+  const quad1 = P(KX2 - 4, Y_BEIRADA, 119);
+  // perna 2: pendurada, balançando de leve (antes) e encolhida de medo (depois da pegada)
+  const enc = rampa(t, tAg + 0.1, 0.4);
+  const bal = Math.sin(t * 2.4) * 2 * (1 - enc);
+  const quad2 = P(KX2 + 5, Y_BEIRADA, 119), joe2 = P(KX2 + 6, lerp(-34, -40, enc), 111 + bal * 0.3), pe2 = P(KX2 + 7, lerp(-17, -28, enc), lerp(116, 117, enc) + bal);
+  const pr = (p: V3) => proj(cam, p);
+  const pts = [quad1, joe1, pe1b, quad2, joe2, pe2].map(pr);
+  if (pts.some((q) => q.prof < 6)) return [];
+  const w = Math.max(2, 3.3 * pts[1].s);
+  const pernaD = (q: typeof pts[0], j: typeof pts[0], pp: typeof pts[0], ponta: V3) => {
+    const tp = pr(ponta);
+    return <path d={`M${q.x} ${q.y} L${j.x} ${j.y} L${pp.x} ${pp.y} L${tp.x} ${tp.y}`} stroke="#000" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
+  };
+  const volPerna = { min: P(KX2 - 11, Y_BEIRADA - 2, 100), max: P(KX2 + 9, 0, C.z0 - 2.2) };
+  const out: Ator3D[] = [];
+  // braço do homem (atrás da perna) e palma/polegar por trás do tornozelo
+  let atras: React.ReactNode = null, frente: React.ReactNode = null;
+  if (agarra && h.modo === 'deitado') {
+    const ombro = P(h.cab.x + 8, -9, h.cab.z - 12);
+    const tz = P(TORNOZELO.x + o.x + 2.6, TORNOZELO.y + o.y, TORNOZELO.z + o.z + 2.2);   // a mão encosta por trás/lado
+    const ini = P(ombro.x - 6, -5, ombro.z - 10);
+    const k = Easing.out(Easing.back(1.4))(chega);
+    const mao = P(lerp(ini.x, tz.x, k), lerp(ini.y, tz.y, k) - Math.sin(Math.PI * chega) * 4, lerp(ini.z, tz.z, k));
+    const meio = P((ombro.x + mao.x) / 2 + 9, Math.min(-2.5, (ombro.y + mao.y) / 2 + 3), (ombro.z + mao.z) / 2 + 2);
+    const a = pr(ombro), m = pr(meio), b = pr(mao);
+    if (a.prof > 6 && m.prof > 6 && b.prof > 6) {
+      const sArm = m.s;
+      const tor = pr(P(TORNOZELO.x + o.x, TORNOZELO.y + o.y, TORNOZELO.z + o.z));
+      const dirPerna = (Math.atan2(pts[2].x - pts[1].x, pts[2].y - pts[1].y) * 180) / Math.PI;
+      const ux = Math.sin(dirPerna * Math.PI / 180), uy = Math.cos(dirPerna * Math.PI / 180);
+      const lado = ((b.x - tor.x) * -uy + (b.y - tor.y) * ux) >= 0 ? 1 : -1;
+      const r = 4.6 * tor.s;
+      atras = (
+        <g>
+          <Tubo a={a} m={m} b={b} wa={8.5 * sArm} wm={7 * sArm} wb={6 * sArm} cor="#1f232c" luz="#3c4560" traco={1.4} />
+          {chega > 0.98 && <MaoAgarra a={tor} dir={dirPerna} w={w} r={r} fecha={fecha} parte="tras" de={lado} />}
+          {chega <= 0.98 && <circle cx={b.x} cy={b.y} r={r} fill="#2e2e34" stroke="#0b0c10" strokeWidth={1.6} />}
+        </g>
+      );
+      if (chega > 0.98) frente = <MaoAgarra a={tor} dir={dirPerna} w={w} r={r} fecha={fecha} parte="frente" de={lado} />;
+    }
   }
+  out.push({ prof: pts[1].prof, vol: volPerna, el: (
+    <g>
+      {atras}
+      {pernaD(pts[3], pts[4], pts[5], P(pe2.x - 1, pe2.y + 1, pe2.z - 5))}
+      {pernaD(pts[0], pts[1], pts[2], P(pe1b.x - 1, pe1b.y, pe1b.z - 6))}
+      {/* sombra de contato do pé no chão */}
+      {desce > 0.9 && (() => { const c = pr(P(pe1b.x - 1, -0.3, pe1b.z - 2)); return <ellipse cx={c.x} cy={c.y} rx={6 * c.s} ry={2 * c.s} fill="#000" opacity={0.45} />; })()}
+      {frente}
+    </g>
+  ) });
   return out;
 };
 
@@ -162,12 +218,17 @@ const homemAtor = (cam: Cam, t: number, h: Homem, perto = false): Ator3D | null 
     if (c.prof < 8) return null;
     const s = (14 * c.s) / 50;      // cabeça ~28 cm
     const escuro = perto ? 0.05 : 0.25 + 0.35 * clamp((h.cab.z - 110) / 40);
-    return { prof: c.prof, el: <IntrusoDeitado x={c.x} y={c.y} s={s} boca={h.boca} luz={h.luz} escuro={escuro} maoD={h.maoD ? undefined : undefined} /> };
+    // deitado embaixo do estrado: ocupa só a faixa entre o chão e o estrado
+    const vol = { min: P(h.cab.x - 24, -27, h.cab.z - 16), max: P(h.cab.x + 24, 0, h.cab.z + 15) };   // cabeça e ombros (o resto do corpo some embaixo da cama)
+    return { prof: c.prof, vol, el: <IntrusoDeitado x={c.x} y={c.y} s={s} boca={h.boca} luz={h.luz} escuro={escuro} semBracoD={!!h.maoD && !perto} /> };
   }
   const pe = proj(cam, P(h.x, h.y0, h.z));
   if (pe.prof < 8) return null;
   const s = (182 * pe.s) / 345;
-  return { prof: pe.prof, el: <Intruso x={pe.x} y={pe.y} s={s} pose={h.pose} /> };
+  const alt = 182 * (1 - 0.4 * (h.pose.ag ?? 0));
+  // pegada do corpo (tronco/quadril); braços e pés podem sair dela sem forçar ordem errada contra parede/porta
+  const vol = { min: P(h.x - 15, h.y0 - alt, h.z - 15), max: P(h.x + 15, h.y0, h.z + 15) };
+  return { prof: pe.prof, vol, el: <Intruso x={pe.x} y={pe.y} s={s} pose={h.pose} /> };
 };
 
 // dedos da "mãe" que entram pela fresta e se esticam pelo chão até a cama
@@ -210,8 +271,7 @@ const dedosBordaAtor = (cam: Cam, t: number): Ator3D[] => {
   const fim = t >= L.impacto && t < L.impacto + 0.4;
   if (!fim && (t < L.dedos + 0.25 || t >= L.entrou + 0.2)) return [];
   const ab = fim ? 0.16 : PORTA_ABRE(t);
-  const b = bordaPorta(ab);
-  const q = proj(cam, P(b.x - 0.5, -126, b.z + 0.5));
+  const q = proj(cam, pontoPorta(ab, 1, -126, 0.3));
   if (q.prof < 8) return [];
   const entra = fim ? 1 : rampa(t, L.dedos + 0.3, 0.7);
   return [{ prof: q.prof - 2, el: <DedosBorda x={q.x} y={q.y} esc={q.s * 0.46} entra={entra} longos={1.25} /> }];
@@ -326,8 +386,19 @@ export const Curto05: React.FC = () => {
   const alvo = typeof p.alvo === 'function' ? p.alvo(t) : p.alvo;
   const choque = 2.4 * pulsos(t, [L.neles - 0.05], 0.45) + 1.6 * pulsos(t, [L.bateu + 0.25], 0.35) + 0.8 * pulsos(t, [L.agarrou + 0.45], 0.3) + 2.0 * pulsos(t, [L.impacto], 0.4)
     + 0.5 * pulsos(t, [L.segurou + 0.6, L.segurou + 1.05, L.segurou + 1.55, L.segurou + 2.0], 0.25);
-  const cam0 = mira(pos, alvo, p.focal);
-  const cam: Cam = { ...cam0, x: cam0.x + Math.sin(t * 83) * 1.4 * choque, y: cam0.y + Math.cos(t * 71) * 1.2 * choque };
+  // câmera: empurrão lento (push-in) durante o plano, mais forte nos planos de tensão; câmera na mão
+  // determinística (somas de senos do tempo, nunca relógio); tremor de impacto nos choques
+  const tenso = /faca|dedo|cravou|nenhum|sob-cama|tornozelo|esticam|bateu|segurou|range|gritar|mostra/.test(p.nome);
+  const calmo = p.nome.startsWith('flash') || p.nome.startsWith('manha');
+  const push = 1 + (tenso ? 0.07 : calmo ? 0.025 : 0.04) * sm(u);
+  const amp = calmo ? 0.35 : tenso ? 1.1 : 0.7;
+  const hx = amp * (0.6 * Math.sin(t * 1.31) + 0.35 * Math.sin(t * 2.73 + 0.4) + 0.15 * Math.sin(t * 5.1 + 2));
+  const hy = amp * (0.5 * Math.sin(t * 1.67 + 1) + 0.3 * Math.sin(t * 3.11 + 2.2) + 0.12 * Math.sin(t * 4.7));
+  const cam0 = mira(pos, alvo, p.focal * push);
+  const cam: Cam = { ...cam0, x: cam0.x + hx + Math.sin(t * 83) * 1.4 * choque, y: cam0.y + hy + Math.cos(t * 71) * 1.2 * choque };
+  // inclinação holandesa só nos planos de ameaça (entra suave com o plano)
+  const ROLL: Record<string, number> = { 'faca-close': -3.5, 'dedo-labios': 3, 'quatro-dedos': -4, 'cravou': 4, 'nenhum-close': -3, 'segurou-frente': 2.5 };
+  const roll = (ROLL[p.nome] ?? 0) * (0.6 + 0.4 * sm(u));
 
   const flashback = p.nome.startsWith('flash');
   const viewer = t >= L.agora;
@@ -348,6 +419,8 @@ export const Curto05: React.FC = () => {
       luzCorredor: viewer ? 1 : t > L.acendeu - 0.05 && t < L.apagar + 0.25 ? rampa(t, L.acendeu - 0.05, 0.08) : 0,
       sombras: viewer ? 1 : rampa(t, L.sombras + 0.3, 0.7) * (1 - rampa(t, L.bateu, 0.2)),
       porta: t >= L.impacto ? 0.16 : PORTA_ABRE(t), manha,
+      pernasCoberta: !viewer && !naBeirada(t) ? { x: KX + 6, z: KZ } : null,
+      cobertaAfastada: naBeirada(t) ? 1 : 0,
       relogio: manha ? '07:12' : viewer ? '03:00' : t < L.tres + 0.55 ? '02:59' : '03:00',
     };
   const cena = <Quarto cam={cam} t={t} {...estado} atores={atores} />;
@@ -367,7 +440,7 @@ export const Curto05: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
       {!preto && (
-        <AbsoluteFill style={{ opacity: abre, filter: `${filtro}${aberracao > 0.05 ? ` drop-shadow(${6 * aberracao}px 0 0 rgba(255,30,40,0.55)) drop-shadow(${-6 * aberracao}px 0 0 rgba(40,220,255,0.45))` : ''}` || undefined }}>
+        <AbsoluteFill style={{ opacity: abre, transform: roll ? `rotate(${roll}deg) scale(${1 + Math.abs(roll) * 0.022})` : undefined, filter: `${filtro}${aberracao > 0.05 ? ` drop-shadow(${6 * aberracao}px 0 0 rgba(255,30,40,0.55)) drop-shadow(${-6 * aberracao}px 0 0 rgba(40,220,255,0.45))` : ''}` || undefined }}>
           {cena}
           <svg width={W} height={H} style={{ position: 'absolute' }}>{sobreposicao(t, p.nome)}</svg>
           <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 40%, ${vinheta} 100%)` }} />

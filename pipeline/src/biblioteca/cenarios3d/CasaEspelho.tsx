@@ -1,5 +1,7 @@
 import React from 'react';
 import { Cam, V3, poli, proj, caixa, rgb, discoChao, semente } from './motor3d';
+import { DesenhaSolido, volDe, LUZES_PADRAO, type Solido, type Luzes, type Vol } from './solidos';
+import { ordenar, type ItemCena } from './ordem';
 
 // ---------------------------------------------------------------------------
 // Cenários 3D do CURTO-04 "O espelho": banheiro (espelho sobre a pia) e sala (TV desligada).
@@ -11,11 +13,13 @@ import { Cam, V3, poli, proj, caixa, rgb, discoChao, semente } from './motor3d';
 
 const P = (x: number, y: number, z: number): V3 => ({ x, y, z });
 type RGB = [number, number, number];
-export type Ator3D = { prof: number; el: React.ReactNode };
+// vol: área de ocupação no mundo (caixa envolvente). Com ela o ator entra na ordenação espacial
+// (ordem.ts) junto com os móveis; sem ela, só pela profundidade.
+export type Ator3D = { prof: number; el: React.ReactNode; vol?: Vol };
 // sobre: id da caixa onde o objeto está apoiado; ele é desenhado logo depois dela (ordem = desempate)
 export type Quad = { pts: V3[]; fill: string; extra?: Record<string, unknown>; sobre?: string; ordem?: number };
 export type Caixa = { min: V3; max: V3; cor: RGB; sombra?: boolean; id?: string; sobre?: string; ordem?: number };
-export type Mundo = { fundo: Quad[]; caixas: Caixa[]; detalhes: Quad[] };
+export type Mundo = { fundo: Quad[]; caixas: Caixa[]; detalhes: Quad[]; solidos?: Solido[]; luzes?: Luzes };
 
 const norm = (v: V3) => { const n = Math.hypot(v.x, v.y, v.z) || 1; return { x: v.x / n, y: v.y / n, z: v.z / n }; };
 const LUZ_TETO = norm({ x: 0.15, y: 1, z: 0.45 });
@@ -25,14 +29,22 @@ const espQuad = (q: Quad, zp: number): Quad => ({ ...q, pts: q.pts.map((p) => P(
 const espCaixa = (c: Caixa, zp: number): Caixa => ({ ...c, min: P(c.min.x, c.min.y, 2 * zp - c.max.z), max: P(c.max.x, c.max.y, 2 * zp - c.min.z) });
 const espelharMundo = (m: Mundo, zp: number, filtro: (q: Quad) => boolean = () => true): Mundo => ({
   fundo: m.fundo.filter(filtro).map((q) => espQuad(q, zp)), caixas: m.caixas.filter((c) => c.max.z <= zp + 0.01 && c.min.z < zp - 3).map((c) => espCaixa(c, zp)), detalhes: m.detalhes.map((q) => espQuad(q, zp)),
+  solidos: (m.solidos ?? []).filter((s) => volDe(s.malha).max.z <= zp + 0.01).map((s) => ({ ...s, malha: { v: s.malha.v.map((p) => P(p.x, p.y, 2 * zp - p.z)), f: s.malha.f.map((f) => [...f].reverse()) } })), luzes: m.luzes,
 });
 
 const centro = (pts: V3[]) => P(pts.reduce((s, p) => s + p.x, 0) / pts.length, pts.reduce((s, p) => s + p.y, 0) / pts.length, pts.reduce((s, p) => s + p.z, 0) / pts.length);
 
-// desenha o mundo: fundo na ordem dada; caixas, detalhes e atores ordenados por profundidade
-export const Render: React.FC<{ cam: Cam; m: Mundo; atores: Ator3D[]; prefixo: string }> = ({ cam, m, atores, prefixo }) => {
+// desenha o mundo: fundo na ordem dada; decalques do piso logo depois; caixas, sólidos, detalhes e atores
+// ordenados pela ocupação espacial (ordem.ts), com a profundidade como desempate
+const volPts = (pts: V3[]): Vol => {
+  const min = P(Infinity, Infinity, Infinity), max = P(-Infinity, -Infinity, -Infinity);
+  for (const p of pts) { min.x = Math.min(min.x, p.x); min.y = Math.min(min.y, p.y); min.z = Math.min(min.z, p.z); max.x = Math.max(max.x, p.x); max.y = Math.max(max.y, p.y); max.z = Math.max(max.z, p.z); }
+  return { min, max };
+};
+export const itensCena = (cam: Cam, m: Mundo, atores: Ator3D[], prefixo: string) => {
   const pg = (pts: V3[], fill: string, extra: Record<string, unknown> = {}, key: string) => { const d = poli(cam, pts); return d ? <polygon key={key} points={d} fill={fill} {...extra} /> : null; };
-  const itens: Ator3D[] = [];
+  const itens: ItemCena[] = [];
+  const piso: React.ReactNode[] = [];
   const base: Record<string, number> = {};
   const profCaixa = (c: Caixa) => proj(cam, P((c.min.x + c.max.x) / 2, c.max.y, c.min.z)).prof;
   m.caixas.forEach((c) => { if (c.id) base[c.id] = profCaixa(c); });
@@ -40,18 +52,36 @@ export const Render: React.FC<{ cam: Cam; m: Mundo; atores: Ator3D[]; prefixo: s
   m.caixas.forEach((c, i) => {
     const fs = caixa(cam, c.min, c.max, c.cor, LUZ_TETO);
     const pc = apoio(c.sobre, c.ordem, profCaixa(c));
-    itens.push({ prof: pc, el: <g key={`${prefixo}c${i}`}>
+    itens.push({ prof: pc, vol: { min: c.min, max: c.max }, ordem: c.ordem, el: <g key={`${prefixo}c${i}`}>
       {c.sombra !== false && c.max.y === 0 && pg([P(c.min.x - 5, 0, c.min.z - 6), P(c.max.x + 5, 0, c.min.z - 6), P(c.max.x + 5, 0, c.max.z + 3), P(c.min.x - 5, 0, c.max.z + 3)], '#000', { opacity: 0.4 }, `${prefixo}cs${i}`)}
       {fs.sort((a, b) => b.prof - a.prof).map((f, j) => pg(f.pts, rgb(f.cor), { stroke: '#08090b', strokeWidth: 1.4, strokeLinejoin: 'round' }, `${prefixo}c${i}_${j}`))}
     </g> });
   });
+  const idSombra = `${prefixo}SombraContato`;
+  (m.solidos ?? []).forEach((s, i) => {
+    const vol = volDe(s.malha);
+    const c = proj(cam, P((vol.min.x + vol.max.x) / 2, (vol.min.y + vol.max.y) / 2, (vol.min.z + vol.max.z) / 2));
+    itens.push({ prof: c.prof, vol, nome: `s${i}`, el: <DesenhaSolido key={`${prefixo}s${i}`} cam={cam} s={s} luzes={m.luzes ?? LUZES_PADRAO} idSombra={idSombra} /> });
+  });
   m.detalhes.forEach((q, i) => {
+    if (q.pts.every((p) => p.y > -1.2 && p.y <= 0)) { piso.push(pg(q.pts, q.fill, q.extra, `${prefixo}p${i}`)); return; }
     const pc = apoio(q.sobre, q.ordem, proj(cam, centro(q.pts)).prof - 0.5);
-    itens.push({ prof: pc, el: pg(q.pts, q.fill, q.extra, `${prefixo}d${i}`) });
+    itens.push({ prof: pc, vol: volPts(q.pts), ordem: q.ordem, el: pg(q.pts, q.fill, q.extra, `${prefixo}d${i}`) });
   });
   itens.push(...atores.filter((a) => a.prof > 6));
-  itens.sort((a, b) => b.prof - a.prof);
-  return <g>{m.fundo.map((q, i) => pg(q.pts, q.fill, q.extra, `${prefixo}f${i}`))}{itens.map((o, i) => <g key={`${prefixo}o${i}`}>{o.el}</g>)}</g>;
+  return { itens, piso, idSombra, pg };
+};
+export const Render: React.FC<{ cam: Cam; m: Mundo; atores: Ator3D[]; prefixo: string }> = ({ cam, m, atores, prefixo }) => {
+  const { itens, piso, idSombra, pg } = itensCena(cam, m, atores, prefixo);
+  const ord = ordenar(cam, itens);
+  return (
+    <g>
+      <defs><radialGradient id={idSombra} cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#000" stopOpacity="0.62" /><stop offset="0.6" stopColor="#000" stopOpacity="0.38" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient></defs>
+      {m.fundo.map((q, i) => pg(q.pts, q.fill, q.extra, `${prefixo}f${i}`))}
+      {piso}
+      {ord.map((o, i) => <g key={`${prefixo}o${i}`}>{o.el}</g>)}
+    </g>
+  );
 };
 
 // disco num plano vertical z = zc (relógio de parede, etc.)
